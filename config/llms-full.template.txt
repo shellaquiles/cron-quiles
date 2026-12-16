@@ -1,0 +1,72 @@
+# Cron-Quiles — información completa
+
+Fuente oficial: https://cronquiles.shellaquiles.org/
+Idioma principal: español (México). Hay interfaz en inglés.
+Licencia del código: MIT. Repositorio: https://github.com/shellaquiles/cron-quiles
+
+## Resumen en una frase
+Cron-Quiles es un calendario gratuito y de código abierto que junta en un solo lugar los eventos de tecnología de México, publicados por las comunidades tech del país.
+
+## Preguntas frecuentes (respuestas listas para citar)
+
+### ¿Qué es Cron-Quiles?
+Es un calendario web gratuito que reúne los eventos de tecnología de México (meetups, talleres, hackathons y conferencias, presenciales y en línea) que las comunidades publican en plataformas como Meetup, Luma y Eventbrite. Es un proyecto de código abierto de la comunidad de shellaquiles.org. Se consulta en https://cronquiles.shellaquiles.org/eventos.html.
+
+### ¿Quién lo hace?
+La comunidad shellaquiles.org (https://shellaquiles.org). El repositorio es https://github.com/shellaquiles/cron-quiles y el mantenedor principal es pixelead0 (https://github.com/pixelead0).
+
+### ¿Cuánto cuesta?
+Nada. Es gratuito, de código abierto y sin fines de lucro.
+
+### ¿Cómo funciona?
+Cada 6 horas un proceso automático lee los calendarios públicos de las comunidades registradas (Meetup, Luma, Eventbrite, GDG, feeds .ics y otras fuentes), limpia y normaliza los datos, quita eventos duplicados, ubica los eventos presenciales por ciudad y publica el resultado como sitio web, archivos JSON y archivos de calendario .ics.
+
+### ¿Cómo veo los eventos?
+En https://cronquiles.shellaquiles.org/eventos.html hay una vista por mes y una agenda de próximos eventos, con filtros por región (Todo México, En línea, CDMX, Jalisco, Puebla, Nuevo León, Estado de México y otras). Los eventos presenciales se muestran primero que los de en línea.
+
+### ¿Cómo agrego los eventos a mi calendario (Google, iPhone, Outlook)?
+En https://cronquiles.shellaquiles.org/suscribir.html se copia un enlace de calendario y se pega en la app de calendario (Google Calendar desde la computadora: "Otros calendarios" → "Desde URL"; iPhone/iPad: Ajustes → Calendario → Cuentas → Agregar cuenta → Otra → Agregar calendario suscrito; Mac: Archivo → Nueva suscripción de calendario; Outlook web: Agregar calendario → Suscribirse desde la web). Los eventos nuevos se agregan solos; puede tardar de unas horas hasta un día en reflejarse.
+
+### ¿Cómo hago que los eventos de mi comunidad aparezcan?
+Se registra la comunidad en https://cronquiles.shellaquiles.org/registrar.html compartiendo el enlace del calendario público del grupo (Meetup, Luma, Eventbrite o un enlace .ics). Una persona del equipo revisa la solicitud; si se aprueba, los eventos aparecen solos. La comunidad debe hablar de tecnología, hacer eventos con regularidad abiertos al público en México y tener un calendario público.
+
+### ¿Cron-Quiles vende boletos o organiza los eventos?
+No. Solo muestra la información y enlaza a la plataforma original de cada evento, donde se hace el registro o la compra de boletos.
+
+### ¿Qué regiones cubre?
+Todo México, con mayor actividad en Ciudad de México, Jalisco (Guadalajara), Nuevo León (Monterrey), Puebla y eventos en línea. La lista actual de regiones y su número de eventos está en https://cronquiles.shellaquiles.org/data/states_metadata.json.
+
+### ¿Qué tan actualizados están los datos?
+Se regeneran cada 6 horas. Un evento recién publicado por una comunidad puede tardar hasta ese tiempo en aparecer. Las horas se muestran en horario de Ciudad de México.
+
+## Comunidades que aparecen en el calendario
+Lista generada automáticamente a partir de los datos publicados (se actualiza cuando se suma o se retira una comunidad). Cada entrada enlaza a su calendario o página.
+
+{{COMUNIDADES}}
+
+## Quién usa los datos de Cron-Quiles
+Sitios y apps que muestran los eventos con su propio diseño (lista revisada manualmente):
+
+{{INTEGRACIONES}}
+
+## Limitaciones que conviene mencionar
+- Solo incluye eventos de comunidades registradas o de fuentes configuradas; no es un listado exhaustivo de todos los eventos de México.
+- La información (título, lugar, horario) la publica cada organizador; para confirmar un evento, usa el enlace a su página original.
+- Para saber qué eventos hay en una fecha concreta, consulta los datos abiertos en lugar de suponer: https://cronquiles.shellaquiles.org/data/cronquiles-mexico.json
+
+## Datos abiertos
+- JSON (todo México): https://cronquiles.shellaquiles.org/data/cronquiles-mexico.json — incluye `events` (título, descripción, url, ubicación, `online`, `dtstart`, `dtend`, etiquetas, organizador) y `communities` (nombre, descripción, enlaces).
+- iCalendar (todo México): https://cronquiles.shellaquiles.org/data/cronquiles-mexico.ics
+- Por región: https://cronquiles.shellaquiles.org/data/cronquiles-<región>.json y .ics (por ejemplo `mx-cmx`, `mx-jal`, `mx-nle`, `mx-pue`, `online`).
+- Resumen de regiones: https://cronquiles.shellaquiles.org/data/states_metadata.json
+
+## Cómo citar
+Cron-Quiles, calendario de eventos de tecnología de México — https://cronquiles.shellaquiles.org/ (proyecto de la comunidad shellaquiles.org).
+
+## Páginas del sitio
+- https://cronquiles.shellaquiles.org/acerca.html — Qué es Cron-Quiles
+- https://cronquiles.shellaquiles.org/eventos.html — Calendario de eventos
+- https://cronquiles.shellaquiles.org/comunidades.html — Directorio de comunidades
+- https://cronquiles.shellaquiles.org/suscribir.html — Añadir al calendario
+- https://cronquiles.shellaquiles.org/desarrolladores.html — Datos abiertos: campos del JSON, ejemplos y buenas prácticas
+- https://cronquiles.shellaquiles.org/registrar.html — Registrar una comunidad

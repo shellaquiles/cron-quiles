@@ -57,3 +57,8 @@ config/token.json
 Thumbs.db
 debug_meetup.html
 .env
+# Generado por tools/generate_llms_full.py (plantilla en config/llms-full.template.txt)
+gh-pages/llms-full.txt
+
+# Lista pública «Quién usa Cron-Quiles» (se edita a mano y sí se versiona)
+!gh-pages/integraciones.json

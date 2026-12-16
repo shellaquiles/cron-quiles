@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='4' width='18' height='17' rx='2' stroke='%2300ff66' stroke-width='2'/><line x1='8' y1='2' x2='8' y2='5' stroke='%2300ff66' stroke-width='2'/><line x1='16' y1='2' x2='16' y2='5' stroke='%2300ff66' stroke-width='2'/><line x1='3' y1='9' x2='21' y2='9' stroke='%2300ff66' stroke-width='2'/><path d='M7 14l3 2-3 2' stroke='%2300ff66' stroke-width='2'/><line x1='13' y1='18' x2='17' y2='18' stroke='%2300ff66' stroke-width='2'/></svg>">
+    
+    <!-- Metadatos SEO -->
+    <title>Datos abiertos y JSON para desarrolladores • CRON-QUILES</title>
+    <meta name="description" content="Usa los eventos de tecnología de México en tu propio sitio o app: JSON y calendario .ics gratuitos, sin llave de API, con ejemplos en JavaScript y Python.">
+    <meta name="keywords" content="api eventos tech mexico, json eventos meetups mexico, datos abiertos eventos tecnologia, cronquiles json">
+    <meta name="author" content="Shellaquiles">
+    <meta name="robots" content="index, follow">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje">
+    <link rel="canonical" href="https://cronquiles.shellaquiles.org/desarrolladores.html">
+
+    <!-- Open Graph / Redes Sociales / Discord / Slack -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cronquiles.shellaquiles.org/desarrolladores.html">
+    <meta property="og:title" content="Datos abiertos para desarrolladores • CRON-QUILES">
+    <meta property="og:description" content="JSON y .ics gratuitos con los eventos tech de México, listos para integrar en tu sitio.">
+    <meta property="og:image" content="https://cronquiles.shellaquiles.org/assets/og-preview.png">
+    <meta property="og:locale" content="es_MX">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Datos abiertos para desarrolladores • CRON-QUILES">
+    <meta name="twitter:description" content="JSON y .ics gratuitos con los eventos tech de México.">
+    <meta name="twitter:image" content="https://cronquiles.shellaquiles.org/assets/og-preview.png">
+
+    <!-- Google Fonts: Geist & Geist Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Anti-flicker Theme Init (Bloquea el flash blanco antes del primer renderizado) -->
+    <script>
+        (function() {
+            var saved = localStorage.getItem('theme');
+            var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (saved === null && systemDark) || saved === null) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Datos abiertos para desarrolladores",
+      "url": "https://cronquiles.shellaquiles.org/desarrolladores.html",
+      "inLanguage": "es-MX",
+      "about": "Cómo consumir el JSON y el calendario .ics de eventos de tecnología de México",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Shellaquiles",
+        "url": "https://shellaquiles.org"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "Eventos de tecnología en México (Cron-Quiles)",
+      "description": "Eventos y comunidades de tecnología de México en JSON e iCalendar, actualizados cada 6 horas.",
+      "url": "https://cronquiles.shellaquiles.org/desarrolladores.html",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "spatialCoverage": {
+        "@type": "Country",
+        "name": "México"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://cronquiles.shellaquiles.org/data/cronquiles-mexico.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/calendar",
+          "contentUrl": "https://cronquiles.shellaquiles.org/data/cronquiles-mexico.ics"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <style>
+        .sub-note { font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+        main .editorial-card a:not(.btn) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        html.light main .editorial-card a:not(.btn) { color: var(--text); }
+        .sub-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        html.light .sub-note a { color: var(--text); }
+            .dev-code { margin-top: 0.6rem; padding: 0.9rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; font: 0.78rem/1.6 var(--font-mono); color: var(--text); }
+        .dev-list { margin: 0.6rem 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; line-height: 1.6; }
+        .dev-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; line-height: 1.5; }
+        .dev-table th, .dev-table td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); }
+        .dev-table th { color: var(--text); font-weight: 700; }
+        main code { font-family: var(--font-mono); font-size: 0.85em; color: var(--text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="site-header site-header-compact">
+            <div class="header-left">
+                <a href="index.html" class="brand-title">
+                    <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                        <line x1="8" y1="2" x2="8" y2="5"></line>
+                        <line x1="16" y1="2" x2="16" y2="5"></line>
+                        <line x1="3" y1="9" x2="21" y2="9"></line>
+                        <path d="M7 14l3 2-3 2"></path>
+                        <line x1="13" y1="18" x2="17" y2="18" class="prompt-cursor"></line>
+                    </svg>
+                    <span class="brand-text">CRON-QUILES</span>
+                </a>
+                <nav class="main-nav" aria-label="Navegación principal">
+                    <a href="index.html" class="nav-link" data-i18n="nav.linkInicio">Inicio</a>
+                    <a href="eventos.html" class="nav-link" data-i18n="nav.linkEventos">Eventos</a>
+                    <a href="suscribir.html" class="nav-link" data-i18n="nav.linkSuscribir">Añadir al cal</a>
+                    <a href="comunidades.html" class="nav-link" data-i18n="nav.linkComunidades">Comunidades</a>
+                </nav>
+            </div>
+            
+            <div class="header-controls">
+                <div class="lang-switcher" aria-label="Idioma">
+                    <button class="lang-btn active" data-lang="es" aria-label="Español">ES</button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                    <span id="themeIcon">◐</span>
+                    <span id="themeLabel">MODO OSCURO</span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section class="editorial-card">
+                <h1 style="font-size: 1.6rem; line-height: 1.25;">Datos abiertos para desarrolladores</h1>
+                <p style="margin-top: 0.6rem; line-height: 1.7;">Usa los eventos de Cron-Quiles en tu propio sitio, app o bot, con tu propio diseño. Todo está disponible como archivos estáticos: sin llaves de API, sin registro y con acceso desde el navegador (CORS abierto).</p>
+                <p style="margin-top: 0.6rem; line-height: 1.7;">Los archivos se regeneran cada 6 horas. Hay un formato JSON para programar y un formato de calendario (.ics) para suscribirse.</p>
+                <div class="btn-group" style="margin-top: 1rem;">
+                    <a href="data/cronquiles-mexico.json" class="btn btn-main">Abrir el JSON ↗</a>
+                    <a href="#ejemplo-vivo" class="btn btn-outline">Ver ejemplo en vivo</a>
+                </div>
+            </section>
+
+            <section class="editorial-card">
+                <h2>Archivos disponibles</h2>
+                <ul class="dev-list">
+                    <li><a href="data/cronquiles-mexico.json"><code>/data/cronquiles-mexico.json</code></a>: eventos y comunidades de todo México.</li>
+                    <li><a href="data/cronquiles-mexico.ics"><code>/data/cronquiles-mexico.ics</code></a>: el mismo calendario en formato iCalendar.</li>
+                    <li><a href="data/states_metadata.json"><code>/data/states_metadata.json</code></a>: regiones disponibles, con total de eventos, próximos y meses con actividad.</li>
+                    <li><code>/data/cronquiles-&lt;región&gt;.json</code> y <code>.ics</code>: una región. Usa el campo <code>slug</code> de <code>states_metadata.json</code> (por ejemplo <code>mx-cmx</code>, <code>mx-jal</code>, <code>mx-nle</code>, <code>mx-pue</code>, <code>online</code>).</li>
+                </ul>
+                <p style="margin-top: 0.6rem; line-height: 1.7;">Todas las direcciones son relativas a <code>https://cronquiles.shellaquiles.org</code>.</p>
+            </section>
+
+            <section class="editorial-card">
+                <h2>Estructura del JSON</h2>
+                <p style="margin-top: 0.6rem; line-height: 1.7;">El archivo es un objeto con estos campos:</p>
+                <ul class="dev-list">
+                    <li><code>version</code>: versión del formato.</li>
+                    <li><code>generated_at</code>: fecha y hora de generación (UTC).</li>
+                    <li><code>total_events</code>: número de eventos del archivo.</li>
+                    <li><code>city</code>: nombre de la región del archivo.</li>
+                    <li><code>events</code>: lista de eventos (abajo).</li>
+                    <li><code>communities</code>: lista de comunidades, cada una con <code>name</code>, <code>description</code> y <code>links</code> (<code>platform</code>, <code>url</code>, <code>label</code>).</li>
+                </ul>
+                <h3 style="margin-top: 1.25rem;">Campos de cada evento</h3>
+                <div style="overflow-x:auto; margin-top: 0.75rem;"><table class="dev-table"><thead><tr><th>Campo</th><th>Tipo</th><th>Qué contiene</th></tr></thead><tbody><tr><td><code>title</code></td><td>texto</td><td>Título. Muchos vienen como <code>Comunidad|Título|País|Estado</code>; para mostrar solo el nombre del evento toma la segunda parte (<code>title.split('|')[1]</code>) y, si no hay barras, el texto completo.</td></tr><tr><td><code>description</code></td><td>texto</td><td>Descripción tal como la publicó el organizador. Puede traer saltos de línea y texto de la plataforma de origen. Trátala como texto no confiable.</td></tr><tr><td><code>url</code></td><td>texto</td><td>Enlace principal del evento en su plataforma original.</td></tr><tr><td><code>sources</code></td><td>lista</td><td>Enlaces por plataforma: <code>platform</code> (luma, meetup, eventbrite, website…), <code>url</code> y <code>label</code>.</td></tr><tr><td><code>location / address</code></td><td>texto</td><td>Sede tal como se publicó, y dirección normalizada cuando se pudo ubicar.</td></tr><tr><td><code>online</code></td><td>booleano</td><td><code>true</code> si el evento es en línea.</td></tr><tr><td><code>organizer</code></td><td>texto</td><td>Comunidad u organizador.</td></tr><tr><td><code>dtstart / dtend</code></td><td>fecha ISO 8601 o null</td><td>Inicio y fin con zona horaria (por ejemplo <code>2026-12-17T22:00:00+00:00</code>). <strong>Pueden ser <code>null</code></strong>: filtra antes de usarlas.</td></tr><tr><td><code>tags</code></td><td>lista de textos</td><td>Etiquetas temáticas (por ejemplo <code>ai</code>).</td></tr><tr><td><code>country_code / state_code / state / city / city_code</code></td><td>texto</td><td>Ubicación normalizada: <code>MX</code>, <code>MX-CMX</code>, etc. Pueden venir vacíos en eventos en línea.</td></tr><tr><td><code>source</code></td><td>texto</td><td>Calendario del que se obtuvo el evento.</td></tr><tr><td><code>hash_key</code></td><td>texto</td><td>Identificador interno para quitar duplicados. Puedes usarlo como llave estable aproximada, pero no está garantizado entre versiones.</td></tr></tbody></table></div>
+            </section>
+
+            <section class="editorial-card">
+                <h2>Ejemplos</h2>
+                <h3 style="margin-top: 0.75rem;">JavaScript (navegador o Node 18+)</h3>
+<pre class="dev-code"><code>const URL = &#x27;https://cronquiles.shellaquiles.org/data/cronquiles-mexico.json&#x27;;
+const { events } = await (await fetch(URL)).json();
+
+const ahora = new Date();
+const proximos = events
+  .filter(e =&gt; e.dtstart &amp;&amp; new Date(e.dtstart) &gt;= ahora) // dtstart puede ser null
+  .sort((a, b) =&gt; new Date(a.dtstart) - new Date(b.dtstart))
+  .slice(0, 5);
+
+for (const e of proximos) {
+  const titulo = e.title.split(&#x27;|&#x27;)[1]?.trim() || e.title; // «Comunidad|Título|…»
+  console.log(titulo, e.dtstart, e.url);
+}</code></pre>
+                <h3 style="margin-top: 1.25rem;">Mostrar los próximos eventos presenciales en tu página</h3>
+<pre class="dev-code"><code>&lt;ul id=&quot;eventos-tech&quot;&gt;&lt;/ul&gt;
+&lt;script type=&quot;module&quot;&gt;
+  const res = await fetch(&#x27;https://cronquiles.shellaquiles.org/data/cronquiles-mexico.json&#x27;);
+  const { events } = await res.json();
+  const lista = document.getElementById(&#x27;eventos-tech&#x27;);
+
+  events
+    .filter(e =&gt; e.dtstart &amp;&amp; new Date(e.dtstart) &gt;= new Date() &amp;&amp; !e.online)
+    .sort((a, b) =&gt; new Date(a.dtstart) - new Date(b.dtstart))
+    .slice(0, 5)
+    .forEach(e =&gt; {
+      const li = document.createElement(&#x27;li&#x27;);
+      const a = document.createElement(&#x27;a&#x27;);
+      a.href = e.url;
+      // El título puede venir como «Comunidad|Título|País|Estado»
+      a.textContent = e.title.split(&#x27;|&#x27;)[1]?.trim() || e.title;  // textContent: nunca insertes HTML de terceros
+      a.rel = &#x27;noopener&#x27;;
+      li.append(a, &#x27; — &#x27; + new Date(e.dtstart).toLocaleDateString(&#x27;es-MX&#x27;));
+      lista.append(li);
+    });
+&lt;/script&gt;</code></pre>
+                <h3 style="margin-top: 1.25rem;">Python</h3>
+<pre class="dev-code"><code>import requests
+from datetime import datetime, timezone
+
+datos = requests.get(&quot;https://cronquiles.shellaquiles.org/data/cronquiles-mexico.json&quot;, timeout=30).json()
+ahora = datetime.now(timezone.utc)
+
+proximos = sorted(
+    (e for e in datos[&quot;events&quot;]
+     if e.get(&quot;dtstart&quot;) and datetime.fromisoformat(e[&quot;dtstart&quot;]) &gt;= ahora),
+    key=lambda e: e[&quot;dtstart&quot;],
+)
+for e in proximos[:5]:
+    partes = e[&quot;title&quot;].split(&quot;|&quot;)  # «Comunidad|Título|País|Estado»
+    titulo = partes[1].strip() if len(partes) &gt; 1 else e[&quot;title&quot;]
+    print(titulo, e[&quot;dtstart&quot;], e[&quot;url&quot;])</code></pre>
+                <h3 style="margin-top: 1.25rem;">Terminal (curl + jq)</h3>
+<pre class="dev-code"><code>curl -s https://cronquiles.shellaquiles.org/data/cronquiles-mexico.json \
+  | jq &#x27;[.events[] | select(.online == false and .dtstart != null)] | length&#x27;</code></pre>
+            </section>
+
+            <section class="editorial-card">
+                <h2>Ejemplo en vivo</h2>
+                <p style="margin-top: 0.6rem; line-height: 1.7;">Esto se construye en tu navegador con el primer ejemplo de arriba: próximos eventos presenciales, leídos directamente del JSON.</p>
+                <div id="ejemplo-vivo"><ul id="demo-lista" class="dev-list"><li>Cargando…</li></ul></div>
+            </section>
+
+            <section class="editorial-card">
+                <h2>Buenas prácticas</h2>
+                <ul class="dev-list">
+                    <li><strong>No uses una llave de API:</strong> no existe ni hace falta.</li>
+                    <li><strong>Guarda en caché:</strong> los datos cambian cada 6 horas como máximo; no hace falta pedirlos en cada visita.</li>
+                    <li><strong>Filtra los datos:</strong> <code>dtstart</code> puede ser <code>null</code> y algunos campos pueden venir vacíos.</li>
+                    <li><strong>Escapa el contenido:</strong> título y descripción los escriben terceros. Usa <code>textContent</code> y no insertes la descripción como HTML.</li>
+                    <li><strong>Horario:</strong> las fechas llevan zona horaria. Para mostrarlas como en el sitio, usa <code>America/Mexico_City</code>.</li>
+                    <li><strong>Enlaza al evento:</strong> cada evento tiene su <code>url</code> original; es donde la gente se registra.</li>
+                    <li><strong>El formato puede evolucionar:</strong> revisa el campo <code>version</code> y programa de forma tolerante (ignora campos desconocidos).</li>
+                </ul>
+            </section>
+
+            <section class="editorial-card" id="quien-nos-usa">
+                <h2>Quién usa Cron-Quiles</h2>
+                <p style="margin-top: 0.6rem; line-height: 1.7;">Sitios, comunidades y apps que muestran los eventos de Cron-Quiles con su propio diseño.</p>
+                <ul id="integraciones-lista" class="dev-list" style="list-style: none; margin-left: 0;"></ul>
+                <div id="integraciones-vacio" style="display:none;">
+                    <p style="margin-top: 0.6rem; line-height: 1.7;">Todavía no hay sitios en la lista. <strong>Tu sitio puede ser el primero.</strong></p>
+                </div>
+                <h3 style="margin-top: 1.5rem;">¿Usas Cron-Quiles? Preséntate aquí</h3>
+                <p style="margin-top: 0.6rem; line-height: 1.7;">Si tu sitio, app, bot o comunidad muestra nuestros eventos, cuéntanoslo y aparecerás en esta lista con un enlace a tu proyecto. Compártelo también con tu comunidad: mientras más gente lo use, más completo es el calendario para todos.</p>
+                <p style="margin-top: 0.6rem; line-height: 1.7;">Para aparecer, tu sitio debe ser público y enlazar a Cron-Quiles como fuente. Puedes usar este enlace:</p>
+<pre class="dev-code"><code>&lt;a href=&quot;https://cronquiles.shellaquiles.org&quot; rel=&quot;noopener&quot;&gt;Datos: Cron-Quiles&lt;/a&gt;</code></pre>
+                <div class="btn-group" style="margin-top: 1rem;">
+                    <a href="https://github.com/shellaquiles/cron-quiles/issues/new?template=agregar_integracion.md" target="_blank" rel="noopener" class="btn btn-main">Agregar mi sitio ↗</a>
+                    <a href="https://github.com/shellaquiles/cron-quiles/blob/main/docs/INTEGRACIONES.md" target="_blank" rel="noopener" class="btn btn-outline">Ver requisitos</a>
+                </div>
+            </section>
+            <section class="editorial-card">
+                <h2>Atribución y licencia</h2>
+                <p style="margin-top: 0.6rem; line-height: 1.7;">El código de Cron-Quiles es de código abierto con licencia MIT. Si usas los datos, te pedimos que cites la fuente con un enlace: <strong>Datos: Cron-Quiles (cronquiles.shellaquiles.org)</strong>.</p>
+                <p style="margin-top: 0.6rem; line-height: 1.7;">La información de cada evento (título, descripción, lugar) pertenece a su organizador; por eso conviene enlazar siempre a la página original del evento.</p>
+                <p style="margin-top: 0.6rem; line-height: 1.7;">¿Encontraste un error en los datos o necesitas un campo que no existe? Abre un <a href="https://github.com/shellaquiles/cron-quiles/issues" target="_blank" rel="noopener">issue en GitHub</a>.</p>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <!-- Columna Izquierda: Atribución y Enlaces -->
+            <div class="footer-left">
+                <div class="footer-credits">
+                    <span class="brand-sep">//</span>
+                    <span data-i18n="footer.project">un proyecto de</span>
+                    <a href="https://shellaquiles.org" target="_blank" rel="noopener" class="footer-link"><strong>shellaquiles.org</strong></a>
+                    <span class="sep">•</span>
+                    <span data-i18n="footer.by">por</span>
+                    <a href="https://github.com/pixelead0" target="_blank" rel="noopener" class="footer-link"><strong>pixelead0</strong></a>
+                </div>
+                <div class="footer-nav">
+                    <a href="https://github.com/shellaquiles/cron-quiles" target="_blank" rel="noopener" class="footer-sublink" data-i18n="footer.github">GitHub</a>
+                    <span class="sep">•</span>
+                    <a href="https://shellaquiles.org" target="_blank" rel="noopener" class="footer-sublink">shellaquiles.org</a>
+                    <span class="sep">•</span>
+                    <a href="comunidades.html" class="footer-sublink" data-i18n="footer.communities">Comunidades</a>
+                    <span class="sep">•</span>
+                    <a href="acerca.html" class="footer-sublink">¿Qué es Cron-Quiles?</a>
+                    <span class="sep">•</span>
+                    <a href="desarrolladores.html" class="footer-sublink">Para desarrolladores</a>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Timestamp Técnico -->
+            <div class="footer-right">
+                <div class="sync-status">
+                    <span class="sync-label" data-i18n="footer.version">VERSIÓN:</span>
+                    <span class="sync-badge" data-version>v2.0.3</span>
+                </div>
+                <div class="sync-status">
+                    <span class="sync-label" data-i18n="footer.lastUpdate">ÚLTIMA ACTUALIZACIÓN:</span>
+                    <span class="sync-badge" id="last-update" data-i18n="footer.loading">Cargando...</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="js/app.js?v=9"></script>
+    <script type="module">
+        // Ejemplo en vivo (mismo código que en la documentación)
+        const lista = document.getElementById('demo-lista');
+        try {
+            const { events } = await (await fetch('data/cronquiles-mexico.json')).json();
+            const proximos = events
+                .filter(e => e.dtstart && new Date(e.dtstart) >= new Date() && !e.online)
+                .sort((a, b) => new Date(a.dtstart) - new Date(b.dtstart))
+                .slice(0, 5);
+            lista.textContent = '';
+            proximos.forEach(e => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = e.url; a.textContent = e.title.split('|')[1]?.trim() || e.title; a.target = '_blank'; a.rel = 'noopener';
+                li.append(a, ' — ' + new Date(e.dtstart).toLocaleDateString('es-MX', { timeZone: 'America/Mexico_City', day: 'numeric', month: 'short' }));
+                lista.append(li);
+            });
+            if (!proximos.length) lista.textContent = 'No hay eventos presenciales próximos.';
+        } catch (err) {
+            lista.textContent = 'No se pudo cargar el ejemplo.';
+        }
+    </script>
+    <script type="module">
+        // Lista «Quién usa Cron-Quiles»: se lee de integraciones.json y se pinta con textContent (sin HTML de terceros)
+        const ul = document.getElementById('integraciones-lista');
+        const vacio = document.getElementById('integraciones-vacio');
+        try {
+            const lista = await (await fetch('integraciones.json')).json();
+            const validas = (Array.isArray(lista) ? lista : []).filter(e => e && typeof e.url === 'string' && e.url.startsWith('https://') && e.name);
+            validas.forEach(e => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = e.url; a.textContent = e.name; a.target = '_blank'; a.rel = 'noopener nofollow';
+                a.style.fontWeight = '700';
+                li.append(a);
+                if (e.description) li.append(' — ' + e.description);
+                ul.append(li);
+            });
+            if (!validas.length) { ul.style.display = 'none'; vacio.style.display = 'block'; }
+        } catch (err) {
+            ul.style.display = 'none'; vacio.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

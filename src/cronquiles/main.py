@@ -527,6 +527,25 @@ def main():
     except Exception as e:
         logger.error(f"Error actualizando estatus de comunidades: {e}")
 
+    # 9. Generar llms-full.txt (lista de comunidades para asistentes de IA).
+    # Aislado: un fallo aquí nunca debe impedir la publicación del sitio.
+    try:
+        llms_script = Path("tools/generate_llms_full.py")
+        if llms_script.exists():
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(llms_script),
+                    "--datos",
+                    str(output_path / "cronquiles-mexico.json"),
+                ],
+                check=True,
+            )
+        else:
+            logger.warning(f"No se encontró {llms_script}; se omite llms-full.txt")
+    except Exception as e:
+        logger.error(f"Error generando llms-full.txt: {e}")
+
     logger.info(f"\n✓ Proceso completado exitosamente. Archivos en: {args.output_dir}")
 
 
