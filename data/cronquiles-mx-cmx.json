@@ -1,7 +1,7 @@
 {
   "version": "2.0.2",
-  "generated_at": "2026-12-16T02:38:56.390360+00:00",
-  "total_events": 276,
+  "generated_at": "2026-12-16T02:45:32.534452+00:00",
+  "total_events": 277,
   "city": "Ciudad de México",
   "communities": [
     {
@@ -97,13 +97,8 @@
     },
     {
       "name": "Sudo FCiencias",
-      "description": "Sudo FCiencias es una comunidad estudiantil de la Facultad de Ciencias de la UNAM. En Sudo buscamos acercar el conocimiento tecnológico a todxs sin importar el nivel que tengas. No somos expertxs, somos Sudo.",
+      "description": "Sudo FCiencias (UNAM Facultad de Ciencias). Eventos sobre bases de datos, programación y tech (Ciudad de México).",
       "links": [
-        {
-          "platform": "luma",
-          "url": "https://luma.com/sudo_fciencias_2026",
-          "label": "Luma"
-        },
         {
           "platform": "luma",
           "url": "https://luma.com/e17fbtoo",
@@ -151,6 +146,11 @@
     {
       "name": "Frutero Club",
       "description": "Comunidad y plataforma enfocada en formar, conectar y activar talento tecnológico en América Latina. Eventos de builders, Web3 y desarrollo.",
+      "links": []
+    },
+    {
+      "name": "DevBarrio",
+      "description": "Más que tecnología, somos un punto de encuentro: damos voz tanto a nuevos talentos que debutan como a expertos consolidados.",
       "links": []
     },
     {
@@ -3080,7 +3080,7 @@
       "dtstart": "2025-09-19T22:00:00+00:00",
       "dtend": "2025-09-20T00:00:00+00:00",
       "tags": [],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "México",
       "country_code": "MX",
       "state": "Ciudad de México",
@@ -4350,7 +4350,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "México",
       "country_code": "MX",
       "state": "Ciudad de México",
@@ -5368,7 +5368,7 @@
         "cloud",
         "python"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "México",
       "country_code": "MX",
       "state": "Ciudad de México",
@@ -5919,7 +5919,7 @@
       "dtstart": "2026-04-24T15:00:00+00:00",
       "dtend": "2026-04-24T21:00:00+00:00",
       "tags": [],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "México",
       "country_code": "MX",
       "state": "Ciudad de México",
@@ -7956,6 +7956,33 @@
       "city_code": "cdmx",
       "address": "Periférico Blvrd Manuel Ávila Camacho 261, Polanco, Lomas de Chapultepec III Secc, Miguel Hidalgo, 11510 Ciudad de México, CDMX, México",
       "hash_key": "claude community x aws claude code for f_2026-11-26T22:00:00+00:00"
+    },
+    {
+      "title": "DevBarrio|Super Show: El Encuentro Tech|México|Ciudad de México",
+      "description": "Get up-to-date information at: https://luma.com/f8mz9ibz\n\nAddress:\nCasa Rafael Galvan\nCiudad de México, Mexico\n\nHosted by Dev Barrio & 3 others",
+      "url": "https://luma.com/f8mz9ibz",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/f8mz9ibz",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "Casa Rafael Galvan, Zacatecas 94, Roma Nte., Cuauhtémoc, 06700 Ciudad de México, CDMX, Mexico",
+      "online": false,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-11-28T00:00:00+00:00",
+      "dtend": "2026-11-28T03:00:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "México",
+      "country_code": "MX",
+      "state": "Ciudad de México",
+      "state_code": "MX-CMX",
+      "city": "Ciudad de México",
+      "city_code": "cdmx",
+      "address": "Zacatecas 94, Roma Nte., Cuauhtémoc, 06700 Ciudad de México, CDMX, México",
+      "hash_key": "super show el encuentro tech_2026-11-28T00:00:00+00:00"
     },
     {
       "title": "AI/IA CDMX|De PewDiePie a Producción - From PewDiePie to Production|México|Ciudad de México",

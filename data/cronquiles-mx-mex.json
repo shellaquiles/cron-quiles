@@ -1,7 +1,7 @@
 {
   "version": "2.0.2",
-  "generated_at": "2026-12-16T02:38:56.477917+00:00",
-  "total_events": 436,
+  "generated_at": "2026-12-16T02:45:32.646151+00:00",
+  "total_events": 438,
   "city": "México",
   "communities": [
     {
@@ -127,6 +127,11 @@
           "label": "Meetup"
         }
       ]
+    },
+    {
+      "name": "DevBarrio",
+      "description": "Más que tecnología, somos un punto de encuentro: damos voz tanto a nuevos talentos que debutan como a expertos consolidados.",
+      "links": []
     },
     {
       "name": "TESOEM",
@@ -12160,6 +12165,33 @@
       "hash_key": "un tethered from laptop coding to cloud _2026-12-05T00:00:00+00:00"
     },
     {
+      "title": "DevBarrio|BYTE & BITE|México|México",
+      "description": "Get up-to-date information at: https://luma.com/ariscieq\n\nAddress:\nBosque de San Juan de Aragón\nCiudad de México, Mexico\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/ariscieq",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/ariscieq",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "Bosque de San Juan de Aragón, Av. José Loreto Fabela, Zoológico de San Juan de Aragón, Gustavo A. Madero, 07920 Ciudad de México, CDMX, Mexico",
+      "online": false,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-12-05T18:00:00+00:00",
+      "dtend": "2026-12-05T21:30:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "México",
+      "country_code": "MX",
+      "state": "México",
+      "state_code": "MX-MEX",
+      "city": "",
+      "city_code": "",
+      "address": "Bosque de San Juan de Aragón, Av. José Loreto Fabela, Zoológico de San Juan de Aragón, Gustavo A. Madero, 07920 Ciudad de México, CDMX, Mexico",
+      "hash_key": "byte bite_2026-12-05T18:00:00+00:00"
+    },
+    {
       "title": "Python CDMX|Meetup Diciembre 2026  -  PythonCDMX|México|México",
       "description": "Get up-to-date information at: https://luma.com/f6aa7iqs\n\nAddress:\nAv Sonora 46\nCiudad de México, Mexico\n\nHosted by PythonCDMX",
       "url": "https://luma.com/f6aa7iqs",
@@ -12273,6 +12305,33 @@
       "city_code": "",
       "address": "",
       "hash_key": "posadas de cdigo ii game over_2026-12-18T20:00:00+00:00"
+    },
+    {
+      "title": "DevBarrio|El último reventón del año|México|México",
+      "description": "Get up-to-date information at: https://luma.com/2rwctm2s\n\nAddress:\nLILIAG S.A.S de C.V.\nCiudad Nezahualcóyotl, Mexico\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/2rwctm2s",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/2rwctm2s",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "LILIAG S.A.S de C.V., Av. 4a. Avenida 81, Estado de Mexico, 57210 Cdad. Nezahualcóyotl, Méx., Mexico",
+      "online": false,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-12-26T18:30:00+00:00",
+      "dtend": "2026-12-26T22:00:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "México",
+      "country_code": "MX",
+      "state": "México",
+      "state_code": "MX-MEX",
+      "city": "",
+      "city_code": "",
+      "address": "LILIAG S.A.S de C.V., Av. 4a. Avenida 81, Estado de Mexico, 57210 Cdad. Nezahualcóyotl, Méx., Mexico",
+      "hash_key": "el ltimo reventn del ao_2026-12-26T18:00:00+00:00"
     },
     {
       "title": "AI/IA CDMX|Cuando Hablar con una IA Es Más Fácil Que Hablar con Personas|México|México",

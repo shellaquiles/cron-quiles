@@ -1,7 +1,7 @@
 {
   "version": "2.0.2",
-  "generated_at": "2026-12-16T02:38:56.280476+00:00",
-  "total_events": 660,
+  "generated_at": "2026-12-16T02:45:32.397191+00:00",
+  "total_events": 672,
   "city": "Online",
   "communities": [
     {
@@ -120,13 +120,8 @@
     },
     {
       "name": "Sudo FCiencias",
-      "description": "Sudo FCiencias es una comunidad estudiantil de la Facultad de Ciencias de la UNAM. En Sudo buscamos acercar el conocimiento tecnológico a todxs sin importar el nivel que tengas. No somos expertxs, somos Sudo.",
+      "description": "Sudo FCiencias (UNAM Facultad de Ciencias). Eventos sobre bases de datos, programación y tech (Ciudad de México).",
       "links": [
-        {
-          "platform": "luma",
-          "url": "https://luma.com/sudo_fciencias_2026",
-          "label": "Luma"
-        },
         {
           "platform": "luma",
           "url": "https://luma.com/e17fbtoo",
@@ -280,6 +275,11 @@
           "label": "Open Community Groups"
         }
       ]
+    },
+    {
+      "name": "DevBarrio",
+      "description": "Más que tecnología, somos un punto de encuentro: damos voz tanto a nuevos talentos que debutan como a expertos consolidados.",
+      "links": []
     }
   ],
   "events": [
@@ -3220,7 +3220,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -3385,7 +3385,7 @@
         "devops",
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -6425,6 +6425,33 @@
       "hash_key": "may 27 perceptron ai and fiftyone for vi_2026-05-27T16:00:00+00:00"
     },
     {
+      "title": "DevBarrio|JAVA sin magia: Memoria, objetos y JVM|Online",
+      "description": "Get up-to-date information at: https://luma.com/58qdeisf\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/58qdeisf",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/58qdeisf",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-ViqM7pwSDeAZ94o",
+      "online": true,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-05-28T01:30:00+00:00",
+      "dtend": "2026-05-28T03:00:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-ViqM7pwSDeAZ94o",
+      "hash_key": "java sin magia memoria objetos y jvm_2026-05-28T00:00:00+00:00"
+    },
+    {
       "title": "GDG CDMX|Grupo de Estudio: Lenguaje de Programación Python Parte II|Online",
       "description": "Únete a nosotros para la segunda parte de nuestro grupo de estudio enfocado en potenciar tus habilidades en el Lenguaje ...",
       "url": "https://gdg.community.dev/events/details/google-gdg-cdmx-presents-grupo-de-estudio-lenguaje-de-programacion-python-parte-ii-2026-05-27/",
@@ -9420,6 +9447,33 @@
       "hash_key": "how i use ai juan martnez_2026-07-09T22:00:00+00:00"
     },
     {
+      "title": "DevBarrio|STARTUPS: CREANDO EL FUTURO EMPRESARIAL 🚀|Online",
+      "description": "Get up-to-date information at: https://luma.com/pay824up\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/pay824up",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/pay824up",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-GWQOD9Lz7QzF1MV",
+      "online": true,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-07-10T01:00:00+00:00",
+      "dtend": "2026-07-10T02:30:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-GWQOD9Lz7QzF1MV",
+      "hash_key": "startups creando el futuro empresarial_2026-07-10T00:00:00+00:00"
+    },
+    {
       "title": "México City AI, Machine Learning and Computer Vision Meetup|July 10 - Best of CVPR (Day 3)|Online",
       "description": "México City AI, Machine Learning and Computer Vision Meetup\nWelcome to the Best of CVPR series — your virtual front row to groundbreaking research, insights, and innovations from one of computer vision's premier conferences. Live from the authors to you.\n\n**Date, Time and Location**\n\nJul 10, 2026\n9 AM - 11 AM PT\nOnline. **[Register for Zoom!](https://voxel51.com/events/best-of-cvpr-july-10-2026)**\n\n**Advancing Generative Quality and Reasoning in Multimodal AI**\n\nThis talk exposes hidden limitations of frontier multimodal models across reasoning and visual generation, demonstrates the inherent brittleness of VLMs and audio-visual MLLMs, and introduces simple yet effective techniques to build robustness. It also covers human-centric metrics for perceptually accurate evaluation of generative media.\n\n*About the Speaker*\n\n[Deepti Ghadiyaram](https://www.linkedin.com/in/deeptigp/) is an Assistant Professor of Computer Science at Boston University. Her research focuses on building safe, interpretable, and robust computer vision systems with advanced reasoning capabilities. Before joining BU she was at Runway and Meta AI, and earned her PhD from UT Austin in 2017.\n\n**HyperRealm: Hyperbolic Vision Language Models for Real-World Hierarchical Multimodal Understanding**\n\nReal-world multimodal data naturally exhibits hierarchical structure, yet standard VLMs like CLIP align images and text in Euclidean space, which cannot preserve tree-like hierarchies. HyperRealm embeds images and text in a Poincaré ball to encode hierarchical relationships, introducing an adaptive entropy-driven entailment loss. Evaluated on 18 zero-shot classification benchmarks, it shows consistent improvements over Euclidean CLIP baselines.\n\n*About the Speaker*\n\n[Kathy Wu](https://www.linkedin.com/in/kathy-wu-ph-d-a8155563/) holds a Ph.D. in Applied Mathematics from USC. She is currently an Applied Scientist at Amazon within the Global Store organization, leading projects in e-commerce recommendation, multimodal VLMs, and LLM/GenAI applications. Her research has been published at ICCV, CVPR, ICLR, SIGIR, and WACV.\n\n**Cross-Modal Domain Adaptation using Semantic Parametric Mapping**\n\nXD-MAP is a framework that transfers semantic knowledge from image datasets to LiDAR by constructing semantic parametric maps from monocular detections and geometric priors. Unlike previous approaches, XD-MAP does not require overlapping sensor views and enables scalable 360° supervision for LiDAR perception without manual annotation.\n\n*About the Speaker*\n\n[Frank Bieder](https://www.linkedin.com/in/franklynjey/) is a researcher in computer vision and autonomous systems, leading the Visual and Spatial Learning group at FZI Research Center for Information Technology. His research covers multimodal perception, map-based learning, and cross-sensor domain adaptation for autonomous driving. He received his Ph.D. from KIT in 2026.\n\n**WalkGPT: Pixel-Grounded Navigation Guidance for Pedestrians**\n\nPedestrian navigation requires more than generic scene description; users need to understand walkable areas, obstacles, and the distance of surrounding objects. In this talk, I will present WalkGPT, a grounded vision-language model for accessibility-aware pedestrian navigation. WalkGPT connects language reasoning with segmentation masks and object-level distance estimates to generate grounded navigation guidance from pedestrian-view images. I will also introduce PAVE, a 41k-sample benchmark for depth-aware accessibility reasoning in real pedestrian environments. The talk will highlight how grounded multimodal AI can support safer and more interpretable pedestrian assistance.\n\n*About the Speaker*\n\n[Rafi Ibn Sultan](https://www.linkedin.com/in/rafi-ibn-sultan/) is a Ph.D. researcher in Computer Science at Wayne State University, working on computer vision, multimodal AI, and vision-language models. His research focuses on grounded and interpretable AI systems for real-world visual reasoning, including pedestrian navigation and medical image segmentation. His recent work includes WalkGPT, accepted at CVPR 2026, and GeoSAM, accepted at ECAI 2025.",
       "url": "https://www.meetup.com/mexico-city-ai-machine-learning-and-computer-vision-meetup/events/314912178/",
@@ -10540,7 +10594,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -11457,6 +11511,33 @@
       "hash_key": "cloud native cdmx construyendo plataform_2026-08-18T22:00:00+00:00"
     },
     {
+      "title": "DevBarrio|De la Terminal a la Nube|Online",
+      "description": "Get up-to-date information at: https://luma.com/e0ue3ve2\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/e0ue3ve2",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/e0ue3ve2",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-2NmXt1ZqtZ6stsg",
+      "online": true,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-08-19T01:30:00+00:00",
+      "dtend": "2026-08-19T03:00:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-2NmXt1ZqtZ6stsg",
+      "hash_key": "de la terminal a la nube_2026-08-19T00:00:00+00:00"
+    },
+    {
       "title": "Rust-AICollective|PDX AI Expo Second Webinar|Online",
       "description": "Get up-to-date information at: https://luma.com/aic-kul-pdx-20260820\n\nHosted by The AI Collective, Jean Ng & FIRUZ ALIMOV",
       "url": "https://luma.com/aic-kul-pdx-20260820",
@@ -11549,6 +11630,33 @@
       "city_code": "",
       "address": "",
       "hash_key": "sesin 2 fundamentos de ia generativa_2026-08-21T00:00:00+00:00"
+    },
+    {
+      "title": "DevBarrio|Construyendo un DJ Personal con herramientas Open Source|Online",
+      "description": "Get up-to-date information at: https://luma.com/gs0t7vl0\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/gs0t7vl0",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/gs0t7vl0",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-ABwctUjligqSv3S",
+      "online": true,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-08-21T01:00:00+00:00",
+      "dtend": "2026-08-21T02:30:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-ABwctUjligqSv3S",
+      "hash_key": "construyendo un dj personal con herramie_2026-08-21T00:00:00+00:00"
     },
     {
       "title": "Rust-AICollective|How To Build A One Person Company With AI|Online",
@@ -12316,6 +12424,33 @@
       "hash_key": "sesin 4 ia responsable seguridad y gobie_2026-09-05T00:00:00+00:00"
     },
     {
+      "title": "DevBarrio|Hablemos Con Las Manos Con Aylin Fernanda|Online",
+      "description": "Get up-to-date information at: https://luma.com/o7mktl76\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/o7mktl76",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/o7mktl76",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-0bJHhIcpjVbjm1c",
+      "online": true,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-09-05T02:00:00+00:00",
+      "dtend": "2026-09-05T03:00:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-0bJHhIcpjVbjm1c",
+      "hash_key": "hablemos con las manos con aylin fernand_2026-09-05T02:00:00+00:00"
+    },
+    {
       "title": "GDG Cloud Mexico City|Creando un juego arcade con Antigravity CLI|Online",
       "description": "Únete a este evento virtual con Aaron Guerrero, Google Developer Expert en Cloud, para aprender a construir un juego arcade usando Antigravity CLI. Descubre cómo esta herramienta puede optimizar tu flujo de trabajo y mejorar tus proyectos interactivos. Ideal para desarrolladores interesados en llevar sus habilidades al siguiente nivel.",
       "url": "https://gdg.community.dev/events/details/google-gdg-cloud-mexico-city-presents-creando-un-juego-arcade-con-antigravity-cli-1/",
@@ -12637,6 +12772,35 @@
       "hash_key": "sesin de prctica y dudas_2026-09-11T00:00:00+00:00"
     },
     {
+      "title": "DevBarrio|GenAI: la revolución que viene con David Sol|Online",
+      "description": "Get up-to-date information at: https://luma.com/jdxdudnv\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/jdxdudnv",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/jdxdudnv",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-iADftc2GaF5dABn",
+      "online": true,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-09-11T01:00:00+00:00",
+      "dtend": "2026-09-11T03:00:00+00:00",
+      "tags": [
+        "ai"
+      ],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-iADftc2GaF5dABn",
+      "hash_key": "genai la revolucin que viene con david s_2026-09-11T00:00:00+00:00"
+    },
+    {
       "title": "GDG CDMX|Club de lectura de papers de AI: The Illusion of Thinking|Online",
       "description": "¿Cómo evaluarías la capacidad real de razonamiento lógico en los nuevos Modelos de Razonamiento Grande (LRMs)? Investiga...",
       "url": "https://gdg.community.dev/events/details/google-gdg-cdmx-presents-club-de-lectura-de-papers-de-ai-the-illusion-of-thinking/",
@@ -12762,6 +12926,33 @@
       "city_code": "",
       "address": "https://luma.com/event/evt-vGGwVThTadjvlNv",
       "hash_key": "ai roundtable 27 are we thinking less ai_2026-09-14T16:00:00+00:00"
+    },
+    {
+      "title": "DevBarrio|Noche Mexicana Con DevBarrio Y Valeria López|Online",
+      "description": "Get up-to-date information at: https://luma.com/r4yc8zvm\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/r4yc8zvm",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/r4yc8zvm",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-1CymTzTvvpnuf7B",
+      "online": true,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-09-16T01:00:00+00:00",
+      "dtend": "2026-09-16T02:30:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-1CymTzTvvpnuf7B",
+      "hash_key": "noche mexicana con devbarrio y valeria l_2026-09-16T00:00:00+00:00"
     },
     {
       "title": "Rust-AICollective|PDX AI Expo: Final Webinar (w/ The AI Collective)|Online",
@@ -13292,6 +13483,33 @@
       "city_code": "",
       "address": "",
       "hash_key": "cdmx chapter_2026-09-25T00:00:00+00:00"
+    },
+    {
+      "title": "DevBarrio|Novara Live x DevBarrio: ¿Cómo la tecnología está transformando el juego?|Online",
+      "description": "Get up-to-date information at: https://luma.com/9bbn2zqr\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/9bbn2zqr",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/9bbn2zqr",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-osDNGxNRhuEedx2",
+      "online": true,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-09-25T02:00:00+00:00",
+      "dtend": "2026-09-25T03:30:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-osDNGxNRhuEedx2",
+      "hash_key": "novara live x devbarrio cmo la tecnologa_2026-09-25T02:00:00+00:00"
     },
     {
       "title": "GDG CDMX|Club de lectura de papers de AI: The Unreasonable Effectiveness of Recurrent Neural Networks|Online",
@@ -14132,6 +14350,35 @@
       "hash_key": "lunch hack sf tech week special w the ai_2026-10-08T18:00:00+00:00"
     },
     {
+      "title": "DevBarrio|La Tanda Barrial|Online",
+      "description": "Get up-to-date information at: https://luma.com/btc9p7py\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/btc9p7py",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/btc9p7py",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-VXhUTdVqOjJFpKU",
+      "online": true,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-10-09T01:30:00+00:00",
+      "dtend": "2026-10-09T04:00:00+00:00",
+      "tags": [
+        "python"
+      ],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-VXhUTdVqOjJFpKU",
+      "hash_key": "la tanda barrial_2026-10-09T00:00:00+00:00"
+    },
+    {
       "title": "GDG CDMX|Construye aplicaciones con Inteligencia Artificial utilizando el ecosistema de Google|Online",
       "description": "El GDG CDMX invita a ingenieras/os de software, investigadoras/es y entusiastas de la tecnología a la sesión dedicada al desarrollo del Codelab: Construye aplicaciones con Inteligencia Artificial utilizando el ecosistema de Google. La aplicación que vamos a crear en este codelab se llama Decide For Me; es un asistente para personas indecisas que se enfrentan a elecciones vitales.",
       "url": "https://gdg.community.dev/events/details/google-gdg-cdmx-presents-construye-aplicaciones-con-inteligencia-artificial-utilizando-el-ecosistema-de-google/",
@@ -14429,7 +14676,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -15001,6 +15248,33 @@
       "hash_key": "cloud native cdmx ia y cloud native_2026-10-22T00:00:00+00:00"
     },
     {
+      "title": "DevBarrio|Del caos al orden: Sobreviviendo a la implementación de Entra ID con Misael Calisaya.|Online",
+      "description": "Get up-to-date information at: https://luma.com/wylewz4w\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/wylewz4w",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/wylewz4w",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-yYi3zW2w9FuxqPs",
+      "online": true,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-10-22T01:00:00+00:00",
+      "dtend": "2026-10-22T02:30:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-yYi3zW2w9FuxqPs",
+      "hash_key": "del caos al orden sobreviviendo a la imp_2026-10-22T00:00:00+00:00"
+    },
+    {
       "title": "Agility Talks|Lean OKR: ¿Cascadeo o Alineamiento?|Online",
       "description": "Agile Talks - Difundiendo la agilidad\n**Cuando los OKR se cascadean por indicadores, cada traslado degrada la calidad del indicador y el impacto termina convertido en un entregable. En este webinar veremos por qué ocurre y cómo Lean OKR lo resuelve alineando hacia dimensiones estratégicas.**\n\nMuchas organizaciones alinean sus OKR bajando indicadores de nivel en nivel. Parece ordenado y sin embargo cada traslado transforma lo que se mide. Un indicador de impacto financiero se vuelve uno de outcome y luego uno de output o de proceso. Al final del camino puede quedar apenas un hito de proyecto.\n\nEn esta Agile Talk presentaremos un sistema de indicadores y mostraremos cómo se degrada el cascadeo.\nLuego veremos la propuesta de Lean OKR, que conecta a cada equipo con una dimensión estratégica.\n\nCada equipo trabaja en el nivel donde realmente influye y su contribución se trata como una hipótesis que se pone a prueba.\n\n**Saldrás con un ejercicio sencillo para auditar la cascada de tu propia organización.**",
       "url": "https://www.meetup.com/agilility-talks/events/316863500/",
@@ -15262,7 +15536,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -18840,6 +19114,33 @@
       "hash_key": "devfest 2026 tecnm villahermosa_2026-11-25T14:00:00+00:00"
     },
     {
+      "title": "DevBarrio|EL PRE-SHOW|Online",
+      "description": "Get up-to-date information at: https://luma.com/sbntnns4\n\nHosted by Dev Barrio & 3 others",
+      "url": "https://luma.com/sbntnns4",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/sbntnns4",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-bl5m01So0DSzxND",
+      "online": true,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-11-26T01:00:00+00:00",
+      "dtend": "2026-11-26T03:00:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-bl5m01So0DSzxND",
+      "hash_key": "el pre show_2026-11-26T00:00:00+00:00"
+    },
+    {
       "title": "Cloud Native Mexico City|Cloud Native CDMX - High-Performance Architectures with Valkey|Online",
       "description": "We're happy to invite you to a new online workshop from Cloud Native CDMX.\nRoberto Luna Rojas, from Valkey, will be in Mexico for Nerdearla, where Valkey is a sponsor. We're making the most of his visit before the conference to share this workshop with our community. It's the first of two events we'll hold this month.\nIn \"Building High-Performance Architectures with Valkey Data Structures,\" Roberto will show us how to use Valkey beyond basic key-value caching. In 2 hands-on hours, we'll build 5 production patterns from scratch:\nHigh-performance caching with Strings\nDistributed session state with Hashes\nReal-time leaderboards with Sorted Sets\nCross-service eventing with Pub/Sub\nReliable task queues with Lists\nDetails\nDate: Wednesday, November 25\nTime: 7:00 PM to 9:00 PM (Mexico City time)\nFormat: online\nHave your laptop ready to benchmark, build, and optimize during the session. Spots are limited, so we recommend registering soon.\nSee you there!\nNos da mucho gusto invitarles a un nuevo workshop online de Cloud Native CDMX.\nRoberto Luna Rojas, de Valkey, estará en México para Nerdearla, donde @valkey participa como sponsor. Queremos aprovechar su visita antes del evento para compartir este workshop con nuestra comunidad. Es el primero de los dos eventos que tendremos este mes.\nEn \"Building High-Performance Architectures with Valkey Data Structures\", Roberto nos mostrará cómo usar Valkey más allá del caché básico de tipo key-value. En 2 horas de práctica construiremos desde cero 5 patrones que se usan en producción:\nCaché de alto rendimiento con Strings\nEstado de sesión distribuido con Hashes\nLeaderboards en tiempo real con Sorted Sets\nEventos entre servicios con Pub/Sub\nColas de tareas confiables con Lists\nDetalles\nFecha: miércoles 18 de noviembre\nHorario: 7:00 PM a 9:00 PM (hora de la Ciudad de México)\nModalidad: online\nTen tu laptop lista para hacer benchmarks, construir y optimizar durante la sesión. Los lugares son limitados, así que te recomendamos registrarte pronto.\n¡Te esperamos!\n#Valkey #OpenSource #BackendArchitecture #CloudNative #DeveloperCommunity #CloudNativeCDMX",
       "url": "https://ocgroups.dev/cncf/group/e5vgp72/event/g9t77nm",
@@ -18927,7 +19228,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -19442,6 +19743,33 @@
       "city_code": "",
       "address": "",
       "hash_key": "frontier engineering ingeniera de fronte_2026-12-18T00:00:00+00:00"
+    },
+    {
+      "title": "DevBarrio|La Pastorela|Online",
+      "description": "Get up-to-date information at: https://luma.com/8cctpg3c\n\nHosted by Dev Barrio",
+      "url": "https://luma.com/8cctpg3c",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/8cctpg3c",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-9cUrlFs2hsTG9ri",
+      "online": true,
+      "organizer": "DevBarrio",
+      "dtstart": "2026-12-18T01:30:00+00:00",
+      "dtend": "2026-12-18T03:30:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-q1Dr6VaNzrfIPo4",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-9cUrlFs2hsTG9ri",
+      "hash_key": "la pastorela_2026-12-18T00:00:00+00:00"
     },
     {
       "title": "GDG San Francisco de Campeche|Taller: Voces Temporales con IA parte 2|Online",
@@ -20119,7 +20447,7 @@
       "dtstart": null,
       "dtend": null,
       "tags": [],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
