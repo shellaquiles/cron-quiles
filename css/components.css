@@ -1291,12 +1291,22 @@ kbd {
     border: 1px solid var(--border); padding: 0.55rem 0.65rem; border-radius: 0;
 }
 .registro-campo input:focus, .registro-campo textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.registro-error, .registro-estado-error { color: #ef4444; font-size: 0.78rem; min-height: 1em; }
+.registro-error { color: #ef4444; font-size: 0.78rem; min-height: 1em; }
 .registro-check { display: flex; gap: 0.5rem; align-items: flex-start; margin-top: 1rem; font-size: 0.85rem; color: var(--text); }
 .registro-trampa { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .registro-turnstile { margin-top: 0.75rem; }
 .registro-estado { margin-top: 0.75rem; font-size: 0.85rem; }
-.registro-nota { margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); }
+.registro-estado:empty { display: none; }
+.registro-form .registro-estado-ok, .registro-form .registro-estado-error {
+    padding: 0.8rem 1rem; border: 1px solid; border-left-width: 4px; font-weight: 600; font-size: 0.9rem;
+}
+.registro-form .registro-estado-ok { color: #15803d; border-color: #15803d; background: #f0fdf4; }
+.registro-form .registro-estado-ok::before { content: "✓ "; font-weight: 800; }
+.registro-form .registro-estado-error { color: #ef4444; border-color: #ef4444; background: rgba(239, 68, 68, 0.08); }
+html.dark .registro-form .registro-estado-ok { color: #00ff66; border-color: #00ff66; background: rgba(0, 255, 102, 0.08); }
+.registro-nota { margin-top: 0.75rem; font-size: 0.78rem; color: var(--text-muted); }
+.registro-form .registro-nota a { color: var(--text); text-decoration: underline; }
+.registro-form .registro-nota a:hover { color: var(--accent); }
 @media (max-width: 640px) { .registro-grid { grid-template-columns: 1fr; } }
 
 @media (max-width: 640px) {

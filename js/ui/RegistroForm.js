@@ -38,9 +38,11 @@ export class RegistroForm {
         document.head.appendChild(s);
     }
 
-    mostrar(texto, esError = false) {
+    /** tipo: 'info' (neutral), 'ok' (éxito) o 'error'. */
+    mostrar(texto, tipo = 'info') {
         this.estado.textContent = texto;
-        this.estado.classList.toggle('registro-estado-error', esError);
+        this.estado.classList.toggle('registro-estado-ok', tipo === 'ok');
+        this.estado.classList.toggle('registro-estado-error', tipo === 'error');
     }
 
     limpiarErrores() {
@@ -66,11 +68,11 @@ export class RegistroForm {
         e.preventDefault();
         this.limpiarErrores();
         if (!CONFIG.REGISTRO.TURNSTILE_SITE_KEY) {
-            this.mostrar('El envío no está disponible por ahora. Usa el enlace de GitHub de abajo.', true);
+            this.mostrar('El envío no está disponible por ahora. Usa el enlace de GitHub de abajo.', 'error');
             return;
         }
         if (!this.token) {
-            this.mostrar('Completa la verificación antes de enviar.', true);
+            this.mostrar('Completa la verificación antes de enviar.', 'error');
             return;
         }
         this.boton.disabled = true;
@@ -84,13 +86,14 @@ export class RegistroForm {
             const res = await r.json().catch(() => ({}));
             if (r.ok) {
                 this.form.reset();
-                this.mostrar('¡Listo! Recibimos tu solicitud y te enviamos un correo de confirmación. La revisaremos pronto.');
+                this.mostrar('Recibimos tu solicitud. Te enviamos un correo de confirmación y la revisaremos pronto.', 'ok');
+                this.estado.scrollIntoView({ behavior: 'smooth', block: 'center' });
             } else {
                 this.pintarErrores(res.errores);
-                this.mostrar(res.error || 'No pudimos enviar tu solicitud.', true);
+                this.mostrar(res.error || 'No pudimos enviar tu solicitud.', 'error');
             }
         } catch {
-            this.mostrar('No hay conexión con el servidor de registro. Inténtalo de nuevo más tarde.', true);
+            this.mostrar('No hay conexión con el servidor de registro. Inténtalo de nuevo más tarde.', 'error');
         } finally {
             this.boton.disabled = false;
             this.token = '';
