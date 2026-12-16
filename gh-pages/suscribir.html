@@ -6,24 +6,25 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='4' width='18' height='17' rx='2' stroke='%2300ff66' stroke-width='2'/><line x1='8' y1='2' x2='8' y2='5' stroke='%2300ff66' stroke-width='2'/><line x1='16' y1='2' x2='16' y2='5' stroke='%2300ff66' stroke-width='2'/><line x1='3' y1='9' x2='21' y2='9' stroke='%2300ff66' stroke-width='2'/><path d='M7 14l3 2-3 2' stroke='%2300ff66' stroke-width='2'/><line x1='13' y1='18' x2='17' y2='18' stroke='%2300ff66' stroke-width='2'/></svg>">
     
     <!-- Metadatos SEO -->
-    <title>Suscripción iCal & Feeds de Eventos Tech • CRON-QUILES</title>
-    <meta name="description" content="Sincroniza los eventos de tecnología en México con tu calendario favorito (Google Calendar, Apple Calendar, Outlook) mediante feeds ICS y WebCal automáticos.">
+    <title>Agrega los eventos tech de México a tu calendario • CRON-QUILES</title>
+    <meta name="description" content="Agrega los eventos de tecnología de México a tu calendario de Google, iPhone, Mac u Outlook y recíbelos automáticamente.">
     <meta name="keywords" content="suscripcion calendario tech, feed ics meetups mexico, webcal eventos tech, ics google calendar mexico">
     <meta name="author" content="Shellaquiles">
     <meta name="robots" content="index, follow">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje">
     <link rel="canonical" href="https://cronquiles.shellaquiles.org/suscribir.html">
 
     <!-- Open Graph / Redes Sociales / Discord / Slack -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://cronquiles.shellaquiles.org/suscribir.html">
-    <meta property="og:title" content="Suscripción iCal & Feeds de Eventos Tech • CRON-QUILES">
+    <meta property="og:title" content="Agrega los eventos tech de México a tu calendario • CRON-QUILES">
     <meta property="og:description" content="Sincroniza eventos de tecnología en México automáticamente en tu Google Calendar, Apple Calendar o Outlook.">
     <meta property="og:image" content="https://cronquiles.shellaquiles.org/assets/og-preview.png">
     <meta property="og:locale" content="es_MX">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Suscripción iCal • CRON-QUILES">
+    <meta name="twitter:title" content="Agrega los eventos tech de México a tu calendario • CRON-QUILES">
     <meta name="twitter:description" content="Sincronización automática de eventos de tecnología en México.">
     <meta name="twitter:image" content="https://cronquiles.shellaquiles.org/assets/og-preview.png">
 
@@ -46,6 +47,11 @@
             }
         })();
     </script>
+    <style>
+        .sub-note { font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+        .sub-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        html.light .sub-note a { color: var(--text); }
+    </style>
 </head>
 <body>
     <div class="container">
@@ -83,31 +89,59 @@
         </header>
 
         <main>
-            <!-- Bloque de Suscripción -->
+            <!-- Bloque de suscripción -->
             <section class="editorial-card">
-                <h2 data-i18n="section.addCalendar">Añadir a mi calendario</h2>
+                <h2 data-i18n="section.addCalendar">Lleva los eventos a tu calendario</h2>
                 <p data-i18n="section.addCalendarLead">
-                    Sincroniza los eventos en tiempo real con Google Calendar, Apple Calendar o Outlook.
+                    Los eventos tech de México aparecerán en tu calendario del celular o la computadora, y se actualizan solos cuando se publica uno nuevo.
                 </p>
-                <p class="brand-subtitle" style="margin-bottom: 1.25rem;" data-i18n="btn.copy.webcal.hint">
-                    Pega el enlace en tu app de calendario favorita para sincronización continua.
-                </p>
-                <div class="btn-group">
-                    <a href="#" id="webcal-btn" class="btn btn-main" data-i18n="btn.copy.webcal.plain">Copiar enlace de suscripción</a>
-                    <a href="data/cronquiles-mexico.ics" id="download-ics-btn" class="btn btn-outline" download data-i18n="btn.download.ics.plain">Descargar archivo (.ics)</a>
-                    <a href="data/cronquiles-mexico.json" id="download-json-btn" class="btn btn-outline" download data-i18n="btn.download.json">Descargar JSON</a>
+                <div class="btn-group" style="margin-top: 1rem;">
+                    <a href="#" id="webcal-btn" class="btn btn-main" data-i18n="btn.copy.webcal.plain">Copiar enlace del calendario</a>
                 </div>
+                <p class="sub-note" style="margin-top: 0.75rem;" data-i18n="btn.copy.webcal.hint">
+                    Copia el enlace y pégalo en tu calendario (abajo te mostramos cómo). Es la mejor opción: no tienes que volver a hacerlo.
+                </p>
+                <p class="sub-note" style="margin-top: 1rem;">
+                    <a href="data/cronquiles-mexico.ics" id="download-ics-btn" download data-i18n="btn.download.ics.plain">Descargar archivo (.ics)</a>
+                    — <span data-i18n="sub.icsNote">El archivo solo agrega los eventos de hoy y no se actualiza después.</span>
+                </p>
             </section>
 
-            <!-- Guía de Configuración -->
+            <!-- Guía paso a paso -->
             <section class="editorial-card">
-                <h3 data-i18n="section.howto">Cómo usar</h3>
-                <p data-i18n="section.howtoLead">Pasos para tener los eventos en tu calendario:</p>
-                <ul>
-                    <li><strong>Google Calendar:</strong> <span data-i18n="howto.google">Haz clic en "Copiar enlace" y pega la URL en Añadir calendario → Por URL</span></li>
-                    <li><strong>Apple Calendar:</strong> <span data-i18n="howto.apple">Archivo → Nueva suscripción de calendario → pega la URL</span></li>
-                    <li><strong>Outlook:</strong> <span data-i18n="howto.outlook">Agregar calendario → Suscribir desde web → pega la URL</span></li>
-                </ul>
+                <h3 data-i18n="section.howto">Cómo agregarlo a tu calendario</h3>
+                <p data-i18n="section.howtoLead">Primero copia el enlace con el botón de arriba. Luego elige el calendario que usas:</p>
+                <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+                    <div>
+                        <strong data-i18n="sub.google">Google Calendar</strong>
+                        <ol style="margin: 0.4rem 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <li data-i18n="sub.google1">Abre calendar.google.com en tu computadora (no funciona desde la app del celular).</li>
+                            <li data-i18n="sub.google2">A la izquierda, junto a "Otros calendarios", toca el signo + y elige "Desde URL".</li>
+                            <li data-i18n="sub.google3">Pega el enlace y toca "Agregar calendario". Se sincroniza también en tu celular.</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <strong data-i18n="sub.apple">iPhone, iPad o Mac</strong>
+                        <ol style="margin: 0.4rem 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <li data-i18n="sub.apple1">iPhone o iPad: Ajustes → Calendario → Cuentas → Agregar cuenta → Otra → "Agregar calendario suscrito".</li>
+                            <li data-i18n="sub.apple2">Mac: en la app Calendario, Archivo → "Nueva suscripción de calendario".</li>
+                            <li data-i18n="sub.apple3">Pega el enlace y confirma.</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <strong data-i18n="sub.outlook">Outlook</strong>
+                        <ol style="margin: 0.4rem 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.3rem;">
+                            <li data-i18n="sub.outlook1">En Outlook en la web, abre Calendario y elige "Agregar calendario".</li>
+                            <li data-i18n="sub.outlook2">Toca "Suscribirse desde la web" y pega el enlace.</li>
+                            <li data-i18n="sub.outlook3">Ponle un nombre y toca "Importar".</li>
+                        </ol>
+                    </div>
+                </div>
+                <p class="sub-note" style="margin-top: 1.25rem;" data-i18n="sub.delay">Los eventos nuevos pueden tardar unas horas en aparecer (Google a veces tarda hasta un día). Si no ves nada de inmediato, es normal.</p>
+                <p class="sub-note" style="margin-top: 0.75rem; font-size: 0.8rem;">
+                    <span data-i18n="sub.devNote">¿Eres desarrollador?</span>
+                    <a href="data/cronquiles-mexico.json" id="download-json-btn" download data-i18n="btn.download.json">Descargar JSON</a>
+                </p>
             </section>
         </main>
 
@@ -128,6 +162,10 @@
                     <a href="https://shellaquiles.org" target="_blank" rel="noopener" class="footer-sublink">shellaquiles.org</a>
                     <span class="sep">•</span>
                     <a href="comunidades.html" class="footer-sublink" data-i18n="footer.communities">Comunidades</a>
+                    <span class="sep">•</span>
+                    <a href="acerca.html" class="footer-sublink">¿Qué es Cron-Quiles?</a>
+                    <span class="sep">•</span>
+                    <a href="desarrolladores.html" class="footer-sublink">Para desarrolladores</a>
                 </div>
             </div>
 
@@ -135,7 +173,7 @@
             <div class="footer-right">
                 <div class="sync-status">
                     <span class="sync-label" data-i18n="footer.version">VERSIÓN:</span>
-                    <span class="sync-badge" data-version>v2.0.1</span>
+                    <span class="sync-badge" data-version>v2.0.3</span>
                 </div>
                 <div class="sync-status">
                     <span class="sync-label" data-i18n="footer.lastUpdate">ÚLTIMA ACTUALIZACIÓN:</span>
@@ -145,6 +183,6 @@
         </footer>
     </div>
 
-    <script type="module" src="js/app.js?v=3"></script>
+    <script type="module" src="js/app.js?v=9"></script>
 </body>
 </html>

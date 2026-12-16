@@ -3,7 +3,7 @@
 Flujo para que una comunidad se sume al calendario sin abrir un issue a mano.
 
 ```
-Formulario (comunidades.html)
+Formulario (registrar.html)
    └─ POST https://registro-cronquiles.shellaquiles.org/registrar
         ├─ valida Origin, límite por IP, Turnstile y datos; prueba el feed
         ├─ guarda la solicitud en KV (pendiente, 30 días)
@@ -14,14 +14,14 @@ Página de revisión (GET /revisar?id&exp&sig)
    └─ Rechazar → exige motivo y avisa a la persona
 ```
 
-Código: [`worker/registro-comunidades/`](../worker/registro-comunidades/). Formulario: `gh-pages/comunidades.html` + `gh-pages/js/ui/RegistroForm.js`.
+Código: [`worker/registro-comunidades/`](../worker/registro-comunidades/). Formulario: `gh-pages/registrar.html` + `gh-pages/js/ui/RegistroForm.js`.
 
 ## Feeds de Luma
 La página de Luma responde HTTP 429 a las IPs de servidores (Cloudflare y GitHub Actions), pero su API JSON no. Por eso, para toda solicitud de Luma el Worker consulta `https://api2.luma.com/url?url=<slug>` y guarda el feed iCal real: `https://api2.luma.com/ics/get?entity=calendar&id=cal-…`.
 
 - **Enlace de calendario** (`luma.com/mi-comunidad`): se usa el id de ese calendario.
 - **Enlace de un evento** (es común que peguen su último evento): se usa el calendario al que pertenece el evento.
-- El correo y la página de revisión muestran el **enlace enviado** y el **nombre del calendario**. Para enlaces de evento aparece una advertencia: un evento colectivo (p. ej. *Mexico Tech Week*) pertenece al calendario del colectivo, no al de la comunidad; en ese caso **rechaza** y pide el enlace de su calendario propio.
+- El correo y la página de revisión muestran el **enlace enviado** y el **nombre del calendario**. Para enlaces de evento aparece una advertencia: un evento compartido (p. ej. *Mexico Tech Week*) pertenece al calendario de sus organizadores, no al de la comunidad; en ese caso **rechaza** y pide el enlace de su calendario propio.
 - Al **aprobar** se vuelve a resolver, por si la solicitud llegó con una versión anterior del Worker, y se actualiza la prueba del feed.
 - Los perfiles `luma.com/user/…` no tienen feed iCal y se rechazan en el formulario.
 - El pipeline hace la misma resolución por API (`LumaAggregator._resolver_por_api`), así que un `luma.com/slug` en `feeds.yaml` también funciona en CI sin depender de la página.
