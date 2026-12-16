@@ -17,6 +17,8 @@ function getPage() {
     if (p.includes('eventos')) return 'eventos';
     if (p.includes('suscribir')) return 'suscribir';
     if (p.includes('registrar')) return 'registrar';
+    // Páginas informativas: no cargan el calendario ni los destacados de la portada
+    if (/(acerca|desarrolladores|sumar-sitio)/.test(p)) return 'info';
     if (p.includes('comunidades')) return 'comunidades';
     return 'index';
 }

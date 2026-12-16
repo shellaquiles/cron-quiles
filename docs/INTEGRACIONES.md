@@ -24,9 +24,11 @@ Lista de objetos:
 `tests/test_integraciones.py` valida estas reglas, así que un PR con datos inválidos falla en CI.
 
 ## Cómo se agrega una entrada
-1. Quien usa los datos abre un issue con la plantilla **Agregar mi sitio o app** o un PR que edite `integraciones.json`.
-2. Una persona del equipo comprueba que el sitio exista, sea público y enlace a Cron-Quiles como fuente.
-3. Se fusiona el PR; la página se actualiza al publicarse.
+1. **Formulario (recomendado):** quien usa los datos llena [`sumar-sitio.html`](../gh-pages/sumar-sitio.html). El Worker valida los datos, comprueba si el sitio menciona a Cron-Quiles y avisa por correo a una persona del equipo con un enlace firmado.
+2. Esa persona revisa el sitio y **aprueba o rechaza** (el rechazo exige motivo y se le envía a quien solicitó). Al aprobar se abre un Pull Request que agrega la entrada a `integraciones.json`.
+3. Se fusiona el PR; la lista se actualiza al publicarse el sitio.
+
+Alternativas: un issue con la plantilla **Agregar mi sitio o app** o un PR que edite `integraciones.json` directamente. Detalles técnicos del Worker en [REGISTRO_COMUNIDADES.md](REGISTRO_COMUNIDADES.md).
 
 ## Criterios
 - No se enlazan sitios que no muestren datos de Cron-Quiles ni que no den atribución.

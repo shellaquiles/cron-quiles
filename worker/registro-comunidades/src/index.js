@@ -1,6 +1,13 @@
 import { aplicarFeedLuma, probarFeed } from './feed.js';
-import { feedYaIntegrado } from './github.js';
-import { correoConfirmacion, correoRevision, enviarCorreo } from './mail.js';
+import { feedYaIntegrado, integracionYaListada } from './github.js';
+import {
+  correoConfirmacion,
+  correoConfirmacionIntegracion,
+  correoRevision,
+  correoRevisionIntegracion,
+  enviarCorreo,
+} from './mail.js';
+import { probarSitio } from './sitio.js';
 import { handleRevisarGet, handleRevisarPost } from './revisar.js';
 import {
   dentroDeLimite,
@@ -11,7 +18,7 @@ import {
   reservarFeed,
 } from './solicitudes.js';
 import { nuevoId } from './util.js';
-import { claveFeed, validarSolicitud } from './validar.js';
+import { claveFeed, claveSitio, validarIntegracion, validarSolicitud } from './validar.js';
 
 const LIMITE_CUERPO = 10_000;
 
@@ -48,33 +55,46 @@ async function verificarTurnstile(env, token, ip, fetchImpl) {
   }
 }
 
-export async function handleRegistrar(request, env, fetchImpl = fetch) {
+/**
+ * Comprobaciones comunes de los formularios: origen, método, tamaño, campo trampa,
+ * límite por IP y Turnstile. Devuelve { respuesta } para terminar o { origen, cuerpo }.
+ */
+async function recibir(request, env, fetchImpl) {
   const origen = request.headers.get('Origin');
   if (!origen || !origenesPermitidos(env).includes(origen)) {
-    return new Response('Forbidden origin', { status: 403 });
+    return { respuesta: new Response('Forbidden origin', { status: 403 }) };
   }
-  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origen) });
-  if (request.method !== 'POST') return json({ error: 'Método no permitido.' }, 405, origen);
+  if (request.method === 'OPTIONS') return { respuesta: new Response(null, { status: 204, headers: cors(origen) }) };
+  if (request.method !== 'POST') return { respuesta: json({ error: 'Método no permitido.' }, 405, origen) };
 
   const texto = await request.text();
-  if (texto.length > LIMITE_CUERPO) return json({ error: 'Solicitud demasiado grande.' }, 413, origen);
+  if (texto.length > LIMITE_CUERPO) return { respuesta: json({ error: 'Solicitud demasiado grande.' }, 413, origen) };
   let cuerpo;
   try {
     cuerpo = JSON.parse(texto);
   } catch {
-    return json({ error: 'Solicitud inválida.' }, 400, origen);
+    return { respuesta: json({ error: 'Solicitud inválida.' }, 400, origen) };
   }
 
   // Campo trampa: los bots lo llenan; respondemos "ok" sin hacer nada.
-  if (cuerpo && cuerpo.empresa) return json({ ok: true }, 200, origen);
+  if (cuerpo && cuerpo.empresa) return { respuesta: json({ ok: true }, 200, origen) };
 
   const ip = request.headers.get('CF-Connecting-IP') || 'desconocida';
   if (!(await dentroDeLimite(env, ip))) {
-    return json({ error: 'Demasiados intentos. Prueba de nuevo en una hora.' }, 429, origen);
+    return { respuesta: json({ error: 'Demasiados intentos. Prueba de nuevo en una hora.' }, 429, origen) };
   }
   if (!(await verificarTurnstile(env, cuerpo?.turnstile, ip, fetchImpl))) {
-    return json({ error: 'No pudimos verificar que eres una persona. Recarga la página e inténtalo otra vez.' }, 400, origen);
+    return {
+      respuesta: json({ error: 'No pudimos verificar que eres una persona. Recarga la página e inténtalo otra vez.' }, 400, origen),
+    };
   }
+  return { origen, cuerpo };
+}
+
+export async function handleRegistrar(request, env, fetchImpl = fetch) {
+  const recibido = await recibir(request, env, fetchImpl);
+  if (recibido.respuesta) return recibido.respuesta;
+  const { origen, cuerpo } = recibido;
 
   const validacion = validarSolicitud(cuerpo);
   if (!validacion.ok) return json({ error: 'Revisa los datos del formulario.', errores: validacion.errores }, 422, origen);
@@ -104,11 +124,43 @@ export async function handleRegistrar(request, env, fetchImpl = fetch) {
   return json({ ok: true }, 200, origen);
 }
 
+/** Solicitud para aparecer en «Quién usa Cron-Quiles» (mismo flujo: correo, revisión firmada y PR). */
+export async function handleIntegracion(request, env, fetchImpl = fetch) {
+  const recibido = await recibir(request, env, fetchImpl);
+  if (recibido.respuesta) return recibido.respuesta;
+  const { origen, cuerpo } = recibido;
+
+  const validacion = validarIntegracion(cuerpo);
+  if (!validacion.ok) return json({ error: 'Revisa los datos del formulario.', errores: validacion.errores }, 422, origen);
+  const datos = validacion.valor;
+
+  const clave = `integ|${claveSitio(datos.url)}`;
+  if ((await feedReservado(env, clave)) || (await integracionYaListada(env, datos.url, fetchImpl))) {
+    return json({ error: 'Ese sitio ya está en la lista o en revisión.', errores: { url: 'Ya aparece o está en revisión.' } }, 409, origen);
+  }
+
+  const probe = await probarSitio(datos.url, fetchImpl);
+  const sol = { ...datos, tipo: 'integracion', id: nuevoId(), estado: 'pendiente', probe, creada_en: new Date().toISOString() };
+  await guardar(env, sol);
+  await reservarFeed(env, clave, sol.id);
+
+  try {
+    await enviarCorreo(env, correoRevisionIntegracion(env, sol, await enlaceRevision(env, sol.id)), fetchImpl);
+  } catch {
+    await env.REGISTRO_KV.delete(`sol:${sol.id}`);
+    await liberarFeed(env, clave);
+    return json({ error: 'No pudimos registrar tu solicitud. Inténtalo más tarde o escribe a cronquiles@shellaquiles.org.' }, 502, origen);
+  }
+  await enviarCorreo(env, correoConfirmacionIntegracion(env, sol), fetchImpl).catch(() => {});
+  return json({ ok: true }, 200, origen);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/salud') return Response.json({ ok: true, service: 'cronquiles-registro' });
     if (url.pathname === '/registrar') return handleRegistrar(request, env);
+    if (url.pathname === '/integraciones') return handleIntegracion(request, env);
     if (url.pathname === '/revisar' && request.method === 'GET') return handleRevisarGet(request, env);
     if (url.pathname === '/revisar' && request.method === 'POST') return handleRevisarPost(request, env);
     return new Response('Not Found', { status: 404 });

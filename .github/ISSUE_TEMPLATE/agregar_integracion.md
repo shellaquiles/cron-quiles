@@ -17,4 +17,4 @@ assignees: ''
 - [ ] Mi sitio o app es público y ya muestra eventos de Cron-Quiles.
 - [ ] Incluyo un enlace de atribución a https://cronquiles.shellaquiles.org (por ejemplo, "Datos: Cron-Quiles").
 
-> También puedes abrir un Pull Request agregando tu entrada a `gh-pages/integraciones.json` (ver `docs/INTEGRACIONES.md`).
+> Más rápido: usa el formulario en https://cronquiles.shellaquiles.org/sumar-sitio.html. También puedes abrir un Pull Request agregando tu entrada a `gh-pages/integraciones.json` (ver `docs/INTEGRACIONES.md`).

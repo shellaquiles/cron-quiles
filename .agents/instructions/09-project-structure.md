@@ -91,6 +91,7 @@ cron-quiles/
 │   ├── index.html                  # Página principal con calendario embebido
 │   ├── eventos.html / comunidades.html / suscribir.html  # Calendario, directorio y guía de suscripción
 │   ├── registrar.html              # Registro de comunidades (Worker)
+│   ├── sumar-sitio.html            # Formulario para aparecer en «Quién usa Cron-Quiles» (Worker, POST /integraciones)
 │   ├── acerca.html                 # Qué es Cron-Quiles (SEO/IA)
 │   ├── desarrolladores.html        # Documentación de datos abiertos
 │   ├── integraciones.json          # Lista pública de integraciones (a mano, versionada)

@@ -48,7 +48,7 @@ Si lideras un grupo de usuarios, capítulo local o gremio tecnológico con agend
 * [ ] Consulta el catálogo activo en [docs/COMMUNITIES.md](docs/COMMUNITIES.md). Los feeds sin actividad se archivan conservando su historial ([docs/DEPURACION_COMUNIDADES.md](docs/DEPURACION_COMUNIDADES.md)).
 
 ### Usar los datos en tu sitio o app
-El JSON y el `.ics` son archivos estáticos, sin llave de API, documentados en **[desarrolladores.html](https://cronquiles.shellaquiles.org/desarrolladores.html)**. Si los usas, puedes aparecer en la lista «Quién usa Cron-Quiles» con la plantilla **[Agregar mi sitio o app](https://github.com/shellaquiles/cron-quiles/issues/new?template=agregar_integracion.md)** o con un PR a `gh-pages/integraciones.json` (ver [docs/INTEGRACIONES.md](docs/INTEGRACIONES.md)).
+El JSON y el `.ics` son archivos estáticos, sin llave de API, documentados en **[desarrolladores.html](https://cronquiles.shellaquiles.org/desarrolladores.html)**. Si los usas, puedes aparecer en la lista «Quién usa Cron-Quiles» con la plantilla **[Agregar mi sitio o app](https://github.com/shellaquiles/cron-quiles/issues/new?template=agregar_integracion.md)** o con el formulario [sumar-sitio.html](https://cronquiles.shellaquiles.org/sumar-sitio.html), que sigue el mismo flujo de revisión que el registro de comunidades (ver [docs/INTEGRACIONES.md](docs/INTEGRACIONES.md)).
 
 ### Suscripción a tu Calendario Personal
 Mantén tu agenda al día en tu cliente de calendario preferido:
@@ -192,6 +192,7 @@ cron-quiles/
 │   ├── comunidades.html            # Catálogo de comunidades aliadas
 │   ├── suscribir.html              # Guía de suscripción iCal / WebCal
 │   ├── registrar.html              # Formulario de registro de comunidades
+│   ├── sumar-sitio.html            # Formulario «Quién usa Cron-Quiles» (Worker)
 │   ├── acerca.html                 # «¿Qué es Cron-Quiles?» (datos clave y FAQ)
 │   ├── desarrolladores.html        # Datos abiertos: JSON/ICS, campos y ejemplos
 │   ├── integraciones.json          # Sitios y apps que usan los datos (se edita a mano)

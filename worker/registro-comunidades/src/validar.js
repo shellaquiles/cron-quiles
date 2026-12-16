@@ -93,6 +93,25 @@ export function normalizarFeed(entrada) {
   );
 }
 
+/** URL https pública (sin usuario, contraseña ni puerto). Devuelve la URL limpia o lanza ErrorValidacion. */
+export function urlHttpsPublica(entrada, etiqueta = 'La URL') {
+  let url;
+  try {
+    url = new URL(String(entrada || '').trim());
+  } catch {
+    throw new ErrorValidacion(`${etiqueta} no es válida.`);
+  }
+  if (url.protocol !== 'https:') throw new ErrorValidacion(`${etiqueta} debe empezar con https://`);
+  if (url.username || url.password || url.port) {
+    throw new ErrorValidacion(`${etiqueta} no puede incluir usuario, contraseña ni puerto.`);
+  }
+  if (!esHostPublico(url.hostname.toLowerCase())) throw new ErrorValidacion(`${etiqueta} debe ser pública.`);
+  url.hash = '';
+  const texto = url.toString();
+  if (texto.length > 300) throw new ErrorValidacion(`${etiqueta} es demasiado larga.`);
+  return texto;
+}
+
 function urlHttpsOpcional(valor) {
   if (!valor) return '';
   try {
@@ -162,6 +181,65 @@ export function validarSolicitud(cuerpo) {
       plataforma: feed.plataforma,
     },
   };
+}
+
+/**
+ * Valida el formulario «Quién usa Cron-Quiles». Mismos límites que
+ * gh-pages/integraciones.json (nombre ≤ 60, descripción ≤ 120, https).
+ */
+export function validarIntegracion(cuerpo) {
+  const errores = {};
+  const c = cuerpo && typeof cuerpo === 'object' ? cuerpo : {};
+
+  const nombre = unaLinea(c.nombre);
+  if (nombre.length < 3 || nombre.length > 60) errores.nombre = 'El nombre debe tener entre 3 y 60 caracteres.';
+
+  const descripcion = unaLinea(c.descripcion);
+  if (descripcion.length < 10 || descripcion.length > 120) {
+    errores.descripcion = 'La descripción debe tener entre 10 y 120 caracteres.';
+  }
+
+  const contactoNombre = unaLinea(c.contacto_nombre);
+  if (contactoNombre.length < 2 || contactoNombre.length > 80) errores.contacto_nombre = 'Indica tu nombre.';
+
+  const correo = unaLinea(c.contacto_correo).toLowerCase();
+  if (correo.length > 120 || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(correo)) {
+    errores.contacto_correo = 'Escribe un correo válido.';
+  }
+
+  if (c.acepta !== true) errores.acepta = 'Debes confirmar que cumples los requisitos.';
+
+  let url = '';
+  try {
+    url = urlHttpsPublica(c.url, 'La dirección de tu sitio');
+    if (new URL(url).hostname.endsWith('cronquiles.shellaquiles.org')) {
+      errores.url = 'Indica el sitio que usa los datos, no el de Cron-Quiles.';
+    }
+  } catch (e) {
+    if (!(e instanceof ErrorValidacion)) throw e;
+    errores.url = e.message;
+  }
+
+  if (Object.keys(errores).length) return { ok: false, errores };
+  return {
+    ok: true,
+    valor: { nombre, descripcion, url, contacto_nombre: contactoNombre, contacto_correo: correo },
+  };
+}
+
+/** Clave estable de un sitio (sin esquema, www, parámetros ni barra final). */
+export function claveSitio(url) {
+  try {
+    const u = new URL(url);
+    return `${u.hostname.toLowerCase().replace(/^www\./, '')}${u.pathname.replace(/\/+$/, '')}`;
+  } catch {
+    return String(url).toLowerCase();
+  }
+}
+
+/** Clave de reserva en KV según el tipo de solicitud (comunidad o integración). */
+export function claveSolicitud(sol) {
+  return sol.tipo === 'integracion' ? `integ|${claveSitio(sol.url)}` : claveFeed(sol.feed);
 }
 
 /** Clave estable de un feed para detectar duplicados. */

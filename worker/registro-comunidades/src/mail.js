@@ -92,6 +92,71 @@ export function correoRechazada(env, sol, motivo) {
   };
 }
 
+export function datosIntegracionHtml(sol) {
+  return `<table style="border-collapse:collapse;font-size:14px;">
+${fila('Sitio o app', `<strong>${escapeHtml(sol.nombre)}</strong>`)}
+${fila('Dirección', `<a href="${escapeHtml(sol.url)}">${escapeHtml(sol.url)}</a>`)}
+${fila('Descripción', escapeHtml(sol.descripcion))}
+</table>`;
+}
+
+export function correoRevisionIntegracion(env, sol, enlaceRevision) {
+  const prueba = sol.probe ? `${sol.probe.ok ? '✅' : '⚠️'} ${escapeHtml(sol.probe.detalle)}` : 'Sin prueba.';
+  return {
+    to: env.MAIL_TO,
+    replyTo: sol.contacto_correo,
+    subject: `Nuevo sitio por revisar: ${unaLinea(sol.nombre)}`,
+    html: layout({
+      kicker: 'Quién usa Cron-Quiles',
+      titulo: `Nueva solicitud: ${sol.nombre}`,
+      cuerpo: `${datosIntegracionHtml(sol)}
+<p style="margin:14px 0 0 0;"><strong>Atribución:</strong> ${prueba}</p>
+<p style="margin:6px 0 0 0;"><strong>Contacto:</strong> ${escapeHtml(sol.contacto_nombre)} &lt;${escapeHtml(sol.contacto_correo)}&gt; (puedes responder a este correo)</p>
+${boton(enlaceRevision, 'Revisar y decidir')}`,
+      pie: 'El enlace caduca en 14 días y solo permite una decisión. Al aprobar se abre un Pull Request que agrega el sitio a gh-pages/integraciones.json.',
+    }),
+  };
+}
+
+export function correoConfirmacionIntegracion(env, sol) {
+  return {
+    to: sol.contacto_correo,
+    subject: 'Recibimos la solicitud de tu sitio para Cron-Quiles',
+    html: layout({
+      kicker: 'Solicitud recibida',
+      titulo: `Gracias, ${sol.contacto_nombre}`,
+      cuerpo: `<p>Recibimos la solicitud para mostrar a <strong>${escapeHtml(sol.nombre)}</strong> en «Quién usa Cron-Quiles». Una persona del equipo la revisará y te avisaremos por este correo.</p>${datosIntegracionHtml(sol)}`,
+      pie: `¿Algo que corregir? Responde a este correo o escribe a ${escapeHtml(env.MAIL_TO)}.`,
+    }),
+  };
+}
+
+export function correoAprobadaIntegracion(env, sol, prUrl) {
+  return {
+    to: sol.contacto_correo,
+    subject: `Aprobamos a ${unaLinea(sol.nombre)} en «Quién usa Cron-Quiles»`,
+    html: layout({
+      kicker: 'Solicitud aprobada',
+      titulo: `${sol.nombre} ya va en camino a la lista`,
+      cuerpo: `<p>Aprobamos tu solicitud. Preparamos el cambio en el repositorio público (<a href="${escapeHtml(prUrl)}">ver cambio</a>); en cuanto se integre y se publique el sitio, aparecerás en la lista.</p>`,
+      pie: `Dudas: responde a este correo o escribe a ${escapeHtml(env.MAIL_TO)}.`,
+    }),
+  };
+}
+
+export function correoRechazadaIntegracion(env, sol, motivo) {
+  return {
+    to: sol.contacto_correo,
+    subject: `Sobre tu solicitud de ${unaLinea(sol.nombre)} en Cron-Quiles`,
+    html: layout({
+      kicker: 'Solicitud no aprobada',
+      titulo: `Por ahora no pudimos agregar a ${sol.nombre}`,
+      cuerpo: `<p>Revisamos tu solicitud y por ahora no la podemos agregar a la lista.</p><p><strong>Motivo:</strong> ${escapeHtml(motivo)}</p><p>Puedes volver a enviarla cuando se resuelva.</p>`,
+      pie: `Si crees que es un error, responde a este correo o escribe a ${escapeHtml(env.MAIL_TO)}.`,
+    }),
+  };
+}
+
 /** Lista de copias ocultas (MAIL_BCC, separadas por comas), sin vacíos ni el propio destinatario. */
 export function copiasOcultas(env, para) {
   return String(env.MAIL_BCC || '')

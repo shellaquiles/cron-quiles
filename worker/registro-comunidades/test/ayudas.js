@@ -38,7 +38,7 @@ export const COMUNIDADES_BASE =
 const b64 = (t) => Buffer.from(t, 'utf8').toString('base64');
 
 /** fetch simulado: registra las llamadas y responde según la URL. */
-export function fetchFalso({ turnstile = true, resend = 200, feedTexto, github = {} } = {}) {
+export function fetchFalso({ turnstile = true, resend = 200, feedTexto, sitioTexto, github = {} } = {}) {
   const llamadas = [];
   const impl = async (url, opciones = {}) => {
     const u = String(url);
@@ -53,11 +53,13 @@ export function fetchFalso({ turnstile = true, resend = 200, feedTexto, github =
       if (u.includes('/git/ref/heads/')) return ok({ object: { sha: 'abc123' } });
       if (u.includes('/contents/config/feeds.yaml') && metodo === 'GET') return ok({ content: b64(github.feeds ?? FEEDS_BASE), sha: 'sf' });
       if (u.includes('/contents/docs/COMMUNITIES.md') && metodo === 'GET') return ok({ content: b64(COMUNIDADES_BASE), sha: 'sc' });
+      if (u.includes('/contents/gh-pages/integraciones.json') && metodo === 'GET') return ok({ content: b64(github.integraciones ?? '[]\n'), sha: 'si' });
       if (u.includes('/git/refs')) return ok({}, 201);
       if (u.includes('/contents/') && metodo === 'PUT') return ok({}, 200);
       if (u.endsWith('/pulls')) return ok({ number: 77, html_url: 'https://github.com/shellaquiles/cron-quiles/pull/77' }, 201);
       if (u.includes('/labels')) return ok([]);
     }
+    if (u.startsWith('https://miapp.example')) return new Response(sitioTexto ?? '<a href="https://cronquiles.shellaquiles.org">Datos: Cron-Quiles</a>');
     // Calendarios de prueba
     return new Response(feedTexto ?? 'BEGIN:VCALENDAR\nBEGIN:VEVENT\nEND:VEVENT\nBEGIN:VEVENT\nEND:VEVENT\nEND:VCALENDAR', { status: 200 });
   };
@@ -79,6 +81,24 @@ export const FORMULARIO = {
 
 export function peticionRegistro(cuerpo, origen = 'https://cronquiles.shellaquiles.org') {
   return new Request('https://registro-cronquiles.shellaquiles.org/registrar', {
+    method: 'POST',
+    headers: { Origin: origen, 'content-type': 'application/json', 'CF-Connecting-IP': '203.0.113.9' },
+    body: JSON.stringify(cuerpo),
+  });
+}
+
+export const FORMULARIO_INTEGRACION = {
+  nombre: 'Mi App Tech',
+  url: 'https://miapp.example/eventos',
+  descripcion: 'Muestra los próximos meetups presenciales en nuestra portada.',
+  contacto_nombre: 'Luis Pérez',
+  contacto_correo: 'Luis@Example.com',
+  acepta: true,
+  turnstile: 'token-ok',
+};
+
+export function peticionIntegracion(cuerpo, origen = 'https://cronquiles.shellaquiles.org') {
+  return new Request('https://registro-cronquiles.shellaquiles.org/integraciones', {
     method: 'POST',
     headers: { Origin: origen, 'content-type': 'application/json', 'CF-Connecting-IP': '203.0.113.9' },
     body: JSON.stringify(cuerpo),
