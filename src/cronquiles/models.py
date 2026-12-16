@@ -683,8 +683,9 @@ class EventNormalized:
         Returns:
             True si el evento es online, False si es presencial
         """
-        location_lower = self.location.lower()
-        description_lower = self.description.lower()
+        # location/description pueden ser None si el feed no los trae
+        location_lower = (self.location or "").lower()
+        description_lower = (self.description or "").lower()
 
         # 0. Prioridad máxima: Flag explícito (ej: de structured data)
         if hasattr(self, "forced_online") and self.forced_online:
@@ -1361,7 +1362,7 @@ class EventNormalized:
                 # Si es presencial pero no tenemos ubicación, intentar inferir de la descripción/URL
                 # Si el grupo menciona CDMX o la URL es de México, usar México|CDMX
                 grupo_lower = grupo.lower()
-                desc_lower = self.description.lower()
+                desc_lower = (self.description or "").lower()
                 url_lower = (self.url + " " + self.source_url).lower()
 
                 if any(
@@ -1532,7 +1533,9 @@ class EventNormalized:
                                 parts.append(address)
 
                             new_location = ", ".join(parts).strip()
-                            if new_location and len(new_location) > len(self.location):
+                            if new_location and len(new_location) > len(
+                                self.location or ""
+                            ):
                                 self.location = new_location
 
                                 # Re-extraer detalles geográficos inmediatamente
@@ -1580,7 +1583,9 @@ class EventNormalized:
                             parts.append(addr)
 
                         new_location = ", ".join(parts).strip()
-                        if new_location and len(new_location) > len(self.location):
+                        if new_location and len(new_location) > len(
+                            self.location or ""
+                        ):
                             self.location = new_location
 
                             # Re-extraer detalles geográficos inmediatamente

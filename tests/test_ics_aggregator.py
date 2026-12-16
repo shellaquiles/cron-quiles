@@ -40,6 +40,18 @@ class TestEventNormalized(unittest.TestCase):
         self.assertIn("meetup python", event_norm.title.lower())
         self.assertNotIn("🐍", event_norm.title)
 
+    def test_is_online_con_location_y_description_nulos(self):
+        """Un evento sin location ni description (None) no debe romper el pipeline."""
+        event = Event()
+        event.add("summary", "Evento sin ubicación")
+        event.add("dtstart", datetime(2024, 3, 15, 18, 0, 0, tzinfo=tz.UTC))
+
+        event_norm = EventNormalized(event, "https://example.com/feed.ics")
+        event_norm.location = None
+        event_norm.description = None
+
+        self.assertIsInstance(event_norm._is_online(), bool)
+
     def test_extract_tags(self):
         """Test de extracción de tags."""
         event = Event()
