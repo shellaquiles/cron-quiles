@@ -27,17 +27,32 @@ async function leerTextoLimitado(respuesta) {
  * (HTTP 429, no es evento, sin id), devuelve null y se conserva el enlace original.
  */
 export async function resolverCalendarioLuma(enlace, fetchImpl = fetch) {
-  try {
-    const r = await fetchImpl(enlace, {
-      headers: { 'user-agent': UA, accept: 'text/html' },
+  const urlIcs = (id) => `https://api2.luma.com/ics/get?entity=calendar&id=${id}`;
+  const pedir = async (url, accept) => {
+    const r = await fetchImpl(url, {
+      headers: { 'user-agent': UA, accept },
       redirect: 'follow',
       signal: AbortSignal.timeout(8000),
     });
-    if (!r.ok) return null;
-    const html = await leerTextoLimitado(r);
-    const m = html.match(/"event":\{"api_id":"evt-[\w]+","calendar_api_id":"(cal-[\w]+)"/);
-    if (!m) return null;
-    return `https://api2.luma.com/ics/get?entity=calendar&id=${m[1]}`;
+    return r.ok ? leerTextoLimitado(r) : null;
+  };
+  try {
+    // 1) API JSON de Luma: la página HTML responde 429 a las IPs de servidores
+    //    (Cloudflare, GitHub Actions), pero esta API no.
+    const slug = new URL(enlace).pathname.split('/').filter(Boolean)[0];
+    try {
+      const texto = await pedir(`https://api2.luma.com/url?url=${encodeURIComponent(slug)}`, 'application/json');
+      const d = texto ? JSON.parse(texto) : null;
+      if (d?.kind === 'calendar') return null;
+      const id = d?.kind === 'event' ? d?.data?.event?.calendar_api_id : null;
+      if (/^cal-[\w]+$/.test(id || '')) return urlIcs(id);
+    } catch {
+      // se intenta con la página
+    }
+    // 2) Respaldo: la página del evento incluye el id del calendario.
+    const html = await pedir(enlace, 'text/html');
+    const m = html?.match(/"event":\{"api_id":"evt-[\w]+","calendar_api_id":"(cal-[\w]+)"/);
+    return m ? urlIcs(m[1]) : null;
   } catch {
     return null;
   }
