@@ -97,6 +97,10 @@
         .sub-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
         html.light .sub-note a { color: var(--text); }
             .dev-code { margin-top: 0.6rem; padding: 0.9rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; font: 0.78rem/1.6 var(--font-mono); color: var(--text); }
+        .dev-code { position: relative; padding-right: 5.5rem; }
+        .dev-copy { position: absolute; top: 0.5rem; right: 0.5rem; padding: 0.3rem 0.65rem; font: 700 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text); background: var(--surface, var(--bg)); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+        .dev-copy:hover, .dev-copy:focus-visible { border-color: var(--text); }
+        .dev-copy.copiado { color: var(--bg); background: var(--text); }
         .dev-list { margin: 0.6rem 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; line-height: 1.6; }
         .dev-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; line-height: 1.5; }
         .dev-table th, .dev-table td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); }
@@ -359,6 +363,31 @@ for e in proximos[:5]:
         } catch (err) {
             ul.style.display = 'none'; vacio.style.display = 'block';
         }
+    </script>
+    <script>
+        // Botón «Copiar» en cada bloque de código
+        document.querySelectorAll('pre.dev-code').forEach(function (pre) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'dev-copy';
+            btn.textContent = 'Copiar';
+            btn.setAttribute('aria-label', 'Copiar el código al portapapeles');
+            btn.addEventListener('click', async function () {
+                var texto = pre.querySelector('code').innerText;
+                try {
+                    await navigator.clipboard.writeText(texto);
+                } catch (e) {
+                    var ta = document.createElement('textarea');
+                    ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                    document.body.appendChild(ta); ta.select();
+                    try { document.execCommand('copy'); } finally { ta.remove(); }
+                }
+                btn.textContent = '¡Copiado!';
+                btn.classList.add('copiado');
+                setTimeout(function () { btn.textContent = 'Copiar'; btn.classList.remove('copiado'); }, 1800);
+            });
+            pre.appendChild(btn);
+        });
     </script>
 </body>
 </html>
