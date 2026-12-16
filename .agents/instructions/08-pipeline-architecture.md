@@ -90,6 +90,7 @@ Un dato inesperado de un feed (por ejemplo `location` o `description` en `None`)
   (ej. `cronquiles-mx-cmx.ics`, `cronquiles-online.json`).
 - **Metadatos para el frontend**: `gh-pages/data/states_metadata.json` (conteos, meses activos, emojis).
 - **Docs**: Se ejecuta `tools/update_communities_status.py` para actualizar `docs/COMMUNITIES.md`.
+- **Para IA (paso 9)**: `tools/generate_llms_full.py` genera `gh-pages/llms-full.txt` a partir de `config/llms-full.template.txt` (marcadores `{{COMUNIDADES}}` e `{{INTEGRACIONES}}`). Va en try/except: si falla, solo se registra y el sitio se publica igual. El archivo está en `.gitignore`.
 
 Los estilos y el HTML/JS del sitio viven en la carpeta **`gh-pages/`** en la rama **main**; no hay una copia “propia” de estilos en la rama `gh-pages`. En cada despliegue se copia todo `gh-pages/*` desde main (más `data/` generados) a la rama `gh-pages`.
 
@@ -140,6 +141,8 @@ La página que ves en `https://cronquiles.shellaquiles.org/` (dominio propio, `g
 | `data/history.json` | Base de datos de eventos (persistida entre ejecuciones). |
 | `data/geocoding_cache.json` | Cache de geocoding. |
 | `data/luma_url_cache.json` | Cache de URLs de Luma. |
+| `config/llms-full.template.txt` | Plantilla de `llms-full.txt`; el texto fijo se edita aquí, no en el archivo generado. |
+| `gh-pages/integraciones.json` | Lista manual de sitios que usan los datos (validada por `tests/test_integraciones.py`). |
 | `gh-pages/` (en main) | HTML, CSS, JS y lugar donde el pipeline escribe `gh-pages/data/`. |
 | Rama `gh-pages` | Contenido publicado: copia de `gh-pages/*` + `data/` + `docs/COMMUNITIES.md`. |
 

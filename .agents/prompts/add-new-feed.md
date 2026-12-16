@@ -5,7 +5,7 @@ description: "Prompt estandarizado para inyectar una nueva URL de Meetup, Luma o
 
 # Añadir Nuevo Feed
 
-> **Ruta normal:** las comunidades se registran solas desde el formulario de `comunidades.html`; el Worker abre un PR con el alta tras aprobación manual (ver `docs/REGISTRO_COMUNIDADES.md`). Usa este prompt solo para altas manuales hechas por el equipo.
+> **Ruta normal:** las comunidades se registran solas desde el formulario de `registrar.html`; el Worker abre un PR con el alta tras aprobación manual (ver `docs/REGISTRO_COMUNIDADES.md`). Usa este prompt solo para altas manuales hechas por el equipo.
 
 Para solicitarle al Agente o Copilot que añada un nuevo Feed, simplemente invoca el siguiente Prompt y provee los datos necesarios.
 
