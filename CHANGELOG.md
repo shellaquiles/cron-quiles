@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), v
 ## [Unreleased]
 
 ### Added
+- Workflow `pipeline-check.yml`: corre el pipeline completo con el historial de producción en cada PR (sin desplegar).
 - **Registro de comunidades automatizado**: formulario en `comunidades.html` + Worker de Cloudflare (`worker/registro-comunidades/`, `registro-cronquiles.shellaquiles.org`). Valida y prueba el feed, avisa por correo a `cronquiles@shellaquiles.org` con un enlace firmado de revisión y, tras aprobación manual, abre un Pull Request con el alta en `config/feeds.yaml` y `docs/COMMUNITIES.md`. Ver `docs/REGISTRO_COMUNIDADES.md`.
 - **`tools/prune_inactive_communities.py`** (`make tools-prune-inactive[-apply]`): archiva en `config/feeds_inactive.yaml` los feeds sin actividad conservando `data/history.json`.
 - Dominio propio `cronquiles.shellaquiles.org` (archivo `gh-pages/CNAME`, URLs canónicas, sitemap y robots actualizados).
@@ -14,6 +15,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), v
 - `config/feeds.yaml`: de 100 a 49 feeds; 51 comunidades inactivas pasaron a `config/feeds_inactive.yaml`.
 
 ### Fixed
+- **Pipeline de publicación**: `location`/`description` en `None` tumbaban `_is_online()` y `HistoryManager.merge_events`, por lo que el sitio no se publicaba desde el 13-dic.
+- **Aislamiento por evento**: un evento defectuoso ya no interrumpe el pipeline; se omite, se registra (`eventos_omitidos`) y se avisa al final del log y como anotación de GitHub Actions.
 - El botón "Registrar mi Comunidad" apuntaba a una plantilla de issue inexistente.
 
 ---

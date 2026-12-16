@@ -255,6 +255,9 @@ class ICSAggregator:
 
         self.history_manager = HistoryManager()
 
+        # Eventos omitidos por error en alguna etapa (se reportan al final)
+        self.eventos_omitidos: List[str] = []
+
         # Initialize specific aggregators
         self.aggregators = {
             "eventbrite": EventbriteAggregator(self.session),
@@ -352,7 +355,7 @@ class ICSAggregator:
                 group.sort(
                     key=lambda e: (
                         bool(e.url and e.url.startswith("http")),
-                        len(e.description),
+                        len(e.description or ""),
                     ),
                     reverse=True,
                 )
@@ -376,6 +379,44 @@ class ICSAggregator:
 
         logger.info(f"Deduplicación: {len(events)} -> {len(deduplicated)} eventos")
         return deduplicated
+
+    def _omitir(self, etapa: str, evento, error: Exception) -> None:
+        """Registra un evento omitido por error sin interrumpir el pipeline."""
+        titulo = getattr(evento, "title", "?")
+        url = getattr(evento, "url", "")
+        mensaje = f"[{etapa}] {titulo} ({url}): {type(error).__name__}: {error}"
+        logger.error("Evento omitido %s", mensaje)
+        self.eventos_omitidos.append(mensaje)
+
+    def _filtrar_por_pais(self, events: List[EventNormalized]) -> List[EventNormalized]:
+        """Conserva eventos de México u online; omite los que fallen al evaluarse."""
+        resultado = []
+        for e in events:
+            try:
+                if e.country_code == "MX" or e._is_online():
+                    resultado.append(e)
+            except Exception as err:
+                self._omitir("filtro-pais", e, err)
+        return resultado
+
+    def _por_geocodificar(self, events: List[EventNormalized]) -> List[EventNormalized]:
+        """Eventos presenciales sin estado o ciudad; omite los que fallen al evaluarse."""
+        resultado = []
+        for e in events:
+            try:
+                if not e._is_online() and (not e.state_code or not e.city):
+                    resultado.append(e)
+            except Exception as err:
+                self._omitir("geocodificacion", e, err)
+        return resultado
+
+    def _geocodificar(self, event: EventNormalized):
+        """Geocodifica un evento. Devuelve (exito, uso_api); nunca lanza."""
+        try:
+            return event.geocode_location(self.geocoding_cache)
+        except Exception as err:
+            self._omitir("geocodificacion", event, err)
+            return False, False
 
     def aggregate_feeds(
         self, feed_urls: List[str], manual_data: Optional[List[Dict]] = None
@@ -423,27 +464,27 @@ class ICSAggregator:
 
         # 2. Process manual events
         if manual_data:
-            events = self.aggregators["manual"].extract(manual_data)
-            all_events.extend(events)
+            try:
+                events = self.aggregators["manual"].extract(manual_data)
+                all_events.extend(events)
+            except Exception as e:
+                logger.error("Error extrayendo eventos manuales: %s", e)
+                self.eventos_omitidos.append(f"[manuales] {type(e).__name__}: {e}")
 
         # 2.5 Filter events by country (Only Mexico or Online)
         before_filter_count = len(all_events)
-        all_events = [e for e in all_events if e.country_code == "MX" or e._is_online()]
+        all_events = self._filtrar_por_pais(all_events)
         if len(all_events) < before_filter_count:
             logger.info(
                 f"Filtered out {before_filter_count - len(all_events)} non-Mexico / non-Online events."
             )
 
         # 3. Geocoding (Healing) Phase 1 - Live Events
-        to_geocode = [
-            e
-            for e in all_events
-            if not e._is_online() and (not e.state_code or not e.city)
-        ]
+        to_geocode = self._por_geocodificar(all_events)
         if to_geocode:
             logger.info(f"Geocoding {len(to_geocode)} new events...")
             for event in to_geocode:
-                _, used_api = event.geocode_location(self.geocoding_cache)
+                _, used_api = self._geocodificar(event)
                 if used_api:
                     time.sleep(1.1)
             self.save_geocoding_cache()
@@ -453,6 +494,8 @@ class ICSAggregator:
         deduplicated_new = self.deduplicate_events(all_events)
         self.history_manager.load_history()
         self.history_manager.merge_events(deduplicated_new)
+        self.eventos_omitidos.extend(self.history_manager.omitidos)
+        self.history_manager.omitidos = []
         self.history_manager.save_history()
 
         # 5. Get Complete List
@@ -466,18 +509,14 @@ class ICSAggregator:
 
         # 6. Geocoding (Healing) Phase 2 - Full List (including historic)
         # En fast_mode se omite para reducir tiempo (los datos ya vienen de caché/historial).
-        to_geocode_final = [
-            e
-            for e in final_events
-            if not e._is_online() and (not e.state_code or not e.city)
-        ]
+        to_geocode_final = self._por_geocodificar(final_events)
         if to_geocode_final and not self.fast_mode:
             max_to_geocode = 100
             to_process = to_geocode_final[:max_to_geocode]
             logger.info(f"Healing location data: Geocoding {len(to_process)} events...")
 
             for event in to_process:
-                success, used_api = event.geocode_location(self.geocoding_cache)
+                success, used_api = self._geocodificar(event)
                 if used_api:
                     time.sleep(1.1)
                 if success:
@@ -499,11 +538,15 @@ class ICSAggregator:
             # Sync back to history manager to ensure consistency with latest deduplication logic
             self.history_manager.events = {}
             for event in final_events:
-                dict_val = event.to_dict()
-                key = (
-                    dict_val.get("hash_key")
-                    or f"{dict_val['title']}_{dict_val['dtstart']}"
-                )
+                try:
+                    dict_val = event.to_dict()
+                    key = (
+                        dict_val.get("hash_key")
+                        or f"{dict_val['title']}_{dict_val['dtstart']}"
+                    )
+                except Exception as err:
+                    self._omitir("sincronizacion", event, err)
+                    continue
                 self.history_manager.events[key] = dict_val
             self.history_manager.save_history()
 

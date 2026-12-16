@@ -1,0 +1,78 @@
+name: Verificación del pipeline
+
+# Corre el pipeline COMPLETO con el historial de producción, pero sin publicar
+# nada (las pruebas unitarias y el lint viven en tests.yml). Así un dato
+# inesperado de algún feed rompe el PR y no la publicación del sitio después
+# de fusionar.
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'tools/**'
+      - 'config/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/pipeline-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Restaurar estado de producción (solo lectura)
+        run: |
+          if git fetch origin gh-pages 2>/dev/null; then
+            git show origin/gh-pages:data/history.json > data/history.json 2>/dev/null || echo "Sin history.json previo"
+            git show origin/gh-pages:data/geocoding_cache.json > data/geocoding_cache.json 2>/dev/null || echo "Sin geocoding_cache.json previo"
+          else
+            echo "No existe la rama gh-pages; se usa el historial del repo"
+          fi
+
+      - name: Ejecutar el pipeline completo (sin desplegar)
+        run: |
+          mkdir -p gh-pages/data
+          uv run python -m cronquiles.main --all-cities --json --output-dir gh-pages/data/ 2>&1 | tee pipeline.log
+
+      - name: Verificar resultado
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          with open("gh-pages/data/cronquiles-mexico.json", encoding="utf-8") as f:
+              data = json.load(f)
+          eventos = data["events"] if isinstance(data, dict) else data
+          print(f"Eventos generados: {len(eventos)}")
+          if not eventos:
+              sys.exit("El pipeline no generó eventos")
+          PY
+          if grep -q "evento(s) omitido(s) por error" pipeline.log; then
+            echo "::warning title=Pipeline::Hubo eventos omitidos por error; revisa el log del paso anterior."
+          fi

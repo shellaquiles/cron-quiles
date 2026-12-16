@@ -427,6 +427,15 @@ def main():
 
     logger.info(f"Total de eventos unificados: {len(all_events)}")
 
+    if aggregator.eventos_omitidos:
+        resumen = f"{len(aggregator.eventos_omitidos)} evento(s) omitido(s) por error"
+        logger.warning("⚠ %s:", resumen)
+        for mensaje in aggregator.eventos_omitidos:
+            logger.warning("  - %s", mensaje)
+        # Anotación visible en la interfaz de GitHub Actions
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::warning title=Cron-Quiles::{resumen}. Revisa el log.")
+
     # 4. Preparar directorio de salida
     output_path = Path(args.output_dir)
     output_path.mkdir(parents=True, exist_ok=True)
