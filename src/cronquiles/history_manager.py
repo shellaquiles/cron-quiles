@@ -17,6 +17,7 @@ class HistoryManager:
     def __init__(self, history_file: str = "data/history.json"):
         self.history_file = history_file
         self.events: Dict[str, dict] = {}  # Key: hash_key, Value: Event dict
+        self.omitidos: List[str] = []  # Eventos omitidos por error al fusionar
         self._ensure_data_dir()
 
     def _ensure_data_dir(self):
@@ -75,6 +76,9 @@ class HistoryManager:
         """
         Fusiona nuevos eventos con la historia existente.
 
+        Un evento que falle al fusionarse se omite y se registra en
+        ``self.omitidos``; no interrumpe a los demás.
+
         Args:
             new_events: Lista de objetos EventNormalized recolectados recientemente.
         """
@@ -82,63 +86,77 @@ class HistoryManager:
         update_count = 0
 
         for event in new_events:
-            event_dict = event.to_dict()
-            # Usar hash_key para merge consistente
-            key = event_dict.get("hash_key")
-            if not key:
-                key = f"{event_dict['title']}_{event_dict['dtstart']}"
-
-            if key not in self.events:
-                self.events[key] = event_dict
+            try:
+                resultado = self._fusionar_evento(event)
+            except Exception as e:
+                titulo = getattr(event, "title", "?")
+                mensaje = f"[historial] {titulo}: {type(e).__name__}: {e}"
+                logger.error("Evento omitido %s", mensaje)
+                self.omitidos.append(mensaje)
+                continue
+            if resultado == "nuevo":
                 new_count += 1
             else:
-                # Merge inteligente: Preservar datos de mayor calidad
-                existing_event = self.events[key]
-                merged_event = event_dict.copy()
-
-                # Regla 1: Preservar ubicación si es más detallada en historia
-                # (Asumimos que más largo = más detalle, ej: "Wizeline, Calle..." vs "Wizeline")
-                old_loc = existing_event.get("location", "")
-                new_loc = merged_event.get("location", "")
-                if old_loc and len(old_loc) > len(new_loc):
-                    merged_event["location"] = old_loc
-
-                # Regla 2: Preservar metadatos geográficos si el nuevo está vacío o es menos detallado
-                geo_fields = [
-                    "address",
-                    "city",
-                    "city_code",
-                    "state",
-                    "state_code",
-                    "country",
-                    "country_code",
-                ]
-                for field in geo_fields:
-                    old_val = existing_event.get(field, "")
-                    new_val = merged_event.get(field, "")
-                    if old_val and (
-                        not new_val or len(str(old_val)) > len(str(new_val))
-                    ):
-                        merged_event[field] = old_val
-
-                # Regla 3: Preservar título si es más detallado (ej. incluye ciudad)
-                old_title = existing_event.get("title", "")
-                new_title = merged_event.get("title", "")
-                if old_title and len(old_title) > len(new_title):
-                    merged_event["title"] = old_title
-
-                # Regla 4: Preservar descripción si la nueva está vacía
-                if not merged_event.get("description") and existing_event.get(
-                    "description"
-                ):
-                    merged_event["description"] = existing_event.get("description")
-
-                self.events[key] = merged_event
                 update_count += 1
 
         logger.info(
             f"Merged history: {new_count} new, {update_count} updated. Total: {len(self.events)}"
         )
+
+    def _fusionar_evento(self, event: EventNormalized) -> str:
+        """Fusiona un evento y devuelve "nuevo" o "actualizado"."""
+        event_dict = event.to_dict()
+        # Usar hash_key para merge consistente
+        key = event_dict.get("hash_key")
+        if not key:
+            key = f"{event_dict['title']}_{event_dict['dtstart']}"
+
+        if key not in self.events:
+            self.events[key] = event_dict
+            return "nuevo"
+        else:
+            # Merge inteligente: Preservar datos de mayor calidad
+            existing_event = self.events[key]
+            merged_event = event_dict.copy()
+
+            # Regla 1: Preservar ubicación si es más detallada en historia
+            # (Asumimos que más largo = más detalle, ej: "Wizeline, Calle..." vs "Wizeline")
+            # Con "or" porque la clave puede existir con valor None
+            old_loc = existing_event.get("location") or ""
+            new_loc = merged_event.get("location") or ""
+            if old_loc and len(old_loc) > len(new_loc):
+                merged_event["location"] = old_loc
+
+            # Regla 2: Preservar metadatos geográficos si el nuevo está vacío o es menos detallado
+            geo_fields = [
+                "address",
+                "city",
+                "city_code",
+                "state",
+                "state_code",
+                "country",
+                "country_code",
+            ]
+            for field in geo_fields:
+                old_val = existing_event.get(field, "")
+                new_val = merged_event.get(field, "")
+                if old_val and (not new_val or len(str(old_val)) > len(str(new_val))):
+                    merged_event[field] = old_val
+
+            # Regla 3: Preservar título si es más detallado (ej. incluye ciudad)
+            old_title = existing_event.get("title") or ""
+            new_title = merged_event.get("title") or ""
+            if old_title and len(old_title) > len(new_title):
+                merged_event["title"] = old_title
+
+            # Regla 4: Preservar descripción si la nueva está vacía
+            if not merged_event.get("description") and existing_event.get(
+                "description"
+            ):
+                merged_event["description"] = existing_event.get("description")
+
+            self.events[key] = merged_event
+            return "actualizado"
 
     def get_all_events(self) -> List[dict]:
         """Retorna todos los eventos ordenados por fecha."""

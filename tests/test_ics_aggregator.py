@@ -82,6 +82,74 @@ class TestEventNormalized(unittest.TestCase):
         self.assertEqual(event_norm1.hash_key, event_norm2.hash_key)
 
 
+class _EventoFalso:
+    """Evento mínimo para probar el aislamiento de errores del agregador."""
+
+    def __init__(self, titulo, online=False, pais="MX", falla=False):
+        self.title = titulo
+        self.url = "https://example.com/e"
+        self.country_code = pais
+        self.state_code = ""
+        self.city = ""
+        self._online = online
+        self._falla = falla
+
+    def _is_online(self):
+        if self._falla:
+            raise AttributeError("'NoneType' object has no attribute 'lower'")
+        return self._online
+
+    def geocode_location(self, cache):
+        if self._falla:
+            raise RuntimeError("fallo de geocodificación")
+        return True, False
+
+
+class TestAislamientoDeErrores(unittest.TestCase):
+    """Un evento defectuoso no debe tumbar la publicación completa."""
+
+    def setUp(self):
+        self.agregador = ICSAggregator()
+
+    def test_filtro_de_pais_omite_el_evento_que_falla(self):
+        bueno = _EventoFalso("Bueno")
+        roto = _EventoFalso("Roto", pais="US", falla=True)
+        fuera = _EventoFalso("Fuera", pais="US")
+
+        resultado = self.agregador._filtrar_por_pais([bueno, roto, fuera])
+
+        self.assertEqual([e.title for e in resultado], ["Bueno"])
+        self.assertEqual(len(self.agregador.eventos_omitidos), 1)
+        self.assertIn("Roto", self.agregador.eventos_omitidos[0])
+
+    def test_por_geocodificar_omite_el_evento_que_falla(self):
+        bueno = _EventoFalso("Bueno")
+        roto = _EventoFalso("Roto", falla=True)
+
+        resultado = self.agregador._por_geocodificar([bueno, roto])
+
+        self.assertEqual([e.title for e in resultado], ["Bueno"])
+        self.assertEqual(len(self.agregador.eventos_omitidos), 1)
+
+    def test_geocodificar_no_lanza(self):
+        self.assertEqual(
+            self.agregador._geocodificar(_EventoFalso("x", falla=True)), (False, False)
+        )
+        self.assertEqual(len(self.agregador.eventos_omitidos), 1)
+
+    def test_deduplicar_tolera_description_nula(self):
+        event = Event()
+        event.add("summary", "Mismo evento")
+        event.add("dtstart", datetime(2026, 3, 15, 18, 0, 0, tzinfo=tz.UTC))
+        a = EventNormalized(event, "https://example.com/a.ics")
+        b = EventNormalized(event, "https://example.com/b.ics")
+        a.description = None
+
+        resultado = self.agregador.deduplicate_events([a, b])
+
+        self.assertEqual(len(resultado), 1)
+
+
 class TestICSAggregator(unittest.TestCase):
     """Tests para la clase ICSAggregator."""
 
