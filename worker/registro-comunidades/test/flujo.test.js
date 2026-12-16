@@ -4,6 +4,7 @@ import { handleRegistrar } from '../src/index.js';
 import { handleRevisarGet, handleRevisarPost } from '../src/revisar.js';
 import { enlaceRevision, verificarFirma } from '../src/solicitudes.js';
 import { FORMULARIO, entorno, fetchFalso, peticionRegistro } from './ayudas.js';
+import { enviarCorreo } from '../src/mail.js';
 
 const correosEnviados = (f) => f.llamadas.filter((l) => l.url.includes('resend')).map((l) => JSON.parse(l.cuerpo));
 
@@ -183,4 +184,19 @@ test('la página de revisión usa Referrer-Policy same-origin (no filtra el enla
   await registrar(env, f);
   const r = await handleRevisarGet(new Request(extraerEnlace(f)), env);
   assert.equal(r.headers.get('referrer-policy'), 'same-origin');
+});
+
+test('MAIL_BCC: se envía como copia oculta en todos los correos y se omite si está vacío', async () => {
+  const enviados = [];
+  const f = async (url, init) => { enviados.push(JSON.parse(init.body)); return new Response('{}', { status: 200 }); };
+  const base = { subject: 's', html: '<p>x</p>' };
+
+  await enviarCorreo({ ...entorno(), MAIL_BCC: ' uno@x.org, ,DOS@x.org ' }, { ...base, to: 'a@x.org' }, f);
+  assert.deepEqual(enviados[0].bcc, ['uno@x.org', 'DOS@x.org']);
+
+  await enviarCorreo({ ...entorno(), MAIL_BCC: 'a@x.org' }, { ...base, to: 'A@x.org' }, f);
+  assert.equal('bcc' in enviados[1], false, 'no duplica al destinatario principal');
+
+  await enviarCorreo({ ...entorno(), MAIL_BCC: '' }, { ...base, to: 'a@x.org' }, f);
+  assert.equal('bcc' in enviados[2], false);
 });

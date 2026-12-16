@@ -64,6 +64,16 @@ DEV_SKIP_TURNSTILE=1
 ```
 y apunta `CONFIG.REGISTRO.API_URL` a `http://localhost:8788/registrar` temporalmente. **No** definas `DEV_SKIP_TURNSTILE` en producción.
 
+## Copia oculta (BCC)
+Para que otras personas reciban copia de **todos** los correos del flujo (aviso de revisión, confirmación, aprobación y rechazo), guarda `MAIL_BCC` como **secreto** (no en `wrangler.toml`, porque el repositorio es público y las direcciones quedarían expuestas):
+
+```bash
+cd worker/registro-comunidades
+npx wrangler secret put MAIL_BCC   # una o varias direcciones separadas por comas
+```
+
+Un secreto se aplica sin volver a desplegar el código. Sin el secreto, no se envía copia. Para quitarlo: `npx wrangler secret delete MAIL_BCC`. Si una dirección coincide con el destinatario principal de ese correo, se omite.
+
 ## Si el correo o el PR no llegan
 - `GET /salud` debe responder `{"ok":true}`; si no, el Worker no está desplegado en `registro-cronquiles.shellaquiles.org`.
 - Los secretos requeridos se listan con `npx wrangler secret list` (solo muestra nombres).
