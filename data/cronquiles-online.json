@@ -1,7 +1,7 @@
 {
   "version": "2.0.2",
-  "generated_at": "2026-12-16T14:43:25.821710+00:00",
-  "total_events": 673,
+  "generated_at": "2026-12-16T14:50:56.175783+00:00",
+  "total_events": 674,
   "city": "Online",
   "communities": [
     {
@@ -38,11 +38,6 @@
         {
           "platform": "luma",
           "url": "https://luma.com/eofagheq",
-          "label": "Luma"
-        },
-        {
-          "platform": "luma",
-          "url": "https://luma.com/02t893pf",
           "label": "Luma"
         }
       ]
@@ -125,13 +120,8 @@
     },
     {
       "name": "Sudo FCiencias",
-      "description": "Sudo FCiencias es una comunidad estudiantil de la Facultad de Ciencias de la UNAM. En Sudo buscamos acercar el conocimiento tecnológico a todxs sin importar el nivel que tengas. No somos expertxs, somos Sudo.",
+      "description": "Sudo FCiencias (UNAM Facultad de Ciencias). Eventos sobre bases de datos, programación y tech (Ciudad de México).",
       "links": [
-        {
-          "platform": "luma",
-          "url": "https://luma.com/sudo_fciencias_2026",
-          "label": "Luma"
-        },
         {
           "platform": "luma",
           "url": "https://luma.com/e17fbtoo",
@@ -289,6 +279,11 @@
     {
       "name": "DevBarrio",
       "description": "Más que tecnología, somos un punto de encuentro: damos voz tanto a nuevos talentos que debutan como a expertos consolidados.",
+      "links": []
+    },
+    {
+      "name": "Hackathon Raptors",
+      "description": "Organizador de eventos manuales (ej: Speed Demon II: Golden Gate Grand Prix (hackatón en línea))",
       "links": []
     }
   ],
@@ -3230,7 +3225,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -3395,7 +3390,7 @@
         "devops",
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -5170,7 +5165,7 @@
       "tags": [
         "security"
       ],
-      "source": "https://luma.com/02t893pf",
+      "source": "https://luma.com/eofagheq",
       "country": "",
       "country_code": "",
       "state": "",
@@ -5734,7 +5729,7 @@
       "dtstart": "2026-05-15T00:00:00+00:00",
       "dtend": "2026-05-15T00:50:00+00:00",
       "tags": [],
-      "source": "https://luma.com/02t893pf",
+      "source": "https://luma.com/eofagheq",
       "country": "",
       "country_code": "",
       "state": "",
@@ -10604,7 +10599,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -11993,7 +11988,7 @@
       "dtstart": "2026-08-26T22:00:00+00:00",
       "dtend": "2026-08-26T23:00:00+00:00",
       "tags": [],
-      "source": "https://luma.com/02t893pf",
+      "source": "https://luma.com/eofagheq",
       "country": "",
       "country_code": "",
       "state": "",
@@ -14686,7 +14681,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -15546,7 +15541,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -19238,7 +19233,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -20216,6 +20211,40 @@
       "hash_key": "ai is reaching production faster than th_2027-01-28T16:00:00+00:00"
     },
     {
+      "title": "Hackathon Raptors|Speed Demon II: Golden Gate Grand Prix (hackatón en línea)|Online",
+      "description": "Hackatón en línea y gratis: haz rápidos Lua, Perl, Tcl y 33 lenguajes lentos más, sin JIT y sin compilador nativo. Cada push fija la velocidad de tu coche en una carrera 3D en vivo por San Francisco durante 48 horas. Equipos de 1 a 4 personas, se valen agentes de IA, más de $120,000 USD en premios y perks.",
+      "url": "https://speeddemon.dev/2027/mx/?utm_source=mx-cronquiles",
+      "sources": [
+        {
+          "platform": "website",
+          "url": "https://speeddemon.dev/2027/mx/?utm_source=mx-cronquiles",
+          "label": "Ver sitio web"
+        }
+      ],
+      "location": "Online",
+      "online": true,
+      "organizer": "Hackathon Raptors",
+      "dtstart": "2027-01-29T09:00:00-06:00",
+      "dtend": "2027-02-01T09:00:00-06:00",
+      "tags": [
+        "ai",
+        "frontend",
+        "hackathon",
+        "mobile",
+        "online",
+        "performance"
+      ],
+      "source": "Manual",
+      "country": "México",
+      "country_code": "MX",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "Online",
+      "hash_key": "speed demon ii golden gate grand prix ha_2027-01-29T14:00:00+00:00"
+    },
+    {
       "title": "Rust-AICollective|Sparks: Trust, But Verify (w/ The AI Collective)|Online",
       "description": "Get up-to-date information at: https://luma.com/sparks-trust-but-verify\n\nHosted by The AI Collective, Stephen Ghigliotty & Mark Harrison",
       "url": "https://luma.com/sparks-trust-but-verify",
@@ -20486,7 +20515,7 @@
       "dtstart": null,
       "dtend": null,
       "tags": [],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
