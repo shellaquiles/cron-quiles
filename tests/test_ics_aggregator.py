@@ -52,6 +52,21 @@ class TestEventNormalized(unittest.TestCase):
 
         self.assertIsInstance(event_norm._is_online(), bool)
 
+    def test_is_online_reconoce_en_linea_en_espanol(self):
+        """'En línea' como ubicación (lo que escribe quien registra en español) es online."""
+        for ubicacion in (
+            "En línea",
+            "EN LINEA",
+            "Evento en línea / abierto a todo México",
+        ):
+            event = Event()
+            event.add("summary", "Hackatón")
+            event.add("dtstart", datetime(2027, 1, 29, 9, 0, 0, tzinfo=tz.UTC))
+            event_norm = EventNormalized(event, "https://example.com/feed.ics")
+            event_norm.location = ubicacion
+            event_norm.description = "Hackatón gratis"
+            self.assertTrue(event_norm._is_online(), ubicacion)
+
     def test_extract_tags(self):
         """Test de extracción de tags."""
         event = Event()
