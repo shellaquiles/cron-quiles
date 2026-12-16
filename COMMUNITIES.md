@@ -19,6 +19,7 @@ Esta es la lista completa de comunidades integradas en el agregador de **Cron-Qu
 | 🟢 [**Claude Community**](https://api2.luma.com/ics/get?entity=calendar&id=cal-TOpA5LAFfuDeFpu) | Events for the Claude AI community. | Ciudad de México, México |
 | 🟢 [**Claude Community Luma**](https://luma.com/claudecommunity) | Comunidad de Claude AI (Luma). | Ciudad de México, México |
 | 🔴 [**Desarrollo de Aplicaciones Móviles México**](https://www.meetup.com/mobile-development-mexico) | Bienvenidos a la comunidad de desarrolladores móviles en iOS y Android, un espacio donde la innovación, la colaboración y el aprendizaje son clave. | Online |
+| 🔴 [**DevBarrio**](https://luma.com/2rwctm2s) | Más que tecnología, somos un punto de encuentro: damos voz tanto a nuevos talentos que debutan como a expertos consolidados. | Online |
 | 🟢 [**FinTech México**](https://luma.com/eofagheq) | Comunidad FinTech México. FinTech México Week, sistemas transaccionales, Fuckup Nights (Ciudad de México). | Ciudad de México, México |
 | 🟢 [**Founder Friends Mexico**](https://luma.com/FFMexico2026) | Comunidad de founders en México por Hustle Fund. Conexión, historias y networking. | Online |
 | 🔴 [**Fvckup Nights**](https://luma.com/user/usr-OqGmWs21jbaz5fK) | Gestión del Fracaso para la productividad e innovación. Eventos en México. | Online |
