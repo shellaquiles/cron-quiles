@@ -16,6 +16,9 @@ function getPage() {
     const p = (window.location.pathname || '').toLowerCase();
     if (p.includes('eventos')) return 'eventos';
     if (p.includes('suscribir')) return 'suscribir';
+    if (p.includes('registrar')) return 'registrar';
+    // Páginas informativas: no cargan el calendario ni los destacados de la portada
+    if (/(acerca|desarrolladores|sumar-sitio)/.test(p)) return 'info';
     if (p.includes('comunidades')) return 'comunidades';
     return 'index';
 }
@@ -54,7 +57,8 @@ class App {
 
         if (this.page === 'index') {
             this.updateLandingLinks();
-            this.loadFeaturedEvents(savedCity);
+            // La portada siempre muestra todo México, sin importar la ciudad guardada
+            this.loadFeaturedEvents('mexico');
         } else if (this.calendar || this.communityList) {
             this.loadCityData(savedCity);
         }
@@ -207,7 +211,7 @@ class App {
 
         if (this.page === 'index') {
             this.updateLandingLinks();
-            this.loadFeaturedEvents(city);
+            this.loadFeaturedEvents('mexico');
         } else if (this.calendar || this.communityList) {
             this.loadCityData(city);
             this.updateDownloadLinks(city);
@@ -329,41 +333,29 @@ class App {
         try {
             const data = await DataService.getCityData(city || 'mexico');
             const events = Array.isArray(data) ? data : (data.events || []);
-            const now = new Date();
-            
-            // 1. Intentar tomar los próximos eventos a partir de hoy
-            let upcoming = events.filter(e => {
-                if (!e.dtstart) return false;
-                return new Date(e.dtstart) >= new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            }).sort((a, b) => new Date(a.dtstart) - new Date(b.dtstart)).slice(0, 4);
-
-            // 2. Si no hay eventos a futuro en este instante, mostrar los más recientes del histórico
-            if (upcoming.length === 0 && events.length > 0) {
-                upcoming = [...events]
-                    .filter(e => e.dtstart)
-                    .sort((a, b) => new Date(b.dtstart) - new Date(a.dtstart))
-                    .slice(0, 4);
-            }
-
-            if (upcoming.length === 0) {
-                listContainer.innerHTML = `<div class="events-empty">${i18n.t('calendar.noEvents')}</div>`;
-                return;
-            }
-
             const tempCalendar = new Calendar('featured-events-list');
-            listContainer.innerHTML = '';
-            upcoming.forEach(e => {
-                listContainer.appendChild(tempCalendar.createEventCard(e));
-            });
+            const stats = tempCalendar.renderFeatured(events, 8);
 
-            // Inyectar Datos Estructurados Schema.org JSON-LD para la home
+            // Datos estructurados Schema.org para la portada
             this.injectSchemaOrgJsonLd(events);
 
-            // Actualizar contador en enlace 'Ver todos (N)'
+            // Enlace "Ver todos" con el número de eventos PRÓXIMOS (no el histórico)
             const totalCountLink = document.getElementById('linkAllEvents');
             if (totalCountLink) {
-                const total = events.length;
-                totalCountLink.textContent = `${i18n.t('landing.verTodos') || 'VER TODOS'} (${total}) ↗`;
+                totalCountLink.textContent = `${i18n.t('landing.verTodos') || 'VER TODOS'} (${stats.upcoming}) ↗`;
+            }
+
+            // Resumen bajo el hero
+            const statsEl = document.getElementById('home-stats');
+            if (statsEl) {
+                const isEs = String(i18n.getLocale()).startsWith('es');
+                const communities = (data.communities || []).length;
+                const parts = [
+                    `<strong>${stats.upcoming}</strong> ${isEs ? 'eventos próximos' : 'upcoming events'}`,
+                    `<strong>${stats.inPerson}</strong> ${isEs ? 'presenciales' : 'in person'}`
+                ];
+                if (communities) parts.push(`<strong>${communities}</strong> ${isEs ? 'comunidades' : 'communities'}`);
+                statsEl.innerHTML = parts.map(p => `<span>${p}</span>`).join('');
             }
         } catch (e) {
             console.error(e);

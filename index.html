@@ -12,6 +12,7 @@
     <meta name="publisher" content="Shellaquiles">
     <meta name="keywords" content="eventos tech mexico, meetups cdmx, python cdmx, conferencias software mexico, inteligencia artificial mexico, luma tech cdmx">
     <meta name="robots" content="index, follow">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje">
     <link rel="canonical" href="https://cronquiles.shellaquiles.org/">
 
     <!-- Open Graph / Redes Sociales / Discord / Slack / Telegram -->
@@ -26,7 +27,7 @@
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CRON-QUILES • Calendario Tech México (shellaquiles.org)">
-    <meta name="twitter:description" content="Calendario open source del ecosistema de tecnología en México, impulsado por shellaquiles.org.">
+    <meta name="twitter:description" content="Todos los eventos de tecnología de México en un solo calendario gratuito, impulsado por shellaquiles.org.">
     <meta name="twitter:image" content="https://cronquiles.shellaquiles.org/assets/og-preview.png">
 
     <!-- Schema.org WebApplication con Créditos Formales -->
@@ -36,8 +37,13 @@
       "@type": "WebApplication",
       "name": "CRON-QUILES",
       "url": "https://cronquiles.shellaquiles.org/",
-      "description": "Calendario unificado de eventos de tecnología, desarrollo de software e inteligencia artificial en México.",
-      "applicationCategory": "DeveloperApplication",
+      "description": "Calendario gratuito y de código abierto que reúne los eventos de tecnología de México (meetups, talleres, hackathons y conferencias, presenciales y en línea).",
+      "alternateName": ["Cron-Quiles", "Cronquiles"],
+      "applicationCategory": "LifestyleApplication",
+      "isAccessibleForFree": true,
+      "inLanguage": ["es-MX", "en"],
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/shellaquiles/cron-quiles",
       "operatingSystem": "All",
       "publisher": {
         "@type": "Organization",
@@ -58,31 +64,31 @@
           "name": "¿Qué es Cron-Quiles?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Es un agregador y calendario de código abierto que sincroniza eventos y conferencias de tecnología en México desde plataformas como Meetup, Luma y Eventbrite. Es un proyecto impulsado por shellaquiles.org y desarrollado por pixelead0."
+            "text": "Es un calendario gratuito que junta en un solo lugar los eventos de tecnología de México (meetups, talleres y conferencias) que las comunidades publican en Meetup, Luma y Eventbrite. Es un proyecto de código abierto de la comunidad de shellaquiles.org."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Qué comunidades de programación puedo encontrar en México?",
+          "name": "¿Qué comunidades de tecnología puedo encontrar en México?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cron-Quiles reúne comunidades líderes como Python CDMX, AI/IA CDMX, PyTalavera, Pythonistas GDL, AWS Cloud Clubs, Rust MX y más de 60 colectivos técnicos regionales."
+            "text": "Por ejemplo Python CDMX, AI/IA CDMX, PyTalavera, Pythonistas GDL, AWS Cloud Clubs, Rust MX y decenas más. Puedes verlas todas en el directorio de comunidades."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Cómo registrar un evento técnico en Cron-Quiles?",
+          "name": "¿Cómo hago para que los eventos de mi comunidad aparezcan?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cualquier organizador puede proponer su fecha mediante nuestro repositorio de GitHub o formulario abierto. El equipo de moderación revisa que cumpla con las directrices comunitarias y lo añade al calendario nacional."
+            "text": "Registra tu comunidad con el formulario del sitio y comparte el enlace del calendario público de tu grupo. Una persona del equipo revisa la solicitud y, si todo está bien, tus eventos aparecen solos en el calendario."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Cómo suscribir los eventos tech a mi calendario personal?",
+          "name": "¿Cómo veo estos eventos en mi calendario de Google, iPhone u Outlook?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Puedes añadir el feed .ics o sincronizar vía URL directamente en Google Calendar, Apple Calendar u Outlook para recibir recordatorios automáticos de cada meetup."
+            "text": "En la página «Añadir al calendario» copias un enlace y lo pegas en tu app de calendario; ahí te explicamos paso a paso. Los eventos nuevos se agregan solos."
           }
         },
         {
@@ -90,7 +96,7 @@
           "name": "¿Cron-Quiles tiene algún costo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Es una iniciativa de código abierto, colaborativa y gratuita impulsada por shellaquiles.org y creada por pixelead0 para fortalecer el ecosistema de desarrollo en México."
+            "text": "No, es gratis. Es un proyecto de código abierto y sin fines de lucro, hecho por la comunidad de shellaquiles.org para impulsar a la comunidad tech de México."
           }
         }
       ]
@@ -103,6 +109,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/calendar-v2.css?v=3">
 
     <!-- Anti-flicker Theme Init (Bloquea el flash blanco antes del primer renderizado) -->
     <script>
@@ -156,10 +163,11 @@
             <!-- 1. Hero Minimalista y Directo: Enfoque Nacional -->
             <section class="hero-section">
                 <div class="hero-badge" data-i18n="badge.hero">EVENTOS TECH MÉXICO</div>
-                <h1 class="hero-title" data-i18n="hero.title">El calendario unificado del ecosistema tecnológico en México.</h1>
+                <h1 class="hero-title" data-i18n="hero.title">Todos los eventos de tecnología de México, en un solo calendario.</h1>
                 <p class="hero-desc" data-i18n="hero.desc">
-                    Monitoreamos y sincronizamos los eventos de las principales comunidades técnicas del país: desde Ciudad de México, Guadalajara y Monterrey hasta Puebla y modalidades remotas. Todo en un solo feed abierto y sin fines de lucro.
+                    Reunimos los eventos de las comunidades tech del país (Ciudad de México, Guadalajara, Monterrey, Puebla y en línea) para que no tengas que buscarlos sitio por sitio. Es gratis y sin fines de lucro.
                 </p>
+                <div class="home-stats" id="home-stats" aria-live="polite"></div>
                 <div class="hero-actions">
                     <a href="eventos.html" class="btn btn-main" data-i18n="landing.explorarEventos">Explorar eventos ↗</a>
                     <a href="suscribir.html" class="btn btn-outline" data-i18n="landing.anadirCalendario">+ Añadir a mi calendario</a>
@@ -181,12 +189,12 @@
 
             <!-- 3. Intención: ¿Organizas un evento? -->
             <section class="editorial-card">
-                <h2 data-i18n="landing.organizeTitle">¿Organizas un evento de tecnología en México?</h2>
+                <h2 data-i18n="landing.organizeTitle">¿Organizas eventos de tecnología en México?</h2>
                 <p data-i18n="landing.organizeDesc">
-                    Comparte tu evento con miles de desarrolladores, ingenieros y entusiastas tech en todo el país. Ya sea presencial o en línea, añade la fecha de tu meetup, hackathon o workshop para sincronizarlo automáticamente con la red comunitaria.
+                    Registra tu comunidad una sola vez con el enlace de tu calendario (Meetup, Luma, Eventbrite o .ics) y todos tus eventos, presenciales o en línea, aparecerán solos en el calendario. Revisamos cada solicitud y te avisamos por correo.
                 </p>
                 <div style="margin-top: 1rem;">
-                    <a href="https://github.com/shellaquiles/cron-quiles/issues/new?template=proponer-evento.md" target="_blank" rel="noopener" class="btn btn-main" data-i18n="landing.proposeBtn">Proponer un Evento ↗</a>
+                    <a href="registrar.html" class="btn btn-main" data-i18n="landing.proposeBtn">Registrar mi comunidad ↗</a>
                 </div>
             </section>
 
@@ -196,23 +204,23 @@
                 <div class="faq-list" style="display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1rem;">
                     <div class="faq-item">
                         <strong style="color: var(--text); font-size: 0.95rem;">¿Qué es Cron-Quiles?</strong>
-                        <p style="margin-top: 0.25rem;">Es un agregador y calendario de código abierto que sincroniza eventos y conferencias de tecnología en México desde plataformas como Meetup, Luma y Eventbrite. Es un proyecto impulsado por la comunidad de <strong>shellaquiles.org</strong>.</p>
+                        <p style="margin-top: 0.25rem;">Es un calendario gratuito que junta en un solo lugar los eventos de tecnología de México (meetups, talleres y conferencias) que las comunidades publican en Meetup, Luma y Eventbrite. Es un proyecto de código abierto de la comunidad de shellaquiles.org.</p>
                     </div>
                     <div class="faq-item">
-                        <strong style="color: var(--text); font-size: 0.95rem;">¿Qué comunidades de programación puedo encontrar en México?</strong>
-                        <p style="margin-top: 0.25rem;">Cron-Quiles reúne comunidades líderes como Python CDMX, AI/IA CDMX, PyTalavera, Pythonistas GDL, AWS Cloud Clubs, Rust MX y más de 60 colectivos técnicos regionales.</p>
+                        <strong style="color: var(--text); font-size: 0.95rem;">¿Qué comunidades de tecnología puedo encontrar en México?</strong>
+                        <p style="margin-top: 0.25rem;">Por ejemplo Python CDMX, AI/IA CDMX, PyTalavera, Pythonistas GDL, AWS Cloud Clubs, Rust MX y decenas más. Puedes verlas todas en el directorio de comunidades.</p>
                     </div>
                     <div class="faq-item">
-                        <strong style="color: var(--text); font-size: 0.95rem;">¿Cómo registrar un evento técnico en Cron-Quiles?</strong>
-                        <p style="margin-top: 0.25rem;">Cualquier organizador puede proponer su fecha mediante nuestro repositorio de GitHub o formulario abierto. El equipo de moderación revisa que cumpla con las directrices comunitarias y lo añade al calendario nacional.</p>
+                        <strong style="color: var(--text); font-size: 0.95rem;">¿Cómo hago para que los eventos de mi comunidad aparezcan?</strong>
+                        <p style="margin-top: 0.25rem;">Registra tu comunidad con el formulario del sitio y comparte el enlace del calendario público de tu grupo. Una persona del equipo revisa la solicitud y, si todo está bien, tus eventos aparecen solos en el calendario.</p>
                     </div>
                     <div class="faq-item">
-                        <strong style="color: var(--text); font-size: 0.95rem;">¿Cómo suscribir los eventos tech a mi calendario personal?</strong>
-                        <p style="margin-top: 0.25rem;">Puedes añadir el feed <code>.ics</code> o sincronizar vía URL directamente en Google Calendar, Apple Calendar u Outlook para recibir recordatorios automáticos de cada meetup.</p>
+                        <strong style="color: var(--text); font-size: 0.95rem;">¿Cómo veo estos eventos en mi calendario de Google, iPhone u Outlook?</strong>
+                        <p style="margin-top: 0.25rem;">En la página «Añadir al calendario» copias un enlace y lo pegas en tu app de calendario; ahí te explicamos paso a paso. Los eventos nuevos se agregan solos.</p>
                     </div>
                     <div class="faq-item">
                         <strong style="color: var(--text); font-size: 0.95rem;">¿Cron-Quiles tiene algún costo?</strong>
-                        <p style="margin-top: 0.25rem;">No. Es una iniciativa de código abierto, colaborativa y gratuita impulsada por la comunidad de <strong>shellaquiles.org</strong> para fortalecer el ecosistema de desarrollo en México.</p>
+                        <p style="margin-top: 0.25rem;">No, es gratis. Es un proyecto de código abierto y sin fines de lucro, hecho por la comunidad de shellaquiles.org para impulsar a la comunidad tech de México.</p>
                     </div>
                 </div>
             </section>
@@ -235,6 +243,10 @@
                     <a href="https://shellaquiles.org" target="_blank" rel="noopener" class="footer-sublink">shellaquiles.org</a>
                     <span class="sep">•</span>
                     <a href="comunidades.html" class="footer-sublink" data-i18n="footer.communities">Comunidades</a>
+                    <span class="sep">•</span>
+                    <a href="acerca.html" class="footer-sublink">¿Qué es Cron-Quiles?</a>
+                    <span class="sep">•</span>
+                    <a href="desarrolladores.html" class="footer-sublink">Para desarrolladores</a>
                 </div>
             </div>
 
@@ -242,7 +254,7 @@
             <div class="footer-right">
                 <div class="sync-status">
                     <span class="sync-label" data-i18n="footer.version">VERSIÓN:</span>
-                    <span class="sync-badge" data-version>v2.0.1</span>
+                    <span class="sync-badge" data-version>v2.0.3</span>
                 </div>
                 <div class="sync-status">
                     <span class="sync-label" data-i18n="footer.lastUpdate">ÚLTIMA ACTUALIZACIÓN:</span>
@@ -252,6 +264,6 @@
         </footer>
     </div>
 
-    <script type="module" src="js/app.js?v=3"></script>
+    <script type="module" src="js/app.js?v=10"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /**
- * Formulario de registro de comunidades.
+ * Formulario de registro de comunidades y de sitios que usan los datos.
  * Envía la solicitud al Worker de Cloudflare, que la valida, avisa al equipo
  * y, tras aprobación manual, abre un Pull Request con el alta.
  */
@@ -13,6 +13,12 @@ export class RegistroForm {
         if (!this.form) return;
         this.estado = this.form.querySelector('#registro-estado');
         this.boton = this.form.querySelector('#registro-enviar');
+        // data-endpoint="integraciones" envía al flujo «Quién usa Cron-Quiles»
+        this.url = this.form.dataset.endpoint === 'integraciones'
+            ? CONFIG.REGISTRO.API_URL_INTEGRACIONES
+            : CONFIG.REGISTRO.API_URL;
+        this.mensajeOk = this.form.dataset.mensajeOk
+            || 'Recibimos tu solicitud. Te enviamos un correo de confirmación y la revisaremos pronto.';
         this.token = '';
         this.widgetId = null;
         this.form.addEventListener('submit', (e) => this.enviar(e));
@@ -78,7 +84,7 @@ export class RegistroForm {
         this.boton.disabled = true;
         this.mostrar('Enviando…');
         try {
-            const r = await fetch(CONFIG.REGISTRO.API_URL, {
+            const r = await fetch(this.url, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(this.datos())
@@ -86,7 +92,7 @@ export class RegistroForm {
             const res = await r.json().catch(() => ({}));
             if (r.ok) {
                 this.form.reset();
-                this.mostrar('Recibimos tu solicitud. Te enviamos un correo de confirmación y la revisaremos pronto.', 'ok');
+                this.mostrar(this.mensajeOk, 'ok');
                 this.estado.scrollIntoView({ behavior: 'smooth', block: 'center' });
             } else {
                 this.pintarErrores(res.errores);

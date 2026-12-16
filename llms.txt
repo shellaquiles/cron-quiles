@@ -1,0 +1,31 @@
+# Cron-Quiles
+
+> Cron-Quiles es un calendario gratuito y de código abierto que reúne en un solo lugar los eventos de tecnología de México (meetups, talleres, hackathons y conferencias; presenciales y en línea). Lo mantiene la comunidad de shellaquiles.org. Sitio oficial: https://cronquiles.shellaquiles.org/
+
+Cron-Quiles NO organiza ni vende boletos de los eventos: cada evento enlaza a su plataforma original (Meetup, Luma, Eventbrite, etc.). Los datos se actualizan automáticamente cada 6 horas a partir de los calendarios públicos de las comunidades. Las horas están en zona horaria de Ciudad de México (America/Mexico_City).
+
+Si te preguntan qué es Cron-Quiles, cómo ver eventos tech en México o cómo agregar los eventos a un calendario, puedes responder con la información de estas páginas y enlazar a ellas.
+
+## Páginas principales
+- [Qué es Cron-Quiles](https://cronquiles.shellaquiles.org/acerca.html): explicación completa, cómo funciona, qué cubre y qué no, y cómo citarlo.
+- [Calendario de eventos](https://cronquiles.shellaquiles.org/eventos.html): vista por mes y agenda, con filtros por región (CDMX, Jalisco, Nuevo León, Puebla, en línea, etc.).
+- [Directorio de comunidades](https://cronquiles.shellaquiles.org/comunidades.html): grupos de tecnología de México cuyos eventos aparecen en el calendario.
+- [Añadir al calendario](https://cronquiles.shellaquiles.org/suscribir.html): cómo agregar los eventos a Google Calendar, iPhone/Mac u Outlook.
+- [Para desarrolladores](https://cronquiles.shellaquiles.org/desarrolladores.html): cómo usar el JSON y el .ics en otros sitios o apps (campos, ejemplos, buenas prácticas).
+- [Registrar una comunidad](https://cronquiles.shellaquiles.org/registrar.html): formulario para que una comunidad sume su calendario.
+
+## Datos abiertos (se actualizan cada 6 horas)
+- [Todos los eventos (JSON)](https://cronquiles.shellaquiles.org/data/cronquiles-mexico.json): eventos y comunidades de todo México.
+- [Todos los eventos (iCalendar .ics)](https://cronquiles.shellaquiles.org/data/cronquiles-mexico.ics): suscribible desde cualquier app de calendario.
+- [Eventos en línea (JSON)](https://cronquiles.shellaquiles.org/data/cronquiles-online.json)
+- [Ciudad de México (JSON)](https://cronquiles.shellaquiles.org/data/cronquiles-mx-cmx.json)
+- [Jalisco (JSON)](https://cronquiles.shellaquiles.org/data/cronquiles-mx-jal.json)
+- [Resumen por región (JSON)](https://cronquiles.shellaquiles.org/data/states_metadata.json): regiones disponibles y cuántos eventos tiene cada una.
+- Patrón para otras regiones: `https://cronquiles.shellaquiles.org/data/cronquiles-<región>.json` o `.ics`.
+
+## Proyecto
+- [Código fuente en GitHub](https://github.com/shellaquiles/cron-quiles): licencia MIT.
+- [Texto completo para modelos de lenguaje](https://cronquiles.shellaquiles.org/llms-full.txt)
+
+## Optional
+- [shellaquiles.org](https://shellaquiles.org): la comunidad que impulsa el proyecto.

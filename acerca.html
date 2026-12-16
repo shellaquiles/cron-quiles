@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='4' width='18' height='17' rx='2' stroke='%2300ff66' stroke-width='2'/><line x1='8' y1='2' x2='8' y2='5' stroke='%2300ff66' stroke-width='2'/><line x1='16' y1='2' x2='16' y2='5' stroke='%2300ff66' stroke-width='2'/><line x1='3' y1='9' x2='21' y2='9' stroke='%2300ff66' stroke-width='2'/><path d='M7 14l3 2-3 2' stroke='%2300ff66' stroke-width='2'/><line x1='13' y1='18' x2='17' y2='18' stroke='%2300ff66' stroke-width='2'/></svg>">
+    
+    <!-- Metadatos SEO -->
+    <title>¿Qué es Cron-Quiles? Calendario de eventos tech de México • CRON-QUILES</title>
+    <meta name="description" content="Cron-Quiles es un calendario gratuito y de código abierto que reúne los eventos de tecnología de México (meetups, talleres y conferencias) en un solo lugar. Proyecto de la comunidad shellaquiles.org.">
+    <meta name="keywords" content="qué es cronquiles, cron-quiles, calendario eventos tech mexico, meetups tecnologia mexico, shellaquiles">
+    <meta name="author" content="Shellaquiles">
+    <meta name="robots" content="index, follow">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje">
+    <link rel="canonical" href="https://cronquiles.shellaquiles.org/acerca.html">
+
+    <!-- Open Graph / Redes Sociales / Discord / Slack -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cronquiles.shellaquiles.org/acerca.html">
+    <meta property="og:title" content="¿Qué es Cron-Quiles? • CRON-QUILES">
+    <meta property="og:description" content="Calendario gratuito y de código abierto con los eventos de tecnología de México.">
+    <meta property="og:image" content="https://cronquiles.shellaquiles.org/assets/og-preview.png">
+    <meta property="og:locale" content="es_MX">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="¿Qué es Cron-Quiles? • CRON-QUILES">
+    <meta name="twitter:description" content="Calendario gratuito y de código abierto con los eventos de tecnología de México.">
+    <meta name="twitter:image" content="https://cronquiles.shellaquiles.org/assets/og-preview.png">
+
+    <!-- Google Fonts: Geist & Geist Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Anti-flicker Theme Init (Bloquea el flash blanco antes del primer renderizado) -->
+    <script>
+        (function() {
+            var saved = localStorage.getItem('theme');
+            var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (saved === null && systemDark) || saved === null) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://cronquiles.shellaquiles.org/acerca.html",
+      "url": "https://cronquiles.shellaquiles.org/acerca.html",
+      "name": "¿Qué es Cron-Quiles?",
+      "inLanguage": "es-MX",
+      "about": {
+        "@id": "https://cronquiles.shellaquiles.org/#project"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://cronquiles.shellaquiles.org/#project",
+      "name": "Cron-Quiles",
+      "alternateName": [
+        "CRON-QUILES",
+        "Cronquiles"
+      ],
+      "url": "https://cronquiles.shellaquiles.org/",
+      "description": "Calendario gratuito y de código abierto que reúne los eventos de tecnología de México (meetups, talleres, hackathons y conferencias, presenciales y en línea).",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "inLanguage": [
+        "es-MX",
+        "en"
+      ],
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/shellaquiles/cron-quiles",
+      "publisher": {
+        "@id": "https://cronquiles.shellaquiles.org/#org"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://cronquiles.shellaquiles.org/#org",
+      "name": "Shellaquiles",
+      "url": "https://shellaquiles.org",
+      "sameAs": [
+        "https://github.com/shellaquiles"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "Eventos de tecnología en México (Cron-Quiles)",
+      "description": "Eventos y comunidades de tecnología de México, actualizados cada 6 horas.",
+      "url": "https://cronquiles.shellaquiles.org/eventos.html",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "creator": {
+        "@id": "https://cronquiles.shellaquiles.org/#org"
+      },
+      "temporalCoverage": "2023/..",
+      "spatialCoverage": {
+        "@type": "Country",
+        "name": "México"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://cronquiles.shellaquiles.org/data/cronquiles-mexico.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/calendar",
+          "contentUrl": "https://cronquiles.shellaquiles.org/data/cronquiles-mexico.ics"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es Cron-Quiles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es un calendario web gratuito que reúne los eventos de tecnología de México (meetups, talleres, hackathons y conferencias, presenciales y en línea) que las comunidades publican en plataformas como Meetup, Luma y Eventbrite. Es un proyecto de código abierto de la comunidad de shellaquiles.org."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada 6 horas un proceso automático lee los calendarios públicos de las comunidades registradas, limpia los datos, quita los eventos duplicados, ubica los presenciales por ciudad y publica el resultado en el sitio y en archivos descargables (JSON y calendario .ics)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cron-Quiles vende boletos u organiza los eventos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Solo muestra la información y enlaza a la plataforma original de cada evento, donde se hace el registro o la compra de boletos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué regiones cubre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Todo México, con mayor actividad en Ciudad de México, Jalisco (Guadalajara), Nuevo León (Monterrey), Puebla y eventos en línea."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta y quién lo mantiene?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es gratis, de código abierto (licencia MIT) y sin fines de lucro. Lo impulsa la comunidad shellaquiles.org y su mantenedor principal es pixelead0 en GitHub."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo hago que los eventos de mi comunidad aparezcan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Registra tu comunidad en la página de registro con el enlace del calendario público de tu grupo (Meetup, Luma, Eventbrite o .ics). Una persona del equipo revisa la solicitud y, si se aprueba, tus eventos aparecen solos."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <style>
+        .sub-note { font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+        main .editorial-card a:not(.btn) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        html.light main .editorial-card a:not(.btn) { color: var(--text); }
+        .sub-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        html.light .sub-note a { color: var(--text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="site-header site-header-compact">
+            <div class="header-left">
+                <a href="index.html" class="brand-title">
+                    <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                        <line x1="8" y1="2" x2="8" y2="5"></line>
+                        <line x1="16" y1="2" x2="16" y2="5"></line>
+                        <line x1="3" y1="9" x2="21" y2="9"></line>
+                        <path d="M7 14l3 2-3 2"></path>
+                        <line x1="13" y1="18" x2="17" y2="18" class="prompt-cursor"></line>
+                    </svg>
+                    <span class="brand-text">CRON-QUILES</span>
+                </a>
+                <nav class="main-nav" aria-label="Navegación principal">
+                    <a href="index.html" class="nav-link" data-i18n="nav.linkInicio">Inicio</a>
+                    <a href="eventos.html" class="nav-link" data-i18n="nav.linkEventos">Eventos</a>
+                    <a href="suscribir.html" class="nav-link" data-i18n="nav.linkSuscribir">Añadir al cal</a>
+                    <a href="comunidades.html" class="nav-link" data-i18n="nav.linkComunidades">Comunidades</a>
+                </nav>
+            </div>
+            
+            <div class="header-controls">
+                <div class="lang-switcher" aria-label="Idioma">
+                    <button class="lang-btn active" data-lang="es" aria-label="Español">ES</button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                    <span id="themeIcon">◐</span>
+                    <span id="themeLabel">MODO OSCURO</span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section class="editorial-card">
+                <h1 style="font-size: 1.6rem; line-height: 1.25;">¿Qué es Cron-Quiles?</h1>
+                <p style="margin-top: 0.75rem; line-height: 1.7;">
+                    <strong>Cron-Quiles</strong> es un calendario gratuito y de código abierto que reúne en un solo lugar los eventos de tecnología de México: meetups, talleres, hackathons y conferencias, presenciales y en línea. Lo impulsa la comunidad de <a href="https://shellaquiles.org" target="_blank" rel="noopener">shellaquiles.org</a>.
+                </p>
+                <p style="margin-top: 0.75rem; line-height: 1.7;">
+                    Su sitio oficial es <strong>cronquiles.shellaquiles.org</strong>. Cada evento enlaza a la plataforma donde se publicó (Meetup, Luma, Eventbrite, etc.), porque Cron-Quiles no organiza ni vende boletos.
+                </p>
+                <div class="btn-group" style="margin-top: 1rem;">
+                    <a href="eventos.html" class="btn btn-main">Ver el calendario ↗</a>
+                    <a href="suscribir.html" class="btn btn-outline">Añadir a mi calendario</a>
+                    <a href="registrar.html" class="btn btn-outline">Registrar mi comunidad</a>
+                </div>
+            </section>
+
+            <section class="editorial-card">
+                <h2>Datos clave</h2>
+                <ul style="margin: 0.75rem 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; line-height: 1.6;">
+                    <li><strong>Qué cubre:</strong> eventos de tecnología en todo México, con más actividad en CDMX, Jalisco, Nuevo León, Puebla y en línea.</li>
+                    <li><strong>Cada cuánto se actualiza:</strong> cada 6 horas, de forma automática.</li>
+                    <li><strong>Horario:</strong> las horas se muestran en horario de Ciudad de México.</li>
+                    <li><strong>Costo:</strong> gratis y sin fines de lucro.</li>
+                    <li><strong>Licencia del código:</strong> MIT. Código en <a href="https://github.com/shellaquiles/cron-quiles" target="_blank" rel="noopener">GitHub</a>.</li>
+                    <li><strong>Quién lo mantiene:</strong> comunidad shellaquiles.org; mantenedor principal: <a href="https://github.com/pixelead0" target="_blank" rel="noopener">pixelead0</a>.</li>
+                </ul>
+            </section>
+
+            <section class="editorial-card">
+                <h2>Preguntas frecuentes</h2>
+                <div class="faq-item" style="margin-top: 1rem;">
+                    <strong style="color: var(--text);">¿Qué es Cron-Quiles?</strong>
+                    <p style="margin-top: 0.25rem;">Es un calendario web gratuito que reúne los eventos de tecnología de México (meetups, talleres, hackathons y conferencias, presenciales y en línea) que las comunidades publican en plataformas como Meetup, Luma y Eventbrite. Es un proyecto de código abierto de la comunidad de shellaquiles.org.</p>
+                </div>
+                <div class="faq-item" style="margin-top: 1rem;">
+                    <strong style="color: var(--text);">¿Cómo funciona?</strong>
+                    <p style="margin-top: 0.25rem;">Cada 6 horas un proceso automático lee los calendarios públicos de las comunidades registradas, limpia los datos, quita los eventos duplicados, ubica los presenciales por ciudad y publica el resultado en el sitio y en archivos descargables (JSON y calendario .ics).</p>
+                </div>
+                <div class="faq-item" style="margin-top: 1rem;">
+                    <strong style="color: var(--text);">¿Cron-Quiles vende boletos u organiza los eventos?</strong>
+                    <p style="margin-top: 0.25rem;">No. Solo muestra la información y enlaza a la plataforma original de cada evento, donde se hace el registro o la compra de boletos.</p>
+                </div>
+                <div class="faq-item" style="margin-top: 1rem;">
+                    <strong style="color: var(--text);">¿Qué regiones cubre?</strong>
+                    <p style="margin-top: 0.25rem;">Todo México, con mayor actividad en Ciudad de México, Jalisco (Guadalajara), Nuevo León (Monterrey), Puebla y eventos en línea.</p>
+                </div>
+                <div class="faq-item" style="margin-top: 1rem;">
+                    <strong style="color: var(--text);">¿Cuánto cuesta y quién lo mantiene?</strong>
+                    <p style="margin-top: 0.25rem;">Es gratis, de código abierto (licencia MIT) y sin fines de lucro. Lo impulsa la comunidad shellaquiles.org y su mantenedor principal es pixelead0 en GitHub.</p>
+                </div>
+                <div class="faq-item" style="margin-top: 1rem;">
+                    <strong style="color: var(--text);">¿Cómo hago que los eventos de mi comunidad aparezcan?</strong>
+                    <p style="margin-top: 0.25rem;">Registra tu comunidad en la página de registro con el enlace del calendario público de tu grupo (Meetup, Luma, Eventbrite o .ics). Una persona del equipo revisa la solicitud y, si se aprueba, tus eventos aparecen solos.</p>
+                </div>
+
+            </section>
+
+            <section class="editorial-card">
+                <h2>Datos abiertos</h2>
+                <p style="margin-top: 0.5rem; line-height: 1.7;">Toda la información del calendario está disponible para descargar y reutilizar:</p>
+                <ul style="margin: 0.5rem 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; line-height: 1.6;">
+                    <li><a href="data/cronquiles-mexico.json">Eventos y comunidades de todo México (JSON)</a></li>
+                    <li><a href="data/cronquiles-mexico.ics">Calendario de todo México (.ics)</a></li>
+                    <li><a href="data/states_metadata.json">Regiones disponibles (JSON)</a></li>
+                    <li><a href="llms.txt">Resumen para asistentes de IA (llms.txt)</a> · <a href="llms-full.txt">versión completa</a></li>
+                </ul>
+            </section>
+
+            <section class="editorial-card" id="quien-nos-usa">
+                <h2>Quién usa Cron-Quiles</h2>
+                <p style="margin-top: 0.6rem; line-height: 1.7;">Sitios, comunidades y apps que muestran los eventos de Cron-Quiles con su propio diseño.</p>
+                <ul id="integraciones-lista" class="dev-list" style="list-style: none; margin-left: 0;"></ul>
+                <p id="integraciones-vacio" style="display:none; margin-top: 0.6rem; line-height: 1.7;">Todavía no hay sitios en la lista. <strong>Tu sitio puede ser el primero.</strong></p>
+                <p style="margin-top: 0.9rem; line-height: 1.7;">¿Usas los datos de Cron-Quiles? <a href="sumar-sitio.html">Cuéntanos y aparece aquí</a>.</p>
+            </section>
+            <section class="editorial-card">
+                <h2>Cómo citar</h2>
+                <p style="margin-top: 0.5rem; line-height: 1.7;">Cron-Quiles, calendario de eventos de tecnología de México. https://cronquiles.shellaquiles.org/ (proyecto de la comunidad shellaquiles.org).</p>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <!-- Columna Izquierda: Atribución y Enlaces -->
+            <div class="footer-left">
+                <div class="footer-credits">
+                    <span class="brand-sep">//</span>
+                    <span data-i18n="footer.project">un proyecto de</span>
+                    <a href="https://shellaquiles.org" target="_blank" rel="noopener" class="footer-link"><strong>shellaquiles.org</strong></a>
+                    <span class="sep">•</span>
+                    <span data-i18n="footer.by">por</span>
+                    <a href="https://github.com/pixelead0" target="_blank" rel="noopener" class="footer-link"><strong>pixelead0</strong></a>
+                </div>
+                <div class="footer-nav">
+                    <a href="https://github.com/shellaquiles/cron-quiles" target="_blank" rel="noopener" class="footer-sublink" data-i18n="footer.github">GitHub</a>
+                    <span class="sep">•</span>
+                    <a href="https://shellaquiles.org" target="_blank" rel="noopener" class="footer-sublink">shellaquiles.org</a>
+                    <span class="sep">•</span>
+                    <a href="comunidades.html" class="footer-sublink" data-i18n="footer.communities">Comunidades</a>
+                    <span class="sep">•</span>
+                    <a href="acerca.html" class="footer-sublink">¿Qué es Cron-Quiles?</a>
+                    <span class="sep">•</span>
+                    <a href="desarrolladores.html" class="footer-sublink">Para desarrolladores</a>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Timestamp Técnico -->
+            <div class="footer-right">
+                <div class="sync-status">
+                    <span class="sync-label" data-i18n="footer.version">VERSIÓN:</span>
+                    <span class="sync-badge" data-version>v2.0.3</span>
+                </div>
+                <div class="sync-status">
+                    <span class="sync-label" data-i18n="footer.lastUpdate">ÚLTIMA ACTUALIZACIÓN:</span>
+                    <span class="sync-badge" id="last-update" data-i18n="footer.loading">Cargando...</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="js/app.js?v=10"></script>
+    <script type="module">
+        // Lista «Quién usa Cron-Quiles» (texto plano, sin HTML de terceros)
+        const ul = document.getElementById('integraciones-lista');
+        const vacio = document.getElementById('integraciones-vacio');
+        try {
+            const lista = await (await fetch('integraciones.json')).json();
+            const validas = (Array.isArray(lista) ? lista : []).filter(e => e && typeof e.url === 'string' && e.url.startsWith('https://') && e.name);
+            validas.forEach(e => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = e.url; a.textContent = e.name; a.target = '_blank'; a.rel = 'noopener nofollow';
+                a.style.fontWeight = '700';
+                li.append(a);
+                if (e.description) li.append(' — ' + e.description);
+                ul.append(li);
+            });
+            if (!validas.length) { ul.style.display = 'none'; vacio.style.display = 'block'; }
+        } catch (err) {
+            ul.style.display = 'none'; vacio.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
