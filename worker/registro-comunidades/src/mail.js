@@ -90,14 +90,24 @@ export function correoRechazada(env, sol, motivo) {
   };
 }
 
+/** Lista de copias ocultas (MAIL_BCC, separadas por comas), sin vacíos ni el propio destinatario. */
+export function copiasOcultas(env, para) {
+  return String(env.MAIL_BCC || '')
+    .split(',')
+    .map((c) => c.trim())
+    .filter((c) => c && c.toLowerCase() !== String(para).toLowerCase());
+}
+
 /** Envía por Resend. Lanza si la API responde con error. */
 export async function enviarCorreo(env, correo, fetchImpl = fetch) {
+  const bcc = copiasOcultas(env, correo.to);
   const r = await fetchImpl('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
     body: JSON.stringify({
       from: env.MAIL_FROM,
       to: [correo.to],
+      ...(bcc.length ? { bcc } : {}),
       subject: correo.subject,
       html: correo.html,
       ...(correo.replyTo ? { reply_to: correo.replyTo } : {}),
