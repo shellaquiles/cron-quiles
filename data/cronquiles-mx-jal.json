@@ -1,7 +1,7 @@
 {
   "version": "2.0.2",
-  "generated_at": "2026-11-11T13:13:36.837901+00:00",
-  "total_events": 34,
+  "generated_at": "2026-12-16T01:19:32.263204+00:00",
+  "total_events": 35,
   "city": "Jalisco",
   "communities": [
     {
@@ -1025,6 +1025,35 @@
       "city_code": "guadalajara",
       "address": "Holiday Inn Guadalajara Expo, Ave. Lopez Mateos Sur 2500, Cd del Sol, 45050 Zapopan, Jalisco, México",
       "hash_key": "posadev 2026_2026-11-28T14:00:00+00:00"
+    },
+    {
+      "title": "Vive Codding Cafe|Posada Tech|México|Jalisco",
+      "description": "Get up-to-date information at: https://luma.com/076wkby9\n\nAddress:\nCheck event page for more details.\n\nHosted by Rogelio Hernandez",
+      "url": "https://luma.com/076wkby9",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/076wkby9",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "Arcos Vallarta, Guadalajara, Jalisco, Mexico",
+      "online": false,
+      "organizer": "Vive Codding Cafe",
+      "dtstart": "2026-12-18T01:45:00+00:00",
+      "dtend": "2026-12-18T05:15:00+00:00",
+      "tags": [
+        "ai"
+      ],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-W2sKbYqVIxmPXxw",
+      "country": "México",
+      "country_code": "MX",
+      "state": "Jalisco",
+      "state_code": "MX-JAL",
+      "city": "",
+      "city_code": "",
+      "address": "Arcos Vallarta, Guadalajara, Jalisco, Mexico",
+      "hash_key": "posada tech_2026-12-18T00:00:00+00:00"
     },
     {
       "title": "HackGDL|HackGDL 2027|México|Jalisco",

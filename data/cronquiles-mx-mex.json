@@ -1,13 +1,18 @@
 {
   "version": "2.0.2",
-  "generated_at": "2026-11-11T13:13:36.773968+00:00",
-  "total_events": 429,
+  "generated_at": "2026-12-16T01:19:32.231021+00:00",
+  "total_events": 435,
   "city": "México",
   "communities": [
     {
       "name": "AI/IA CDMX",
-      "description": "Canal de Luma de la comunidad de IA en Ciudad de México.",
+      "description": "Canal de Meetup de la comunidad de IA en Ciudad de México.",
       "links": [
+        {
+          "platform": "meetup",
+          "url": "https://www.meetup.com/ai-cdmx",
+          "label": "Meetup"
+        },
         {
           "platform": "luma",
           "url": "https://luma.com/ai-cdmx",
@@ -27,34 +32,12 @@
       ]
     },
     {
-      "name": "AWS User Group Jalisco",
-      "description": "Comunidad de usuarios de AWS en Guadalajara. Eventos sobre servicios en la nube de Amazon.",
-      "links": [
-        {
-          "platform": "meetup",
-          "url": "https://www.meetup.com/amazon-web-services-jalisco",
-          "label": "Meetup"
-        }
-      ]
-    },
-    {
-      "name": "Eventloop",
-      "description": "La comunidad de JavaScript de la Ciudad de México es una organización sin fines de lucro con el objetivo de elevar la competitividad técnica de la ciudad.",
-      "links": [
-        {
-          "platform": "meetup",
-          "url": "https://www.meetup.com/eventloop",
-          "label": "Meetup"
-        }
-      ]
-    },
-    {
       "name": "FinTech México",
-      "description": "Comunidad FinTech México. Eventos sobre fintech, sistemas transaccionales y escalamiento (Ciudad de México).",
+      "description": "Comunidad FinTech México. FinTech México Week, Fuckup Nights y eventos de la comunidad (Ciudad de México).",
       "links": [
         {
           "platform": "luma",
-          "url": "https://luma.com/eofagheq",
+          "url": "https://luma.com/02t893pf",
           "label": "Luma"
         }
       ]
@@ -63,28 +46,6 @@
       "name": "Mexico Tech Week",
       "description": "Calendario oficial de Mexico Tech Week 2025.",
       "links": []
-    },
-    {
-      "name": "NoTrustSec",
-      "description": "Ciberseguridad, hacking ético y seguridad ofensiva/defensiva.",
-      "links": [
-        {
-          "platform": "meetup",
-          "url": "https://www.meetup.com/notrustsec",
-          "label": "Meetup"
-        }
-      ]
-    },
-    {
-      "name": "PHP Mexico",
-      "description": "¡Hacemos la web! PHP es el lenguaje más usado de la web, en este grupo podrás encontrar el siguiente nivel en tu carrera como programador PHP.",
-      "links": [
-        {
-          "platform": "meetup",
-          "url": "https://www.meetup.com/php-the-right-way",
-          "label": "Meetup"
-        }
-      ]
     },
     {
       "name": "Product Management Society | CDMX Chapter",
@@ -110,17 +71,6 @@
           "platform": "luma",
           "url": "https://luma.com/rust-ios-ai",
           "label": "Luma"
-        }
-      ]
-    },
-    {
-      "name": "The Data Pub",
-      "description": "Punto de encuentro para amantes de los datos, ciencia de datos y visualización.",
-      "links": [
-        {
-          "platform": "meetup",
-          "url": "https://www.meetup.com/thedatapub",
-          "label": "Meetup"
         }
       ]
     },
@@ -722,7 +672,7 @@
         "ai",
         "frontend"
       ],
-      "source": "https://luma.com/eofagheq",
+      "source": "https://luma.com/02t893pf",
       "country": "México",
       "country_code": "MX",
       "state": "México",
@@ -12166,6 +12116,185 @@
       "city_code": "",
       "address": "Sandbox Hub, Luis G. Urbina 4-dpto. 103, Polanco, Polanco IV Secc, Miguel Hidalgo, 11550 Ciudad de México, CDMX, Mexico",
       "hash_key": "mexico city claude build day at uniconhu_2026-11-28T14:00:00+00:00"
+    },
+    {
+      "title": "AI/IA CDMX|Un-Tethered: From Laptop Coding to Cloud-Native Agent Loops|México|México",
+      "description": "Get up-to-date information at: https://luma.com/eps3tfsy\n\nAddress:\nInteramerica Studios\nCiudad de México, Mexico\n\nHosted by Ben AI CDMX & Hecho .",
+      "url": "https://luma.com/eps3tfsy",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/eps3tfsy",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "Interamerica Studios, Bahía de Corrientes 74, Verónica Anzúres, Miguel Hidalgo, 11300 Ciudad de México, CDMX, Mexico",
+      "online": false,
+      "organizer": "AI/IA CDMX",
+      "dtstart": "2026-12-05T00:00:00+00:00",
+      "dtend": "2026-12-05T02:00:00+00:00",
+      "tags": [
+        "ai",
+        "cloud",
+        "mobile"
+      ],
+      "source": "https://luma.com/ai-cdmx",
+      "country": "México",
+      "country_code": "MX",
+      "state": "México",
+      "state_code": "MX-MEX",
+      "city": "",
+      "city_code": "",
+      "address": "Interamerica Studios, Bahía de Corrientes 74, Verónica Anzúres, Miguel Hidalgo, 11300 Ciudad de México, CDMX, Mexico",
+      "hash_key": "un tethered from laptop coding to cloud _2026-12-05T00:00:00+00:00"
+    },
+    {
+      "title": "Python CDMX|Meetup Diciembre 2026  -  PythonCDMX|México|México",
+      "description": "Get up-to-date information at: https://luma.com/f6aa7iqs\n\nAddress:\nAv Sonora 46\nCiudad de México, Mexico\n\nHosted by PythonCDMX",
+      "url": "https://luma.com/f6aa7iqs",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/f6aa7iqs",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "Av Sonora 46, Roma Nte., Cuauhtémoc, 06700 Ciudad de México, CDMX, Mexico",
+      "online": false,
+      "organizer": "Python CDMX",
+      "dtstart": "2026-12-09T00:00:00+00:00",
+      "dtend": "2026-12-09T03:00:00+00:00",
+      "tags": [
+        "python"
+      ],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-f8GxWvNMvBvvuLb",
+      "country": "México",
+      "country_code": "MX",
+      "state": "México",
+      "state_code": "MX-MEX",
+      "city": "",
+      "city_code": "",
+      "address": "Av Sonora 46, Roma Nte., Cuauhtémoc, 06700 Ciudad de México, CDMX, Mexico",
+      "hash_key": "meetup diciembre 2026 pythoncdmx_2026-12-09T00:00:00+00:00"
+    },
+    {
+      "title": "Avalanche Institutional Hackathon Info Session UNAM|CriptoUNAM cumple 4 años · Posada × Bitget|México|México",
+      "description": "Get up-to-date information at: https://luma.com/ucr6i3dz\n\nAddress:\nComunal Insurgentes\nCiudad de México, Mexico\n\nHosted by CriptoUNAM Eventos",
+      "url": "https://luma.com/ucr6i3dz",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/ucr6i3dz",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "Comunal Insurgentes, Av. Insurgentes Sur 1458, Actipan, Benito Juárez, 03230 Ciudad de México, CDMX, Mexico",
+      "online": false,
+      "organizer": "Avalanche Institutional Hackathon Info Session UNAM",
+      "dtstart": "2026-12-16T00:00:00+00:00",
+      "dtend": "2026-12-16T04:00:00+00:00",
+      "tags": [],
+      "source": "https://luma.com/ko3wojfi",
+      "country": "México",
+      "country_code": "MX",
+      "state": "México",
+      "state_code": "MX-MEX",
+      "city": "",
+      "city_code": "",
+      "address": "Comunal Insurgentes, Av. Insurgentes Sur 1458, Actipan, Benito Juárez, 03230 Ciudad de México, CDMX, Mexico",
+      "hash_key": "criptounam cumple 4 aos posada bitget_2026-12-16T00:00:00+00:00"
+    },
+    {
+      "title": "Claude Community|Mexico City  -  Club Violeta Vol. 3 IA para tu negocio: Fundamentos con Claude|México|México",
+      "description": "Get up-to-date information at: https://luma.com/claude-ljoj\n\nAddress:\nUTOPÍA Elena Poniatowska Amor\nCiudad de México, Mexico\n\nHosted by Angelina Mendoza, Jésica Tapia & Alejandra Barroeta Lara",
+      "url": "https://luma.com/claude-ljoj",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/claude-ljoj",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "UTOPÍA Elena Poniatowska Amor, Av Miguel Hidalgo 128, San Lucas, Coyoacán, 04100 Ciudad de México, CDMX, Mexico",
+      "online": false,
+      "organizer": "Claude Community",
+      "dtstart": "2026-12-17T22:00:00+00:00",
+      "dtend": "2026-12-18T00:30:00+00:00",
+      "tags": [
+        "backend"
+      ],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-TOpA5LAFfuDeFpu",
+      "country": "México",
+      "country_code": "MX",
+      "state": "México",
+      "state_code": "MX-MEX",
+      "city": "",
+      "city_code": "",
+      "address": "UTOPÍA Elena Poniatowska Amor, Av Miguel Hidalgo 128, San Lucas, Coyoacán, 04100 Ciudad de México, CDMX, Mexico",
+      "hash_key": "mexico city club violeta vol 3 ia para t_2026-12-17T22:00:00+00:00"
+    },
+    {
+      "title": "AI/IA CDMX|Cuando Hablar con una IA Es Más Fácil Que Hablar con Personas|México|México",
+      "description": "AI/IA CDMX (Ciudad de México Inteligencia Artificial)\nSpanish with live English subtitles\nEste evento será en español con subtítulos en inglés en vivo.\n\\*\\*Presencial y en vivo en YouTube/In-person and live on YouTube:\\*\\*\nhttps://www.youtube.com/@AICDMX\n\nEnglish Version Below\n\n6:00 p.m. Apertura y registro\n6:30 p.m. Arranca la conversación\n7:15 p.m. Preguntas y respuestas con el público\n7:30 p.m. Networking\n8:00–9:30 p.m. After party en un lugar cercano (a 5 min caminando; hay espacio interior/exterior, trae chamarra y zapatos para comer y beber)\n\nPasa sin que te des cuenta. Primero le pides a la IA que te resuma un documento o te destrabe un correo. A los meses ya le estás rebotando decisiones difíciles, pidiéndole que redacte un mensaje incómodo para alguien cercano o desahogándote a las dos de la mañana porque contesta rápido, nunca se cansa y casi siempre te da la razón.\n\nAlejandro Zavala Gallegos es recién egresado de la Licenciatura en Psicología por la Universidad Tecnológica de México (UNITEC) y todos los días publica reels donde explica conceptos psicológicos de forma clara y aterrizada, sin rollo académico tieso. Desde la psicología y su trabajo en comunicación digital, viene a abrir una conversación necesaria para cualquiera que use herramientas de IA todos los días: qué pasa en nuestra cabeza y en nuestros vínculos cuando metemos un modelo en medio de casi todo lo que pensamos y decimos.\n\nNo es una plática apocalíptica ni un sermón contra la tecnología. Es una mirada honesta y práctica a los cambios reales que ya se están viendo en nuestra atención, nuestro criterio y nuestra forma de convivir con otras personas.\n\n\\#\\# Vamos a ver\n\n• \\*\\*Cómo la IA está cambiando la forma en la que pensamos.\\*\\* Qué ocurre cuando delegas cada vez más memoria, análisis y decisiones a un modelo, y dónde está la línea entre apoyarte en una herramienta y apagar tu propio criterio\n\n• \\*\\*La trampa de la validación constante.\\*\\* Por qué hablar con sistemas diseñados para ser amables y darte la razón se siente tan bien en el momento, y qué efecto tiene eso en tu tolerancia a la frustración y al desacuerdo\n\n• \\*\\*Cómo cambia la manera en la que nos relacionamos.\\*\\* De pedirle a la IA que escriba mensajes difíciles hasta usarla como confidente o sustituto de conversaciones humanas con fricción real\n\n• \\*\\*Qué podemos hacer con esto en el día a día.\\*\\* Criterios concretos desde la psicología para usar IA en tu chamba y en tu vida sin atrofiar cómo piensas ni aislarte de la gente que importa\n\n\\#\\# Sobre Alejandro\nAlejandro Zavala Gallegos es recién egresado de la Licenciatura en Psicología por la Universidad Tecnológica de México (UNITEC). Trabaja en diseño, comunicación para redes sociales y divulgación psicológica diaria en video corto, bajando la psicología a lo cotidiano para que sea clara y útil en un mundo cada vez más mediado por pantallas e inteligencia artificial.\nLinkedIn: https://www.linkedin.com/in/conzavala/\nInstagram: https://www.instagram.com/_zavalejandro/\n\n\\*\\*Schedule\\*\\*\n6:00 p.m. Doors & check-in\n6:30 p.m. Conversation begins\n7:15 p.m. Audience Q&A\n7:30 p.m. Networking\n8:00–9:30 p.m. After party at a nearby spot (5 min walk; indoor/outdoor, bring a jacket and your drinking/eating shoes)\n\nIt sneaks up on you. At first you ask AI to summarize a doc or unstick an email. A few months later you are bouncing tough personal decisions off it, having it rewrite an awkward text to someone you care about, or venting to it at 2 AM because it replies fast, never gets tired, and almost always takes your side.\n\nAlejandro Zavala Gallegos just finished his psychology degree at Universidad Tecnológica de México (UNITEC) and publishes daily reels breaking down psychological concepts in plain, grounded language. Bringing together psychology and his work in digital communication, he is tackling a question that hits everyone who uses AI every day: what actually happens to our minds and our relationships when a model sits in the middle of how we think and talk to each other?\n\nThis is not a doomer rant or an anti-tech lecture. It is a straight, psychology-grounded look at the real shifts already showing up in our judgment, our habits, and how we handle messy human connection.\n\n\\#\\# We'll cover\n\n• \\*\\*How AI is changing the way we think.\\*\\* What happens when you offload more of your reasoning, memory, and decision-making to a model, and where the line sits between using a sharp tool and dulling your own judgment\n\n• \\*\\*The constant-validation trap.\\*\\* Why talking to systems tuned to be agreeable feels great in the moment, and what it quietly does to your tolerance for pushback and real disagreement\n\n• \\*\\*How AI reshapes human relationships.\\*\\* From outsourcing hard conversations to turning chatbots into confidants, and what gets lost when we trade human friction for effortless replies\n\n• \\*\\*Practical footing for daily life.\\*\\* Concrete psychological habits to keep using AI at work and home without letting it think for you or replace real connection\n\n\\#\\# About Alejandro\nAlejandro Zavala Gallegos recently completed his B.A. in Psychology at Universidad Tecnológica de México (UNITEC). He works in social media design, communication, and daily short-form psychology education, making psychological ideas clear and practical for people living and working surrounded by screens and AI.\nLinkedIn: https://www.linkedin.com/in/conzavala/\nInstagram: https://www.instagram.com/_zavalejandro/",
+      "url": "https://www.meetup.com/ai-cdmx/events/317708130/",
+      "sources": [
+        {
+          "platform": "meetup",
+          "url": "https://www.meetup.com/ai-cdmx/events/317708130/",
+          "label": "Ver en Meetup"
+        },
+        {
+          "platform": "luma",
+          "url": "https://luma.com/gsw4wz49",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "Casa Rafael Galván, Zacatecas 94, Roma Nte., Cuauhtémoc, 06700 Ciudad de México, CDMX, Mexico",
+      "online": false,
+      "organizer": "AI/IA CDMX",
+      "dtstart": "2027-01-19T18:00:00-06:00",
+      "dtend": "2027-01-19T20:00:00-06:00",
+      "tags": [
+        "ai",
+        "frontend",
+        "mobile"
+      ],
+      "source": "https://www.meetup.com/ai-cdmx/events/ical",
+      "country": "México",
+      "country_code": "MX",
+      "state": "México",
+      "state_code": "MX-MEX",
+      "city": "",
+      "city_code": "",
+      "address": "",
+      "hash_key": "cuando hablar con una ia es ms fcil que _2027-01-20T00:00:00+00:00"
+    },
+    {
+      "title": "Claude Community|Mexico City  -  Claude for Enterprise Governance|México|México",
+      "description": "Get up-to-date information at: https://luma.com/claude-enterprise\n\nAddress:\nMexico City, Mexico\n\nHosted by Cesar Méndez & 4 others",
+      "url": "https://luma.com/claude-enterprise",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/claude-enterprise",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "Mexico City, Mexico",
+      "online": false,
+      "organizer": "Claude Community",
+      "dtstart": "2027-02-13T00:00:00+00:00",
+      "dtend": "2027-02-13T04:00:00+00:00",
+      "tags": [],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-TOpA5LAFfuDeFpu",
+      "country": "México",
+      "country_code": "MX",
+      "state": "México",
+      "state_code": "MX-MEX",
+      "city": "",
+      "city_code": "",
+      "address": "Mexico City, Mexico",
+      "hash_key": "mexico city claude for enterprise govern_2027-02-13T00:00:00+00:00"
     },
     {
       "title": "Mexico Tech Week|AI House - General Access  -  MXTW 2026|México|México",
