@@ -1,5 +1,5 @@
 .PHONY: help install install-dev sync test test-file test-filter lint format format-check run run-all run-fast serve clean update check
-.PHONY: tools-deduplicate tools-populate-cache tools-scan-feeds tools-scrape-meetup requirements-freeze deploy-gh-pages
+.PHONY: tools-deduplicate tools-populate-cache tools-scan-feeds tools-scrape-meetup tools-prune-inactive tools-prune-inactive-apply worker-test worker-dev requirements-freeze deploy-gh-pages
 .PHONY: agent-audit agent-publish
 
 UV := uv
@@ -85,6 +85,20 @@ tools-scan-feeds:  ## Escanea feeds
 
 tools-scrape-meetup:  ## Scraping histórico
 	$(UV) run python tools/scrape_meetup_history.py
+
+tools-prune-inactive:  ## Simula la depuración de comunidades inactivas (no modifica nada)
+	$(UV) run python tools/prune_inactive_communities.py $(ARGS)
+
+tools-prune-inactive-apply:  ## Archiva comunidades inactivas (conserva history.json)
+	$(UV) run python tools/prune_inactive_communities.py --apply $(ARGS)
+
+##@ ☁️  Worker de Registro (Cloudflare)
+
+worker-test:  ## Ejecuta las pruebas del Worker de registro de comunidades
+	cd worker/registro-comunidades && npm test
+
+worker-dev:  ## Levanta el Worker de registro en local (puerto 8788)
+	cd worker/registro-comunidades && npm run dev
 
 ##@ 🤖 Agent Workflows (AI Tasks)
 

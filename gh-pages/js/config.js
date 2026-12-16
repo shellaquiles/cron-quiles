@@ -20,6 +20,14 @@ export const CONFIG = {
         DEFAULT: 'mexico'
     },
 
+    // Registro de comunidades (Worker de Cloudflare)
+    REGISTRO: {
+        API_URL: 'https://registro-cronquiles.shellaquiles.org/registrar',
+        // Clave PÚBLICA de Cloudflare Turnstile (la secreta vive solo en el Worker).
+        // Mientras esté vacía, el formulario avisa que el envío no está disponible.
+        TURNSTILE_SITE_KEY: '0x4AAAAAAGxtCfh_9hiFtcCh'
+    },
+
     // Intervalos de tiempo
     REFRESH_INTERVAL: 6 * 60 * 60 * 1000, // 6 horas (referencia visual)
 

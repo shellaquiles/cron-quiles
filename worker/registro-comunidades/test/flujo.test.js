@@ -1,0 +1,151 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { handleRegistrar } from '../src/index.js';
+import { handleRevisarGet, handleRevisarPost } from '../src/revisar.js';
+import { enlaceRevision, verificarFirma } from '../src/solicitudes.js';
+import { FORMULARIO, entorno, fetchFalso, peticionRegistro } from './ayudas.js';
+
+const correosEnviados = (f) => f.llamadas.filter((l) => l.url.includes('resend')).map((l) => JSON.parse(l.cuerpo));
+
+async function registrar(env, f, cuerpo = FORMULARIO) {
+  return handleRegistrar(peticionRegistro(cuerpo), env, f);
+}
+
+function extraerEnlace(f) {
+  const html = correosEnviados(f)[0].html;
+  return html.match(/href="(https:\/\/registro[^"]+)"/)[1].replaceAll('&amp;', '&');
+}
+
+function postRevisar(enlace, campos, origen = 'https://registro-cronquiles.shellaquiles.org') {
+  const u = new URL(enlace);
+  const cuerpo = new URLSearchParams({ id: u.searchParams.get('id'), exp: u.searchParams.get('exp'), sig: u.searchParams.get('sig'), ...campos });
+  return new Request('https://registro-cronquiles.shellaquiles.org/revisar', { method: 'POST', headers: { Origin: origen }, body: cuerpo });
+}
+
+test('registro correcto: guarda, avisa al equipo y confirma a la persona', async () => {
+  const env = entorno();
+  const f = fetchFalso();
+  const r = await registrar(env, f);
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('access-control-allow-origin'), 'https://cronquiles.shellaquiles.org');
+  const correos = correosEnviados(f);
+  assert.equal(correos.length, 2);
+  assert.deepEqual(correos[0].to, ['cronquiles@shellaquiles.org']);
+  assert.equal(correos[0].reply_to, 'ana@example.com');
+  assert.deepEqual(correos[1].to, ['ana@example.com']);
+  assert.ok(correos[0].html.includes('2 evento(s)'));
+});
+
+test('origen no permitido, honeypot y captcha fallido', async () => {
+  const f = fetchFalso();
+  assert.equal((await handleRegistrar(peticionRegistro(FORMULARIO, 'https://malo.example'), entorno(), f)).status, 403);
+
+  const h = await registrar(entorno(), f, { ...FORMULARIO, empresa: 'bot' });
+  assert.equal(h.status, 200);
+  assert.equal(correosEnviados(f).length, 0);
+
+  const c = await registrar(entorno(), fetchFalso({ turnstile: false }));
+  assert.equal(c.status, 400);
+});
+
+test('datos inválidos devuelven 422 con errores por campo', async () => {
+  const r = await registrar(entorno(), fetchFalso(), { ...FORMULARIO, nombre: '' });
+  assert.equal(r.status, 422);
+  assert.ok((await r.json()).errores.nombre);
+});
+
+test('duplicado en revisión y límite por IP', async () => {
+  const env = entorno();
+  assert.equal((await registrar(env, fetchFalso())).status, 200);
+  assert.equal((await registrar(env, fetchFalso())).status, 409);
+  const env2 = entorno();
+  for (let i = 0; i < 5; i += 1) await registrar(env2, fetchFalso(), { ...FORMULARIO, feed_url: `https://luma.com/grupo-${i}` });
+  assert.equal((await registrar(env2, fetchFalso())).status, 429);
+});
+
+test('si falla el correo al equipo no queda solicitud guardada', async () => {
+  const env = entorno();
+  assert.equal((await registrar(env, fetchFalso({ resend: 500 }))).status, 502);
+  assert.equal([...env.REGISTRO_KV.datos.keys()].filter((k) => k.startsWith('sol:') || k.startsWith('feed:')).length, 0);
+});
+
+test('enlace firmado: válido, manipulado, vencido y con secreto anterior', async () => {
+  const env = entorno();
+  const id = 'b'.repeat(32);
+  const u = new URL(await enlaceRevision(env, id));
+  const { exp, sig } = Object.fromEntries(u.searchParams);
+  assert.equal(await verificarFirma(env, id, exp, sig), true);
+  assert.equal(await verificarFirma(env, 'c'.repeat(32), exp, sig), false);
+  assert.equal(await verificarFirma(env, id, Number(exp) + 1, sig), false);
+  assert.equal(await verificarFirma(env, id, exp, sig, Date.now() + 15 * 24 * 3600 * 1000), false);
+  const rotado = { ...env, SIGNING_SECRET: 'nuevo', SIGNING_SECRET_PREVIOUS: 'secreto-de-prueba' };
+  assert.equal(await verificarFirma(rotado, id, exp, sig), true);
+});
+
+test('página de revisión: muestra la solicitud y rechaza firmas malas', async () => {
+  const env = entorno();
+  const f = fetchFalso();
+  await registrar(env, f);
+  const enlace = extraerEnlace(f);
+  const ok = await handleRevisarGet(new Request(enlace), env);
+  assert.equal(ok.status, 200);
+  assert.equal(ok.headers.get('x-robots-tag'), 'noindex, nofollow');
+  const html = await ok.text();
+  assert.ok(html.includes('Rustaceanos Puebla') && html.includes('Aprobar y abrir PR'));
+  assert.equal((await handleRevisarGet(new Request(enlace.replace(/sig=(.)/, (_m, c) => `sig=${c === '0' ? '1' : '0'}`)), env)).status, 403);
+});
+
+test('aprobar: abre el PR, avisa a la persona, borra el contacto y no permite repetir', async () => {
+  const env = entorno();
+  const f = fetchFalso();
+  await registrar(env, f);
+  const enlace = extraerEnlace(f);
+  const r = await handleRevisarPost(postRevisar(enlace, { accion: 'aprobar' }), env, f);
+  assert.equal(r.status, 200);
+  assert.ok((await r.text()).includes('/pull/77'));
+  const correos = correosEnviados(f);
+  assert.equal(correos.length, 3);
+  assert.ok(correos[2].subject.startsWith('Aprobamos a Rustaceanos Puebla'));
+  const guardada = JSON.parse([...env.REGISTRO_KV.datos].find(([k]) => k.startsWith('sol:'))[1]);
+  assert.equal(guardada.estado, 'aprobada');
+  assert.equal(guardada.contacto_correo, undefined);
+  assert.equal(f.llamadas.filter((l) => l.url.endsWith('/pulls')).length, 1);
+  const otra = await handleRevisarPost(postRevisar(enlace, { accion: 'aprobar' }), env, f);
+  assert.equal(otra.status, 409);
+  assert.equal(f.llamadas.filter((l) => l.url.endsWith('/pulls')).length, 1);
+});
+
+test('aprobar con GitHub caído deja la solicitud pendiente para reintentar', async () => {
+  const env = entorno();
+  const f = fetchFalso();
+  await registrar(env, f);
+  const enlace = extraerEnlace(f);
+  const malo = fetchFalso({ github: { falla: true } });
+  const r = await handleRevisarPost(postRevisar(enlace, { accion: 'aprobar' }), env, malo);
+  assert.equal(r.status, 502);
+  const guardada = JSON.parse([...env.REGISTRO_KV.datos].find(([k]) => k.startsWith('sol:'))[1]);
+  assert.equal(guardada.estado, 'pendiente');
+  const reintento = await handleRevisarPost(postRevisar(enlace, { accion: 'aprobar' }), env, f);
+  assert.equal(reintento.status, 200);
+});
+
+test('rechazar exige motivo y notifica', async () => {
+  const env = entorno();
+  const f = fetchFalso();
+  await registrar(env, f);
+  const enlace = extraerEnlace(f);
+  assert.equal((await handleRevisarPost(postRevisar(enlace, { accion: 'rechazar', motivo: '' }), env, f)).status, 400);
+  const r = await handleRevisarPost(postRevisar(enlace, { accion: 'rechazar', motivo: 'Sin eventos recientes' }), env, f);
+  assert.equal(r.status, 200);
+  const ultimo = correosEnviados(f).at(-1);
+  assert.ok(ultimo.html.includes('Sin eventos recientes'));
+  assert.equal(f.llamadas.some((l) => l.url.endsWith('/pulls')), false);
+});
+
+test('POST de revisión con origen ajeno se rechaza', async () => {
+  const env = entorno();
+  const f = fetchFalso();
+  await registrar(env, f);
+  const r = await handleRevisarPost(postRevisar(extraerEnlace(f), { accion: 'aprobar' }, 'https://malo.example'), env, f);
+  assert.equal(r.status, 403);
+});

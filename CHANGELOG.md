@@ -5,6 +5,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), v
 
 ## [Unreleased]
 
+### Added
+- **Registro de comunidades automatizado**: formulario en `comunidades.html` + Worker de Cloudflare (`worker/registro-comunidades/`, `registro-cronquiles.shellaquiles.org`). Valida y prueba el feed, avisa por correo a `cronquiles@shellaquiles.org` con un enlace firmado de revisión y, tras aprobación manual, abre un Pull Request con el alta en `config/feeds.yaml` y `docs/COMMUNITIES.md`. Ver `docs/REGISTRO_COMUNIDADES.md`.
+- **`tools/prune_inactive_communities.py`** (`make tools-prune-inactive[-apply]`): archiva en `config/feeds_inactive.yaml` los feeds sin actividad conservando `data/history.json`.
+- Dominio propio `cronquiles.shellaquiles.org` (archivo `gh-pages/CNAME`, URLs canónicas, sitemap y robots actualizados).
+
+### Changed
+- `config/feeds.yaml`: de 100 a 49 feeds; 51 comunidades inactivas pasaron a `config/feeds_inactive.yaml`.
+
+### Fixed
+- El botón "Registrar mi Comunidad" apuntaba a una plantilla de issue inexistente.
+
 ---
 
 ## [2.0.2] - 2026-08-29

@@ -11,28 +11,28 @@
     <meta name="keywords" content="comunidades tech mexico, grupos python mexico, meetups tecnologia cdmx, gremios tech mexico">
     <meta name="author" content="Shellaquiles">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://shellaquiles.github.io/cron-quiles/comunidades.html">
+    <link rel="canonical" href="https://cronquiles.shellaquiles.org/comunidades.html">
 
     <!-- Open Graph / Redes Sociales / Discord / Slack -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://shellaquiles.github.io/cron-quiles/comunidades.html">
+    <meta property="og:url" content="https://cronquiles.shellaquiles.org/comunidades.html">
     <meta property="og:title" content="Directorio de Comunidades de Tecnología en México • CRON-QUILES">
     <meta property="og:description" content="Directorio open source de comunidades tech y gremios de desarrollo en México.">
-    <meta property="og:image" content="https://shellaquiles.github.io/cron-quiles/assets/og-preview.png">
+    <meta property="og:image" content="https://cronquiles.shellaquiles.org/assets/og-preview.png">
     <meta property="og:locale" content="es_MX">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Directorio de Comunidades Tech • CRON-QUILES">
     <meta name="twitter:description" content="Grupos y comunidades de tecnología en México.">
-    <meta name="twitter:image" content="https://shellaquiles.github.io/cron-quiles/assets/og-preview.png">
+    <meta name="twitter:image" content="https://cronquiles.shellaquiles.org/assets/og-preview.png">
 
     <!-- Google Fonts: Geist & Geist Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=3">
     
     <!-- Anti-flicker Theme Init (Bloquea el flash blanco antes del primer renderizado) -->
     <script>
@@ -85,24 +85,69 @@
         <main>
             <!-- 1. Sección: Alianza y Registro de Comunidades (Arriba para máxima visibilidad) -->
             <section class="editorial-card" style="margin-bottom: 2rem;">
-                <h2>Suma tu comunidad a la red abierta de Cron-Quiles</h2>
+                <h2>¿Organizas eventos de tecnología? Pon tu comunidad en el calendario</h2>
                 <p style="margin-top: 0.5rem; line-height: 1.6;">
-                    Conectamos los gremios técnicos de México en una infraestructura unificada. Si lideras un grupo de usuarios, capítulo local o colectivo tecnológico, enlazamos tu feed de Meetup, Luma o Eventbrite para que tus convocatorias se publiquen automáticamente en nuestro calendario y canales de difusión.
+                    Cron-Quiles junta en un solo calendario los eventos de las comunidades tech de México. Si organizas meetups, talleres o conferencias, déjanos el calendario público de tu grupo (Meetup, Luma o Eventbrite) y tus eventos aparecerán aquí solos, sin que tengas que subirlos uno por uno.
                 </p>
                 
                 <div style="margin-top: 1rem; padding-left: 1rem; border-left: 2px solid var(--border);">
-                    <strong style="color: var(--text); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em;">Requisitos para integrar tu grupo:</strong>
+                    <strong style="color: var(--text); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em;">Lo que te pedimos:</strong>
                     <ul style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; color: var(--text-muted);">
-                        <li>• Grupo enfocado en tecnología, código abierto, ciencia de datos, nube o diseño.</li>
-                        <li>• Eventos regulares (presenciales o virtuales) dirigidos al público en México.</li>
-                        <li>• Enlace a tu calendario público (Meetup, Luma, Eventbrite o feed iCal).</li>
+                        <li>Que tu comunidad hable de tecnología: programación, datos, nube, diseño, código abierto…</li>
+                        <li>Que hagas eventos con regularidad, presenciales o en línea, abiertos al público en México.</li>
+                        <li>Que tengas un calendario público: Meetup, Luma, Eventbrite o un feed .ics.</li>
                     </ul>
                 </div>
 
-                <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                    <a href="https://github.com/shellaquiles/cron-quiles/issues/new?template=registrar-comunidad.md" target="_blank" rel="noopener" class="btn btn-main">Registrar mi Comunidad ↗</a>
-                    <a href="https://github.com/shellaquiles/cron-quiles/blob/main/docs/COMMUNITIES.md" target="_blank" rel="noopener" class="btn btn-outline">Ver lista completa en docs →</a>
-                </div>
+                <form id="registro-form" class="registro-form" novalidate>
+                    <h3 class="registro-titulo">Registra tu comunidad</h3>
+                    <div class="registro-grid">
+                        <label class="registro-campo">Nombre de la comunidad
+                            <input type="text" name="nombre" maxlength="80" required autocomplete="organization">
+                            <span class="registro-error" data-error-for="nombre"></span>
+                        </label>
+                        <label class="registro-campo">Ciudad o estado
+                            <input type="text" name="ciudad" maxlength="80" required placeholder="CDMX, Puebla, En línea…">
+                            <span class="registro-error" data-error-for="ciudad"></span>
+                        </label>
+                        <label class="registro-campo registro-ancho">URL de tu calendario (Meetup, Luma, Eventbrite o .ics)
+                            <input type="url" name="feed_url" maxlength="300" required placeholder="https://www.meetup.com/tu-grupo/">
+                            <span class="registro-error" data-error-for="feed_url"></span>
+                        </label>
+                        <label class="registro-campo registro-ancho">Descripción corta (20–300 caracteres)
+                            <textarea name="descripcion" maxlength="300" rows="3" required></textarea>
+                            <span class="registro-error" data-error-for="descripcion"></span>
+                        </label>
+                        <label class="registro-campo registro-ancho">Sitio o red social (opcional)
+                            <input type="url" name="sitio" maxlength="300" placeholder="https://…">
+                            <span class="registro-error" data-error-for="sitio"></span>
+                        </label>
+                        <label class="registro-campo">Tu nombre
+                            <input type="text" name="contacto_nombre" maxlength="80" required autocomplete="name">
+                            <span class="registro-error" data-error-for="contacto_nombre"></span>
+                        </label>
+                        <label class="registro-campo">Tu correo (solo para avisarte; no se publica)
+                            <input type="email" name="contacto_correo" maxlength="120" required autocomplete="email">
+                            <span class="registro-error" data-error-for="contacto_correo"></span>
+                        </label>
+                    </div>
+                    <!-- Campo trampa para bots: las personas no lo ven -->
+                    <div class="registro-trampa" aria-hidden="true">
+                        <label>Empresa <input type="text" name="empresa" tabindex="-1" autocomplete="off"></label>
+                    </div>
+                    <label class="registro-check">
+                        <input type="checkbox" name="acepta" required>
+                        <span>Mi comunidad cumple lo anterior y el calendario es público.</span>
+                    </label>
+                    <span class="registro-error" data-error-for="acepta"></span>
+                    <div id="registro-turnstile" class="registro-turnstile"></div>
+                    <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+                        <button type="submit" class="btn btn-main" id="registro-enviar">Enviar solicitud</button>
+                        <a href="https://github.com/shellaquiles/cron-quiles/blob/main/docs/COMMUNITIES.md" target="_blank" rel="noopener" class="btn btn-outline">Ver lista completa en docs →</a>
+                    </div>
+                    <p id="registro-estado" class="registro-estado" role="status" aria-live="polite"></p>
+                    <p class="registro-nota">Una persona revisa cada solicitud y te responde por correo. Tu correo solo lo usamos para eso y lo borramos cuando resolvemos tu solicitud. ¿Prefieres GitHub? <a href="https://github.com/shellaquiles/cron-quiles/issues/new?template=add_feed.md" target="_blank" rel="noopener">Abre un issue</a>.</p>
+                </form>
             </section>
 
             <!-- 2. Filtros Compactos Unificados en 1 Fila -->

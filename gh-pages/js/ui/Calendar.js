@@ -456,7 +456,7 @@ export class Calendar {
 
         const relevant = events.slice(0, 50).map((e, index) => {
             const isOnline = this.isEventOnline(e);
-            const mainUrl = e.url || (e.sources && e.sources[0]?.url) || 'https://shellaquiles.github.io/cron-quiles/';
+            const mainUrl = e.url || (e.sources && e.sources[0]?.url) || 'https://cronquiles.shellaquiles.org/';
             
             const eventSchema = {
                 "@type": "Event",

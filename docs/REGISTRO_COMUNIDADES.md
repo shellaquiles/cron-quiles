@@ -1,0 +1,64 @@
+# Registro automático de comunidades
+
+Flujo para que una comunidad se sume al calendario sin abrir un issue a mano.
+
+```
+Formulario (comunidades.html)
+   └─ POST https://registro-cronquiles.shellaquiles.org/registrar
+        ├─ valida Origin, límite por IP, Turnstile y datos; prueba el feed
+        ├─ guarda la solicitud en KV (pendiente, 30 días)
+        ├─ correo a cronquiles@shellaquiles.org con enlace firmado de revisión (14 días)
+        └─ correo de confirmación a quien registró
+Página de revisión (GET /revisar?id&exp&sig)
+   ├─ Aprobar  → crea rama + PR en GitHub (config/feeds.yaml y docs/COMMUNITIES.md) y avisa a la persona
+   └─ Rechazar → exige motivo y avisa a la persona
+```
+
+Código: [`worker/registro-comunidades/`](../worker/registro-comunidades/). Formulario: `gh-pages/comunidades.html` + `gh-pages/js/ui/RegistroForm.js`.
+
+## Reglas de diseño
+- **El PR es público**: nunca incluye el correo ni el nombre de contacto.
+- Al resolver una solicitud se **borran los datos de contacto** del KV (el registro se conserva 90 días sin ellos).
+- Cada enlace de revisión permite **una sola decisión**; si GitHub falla al aprobar, la solicitud vuelve a `pendiente` y se puede reintentar.
+- El PR no se fusiona solo: la revisión final sigue siendo en GitHub.
+- Los feeds duplicados (ya en `feeds.yaml` o en revisión) se rechazan.
+
+## Puesta en marcha (una sola vez)
+El namespace de KV `CRONQUILES_kv` ya está referenciado en `wrangler.toml`.
+
+1. **Turnstile**: en el panel de Cloudflare crea un widget para `cronquiles.shellaquiles.org`.
+   - Clave pública → `TURNSTILE_SITE_KEY` en `gh-pages/js/config.js`.
+   - Clave secreta → secreto del Worker.
+2. **Secretos** (desde `worker/registro-comunidades/`):
+   ```bash
+   npx wrangler secret put RESEND_API_KEY
+   npx wrangler secret put SIGNING_SECRET      # cadena aleatoria larga
+   npx wrangler secret put TURNSTILE_SECRET
+   npx wrangler secret put GITHUB_TOKEN
+   ```
+   `GITHUB_TOKEN`: *fine-grained token* limitado al repo `shellaquiles/cron-quiles` con **Contents: Read/Write** y **Pull requests: Read/Write**. Se usa un token personal (no `GITHUB_TOKEN` de Actions) para que el PR dispare los workflows.
+3. **Resend**: verificar el dominio `shellaquiles.org` y que `cronquiles@shellaquiles.org` pueda enviar y recibir.
+4. **Desplegar** (solo cuando se decida): `cd worker/registro-comunidades && npm run deploy`. El dominio `registro-cronquiles.shellaquiles.org` se crea como *custom domain* del Worker.
+
+## Dominio del sitio `cronquiles.shellaquiles.org`
+1. DNS (zona `shellaquiles.org`): `CNAME cronquiles → shellaquiles.github.io`.
+2. GitHub → repo → Settings → Pages → Custom domain: `cronquiles.shellaquiles.org` y activar *Enforce HTTPS* cuando el certificado esté listo.
+3. `gh-pages/CNAME` ya existe y el workflow lo publica con el sitio.
+
+La URL anterior (`shellaquiles.github.io/cron-quiles`) redirige sola al dominio nuevo.
+
+## Desarrollo local
+```bash
+make worker-test   # pruebas (node --test, sin red ni servicios reales)
+make worker-dev    # wrangler dev en :8788
+```
+Para probar el formulario en `localhost`, crea `worker/registro-comunidades/.dev.vars` (ignorado por git):
+```
+ALLOWED_ORIGINS=http://localhost:8000
+DEV_SKIP_TURNSTILE=1
+```
+y apunta `CONFIG.REGISTRO.API_URL` a `http://localhost:8788/registrar` temporalmente. **No** definas `DEV_SKIP_TURNSTILE` en producción.
+
+## Operación
+- Revisar una solicitud: abrir el enlace del correo. Si caducó, la persona puede volver a registrarse tras 30 días (o puedes borrar la clave `feed:<clave>` del KV).
+- Rotar `SIGNING_SECRET`: guardar el anterior en `SIGNING_SECRET_PREVIOUS` para que los enlaces vigentes sigan funcionando.
