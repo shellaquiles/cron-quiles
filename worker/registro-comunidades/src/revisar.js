@@ -1,4 +1,5 @@
 import { crearPullRequest } from './github.js';
+import { aplicarFeedLuma, probarFeed } from './feed.js';
 import { correoAprobada, correoRechazada, datosSolicitudHtml, enviarCorreo } from './mail.js';
 import { guardar, liberarFeed, obtener, verificarFirma } from './solicitudes.js';
 import { escapeHtml, unaLinea } from './util.js';
@@ -124,6 +125,8 @@ export async function handleRevisarPost(request, env, fetchImpl = fetch) {
   // Bloqueo optimista: evita que un doble clic abra dos PR.
   await guardar(env, { ...sol, estado: 'procesando' });
   try {
+    // Solicitudes recibidas con una versión anterior pueden traer el enlace sin resolver.
+    if (await aplicarFeedLuma(sol, fetchImpl)) sol.probe = await probarFeed(sol, fetchImpl);
     const pr = await crearPullRequest(env, sol, sol.probe, fetchImpl);
     const correo = correoAprobada(env, sol, pr.url);
     await cerrar(env, sol, { estado: 'aprobada', pr_url: pr.url, pr_numero: pr.numero });

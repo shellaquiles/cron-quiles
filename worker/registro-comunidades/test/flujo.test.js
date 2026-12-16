@@ -255,9 +255,34 @@ test('Luma: la API JSON resuelve el evento aunque la página responda 429 (caso 
   assert.ok(html.includes('Enlace enviado'));
 });
 
-test('Luma: si la API dice que es un calendario, no se modifica', async () => {
-  const api = { kind: 'calendar', data: { calendar: { api_id: 'cal-otro' } } };
-  const f = fetchLuma(fetchFalso(), { pagina: '<html>sin evento</html>', api });
-  await registrar(entorno(), f, { ...FORMULARIO, feed_url: 'https://luma.com/ai-cdmx' });
-  assert.ok(correosEnviados(f)[0].html.includes('href="https://luma.com/ai-cdmx"'));
+test('Luma: un enlace de calendario también se guarda como feed iCal, con el nombre del calendario', async () => {
+  const api = { kind: 'calendar', data: { calendar: { api_id: 'cal-hMuC6LTH0UBpUtR', name: 'MOVAIRA' } } };
+  const f = fetchLuma(fetchFalso(), { paginaEstado: 429, api });
+  await registrar(entorno(), f, { ...FORMULARIO, nombre: 'MOVAIRA', feed_url: 'https://luma.com/movaira' });
+  const html = correosEnviados(f)[0].html;
+  assert.ok(html.includes('id=cal-hMuC6LTH0UBpUtR'));
+  assert.ok(html.includes('Calendario de Luma'));
+  assert.equal(html.includes('comprueba que sea el de la comunidad'), false, 'la advertencia es solo para enlaces de evento');
+});
+
+test('Luma: enlace de evento muestra el nombre del calendario con advertencia (caso EsBlockchain / Mexico Tech Week)', async () => {
+  const api = { kind: 'event', data: { calendar: { api_id: 'cal-jWh40NRx2vB56Tu', name: 'Mexico Tech Week 2026' }, event: { calendar_api_id: 'cal-jWh40NRx2vB56Tu' } } };
+  const f = fetchLuma(fetchFalso(), { paginaEstado: 429, api });
+  await registrar(entorno(), f, { ...FORMULARIO, nombre: 'EsBlockchain', feed_url: 'https://luma.com/mxtw-d774ffea' });
+  const html = correosEnviados(f)[0].html;
+  assert.ok(html.includes('Mexico Tech Week 2026'));
+  assert.ok(html.includes('comprueba que sea el de la comunidad'));
+});
+
+test('Luma: al aprobar se resuelve el feed si la solicitud llegó sin resolver (versión anterior del Worker)', async () => {
+  const env = entorno();
+  const f0 = fetchFalso();
+  await registrar(env, f0, { ...FORMULARIO, feed_url: 'https://luma.com/movaira' }); // sin API: queda luma.com/movaira
+  const enlace = extraerEnlace(f0);
+  const api = { kind: 'calendar', data: { calendar: { api_id: 'cal-hMuC6LTH0UBpUtR', name: 'MOVAIRA' } } };
+  const f = fetchLuma(fetchFalso(), { paginaEstado: 429, api });
+  const r = await handleRevisarPost(postRevisar(enlace, { accion: 'aprobar' }), env, f);
+  assert.equal(r.status, 200);
+  const put = f.llamadas.find((l) => l.metodo === 'PUT' && l.url.includes('config/feeds.yaml'));
+  assert.ok(JSON.parse(put.cuerpo).content && Buffer.from(JSON.parse(put.cuerpo).content, 'base64').toString().includes('id=cal-hMuC6LTH0UBpUtR'));
 });
