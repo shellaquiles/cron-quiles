@@ -16,10 +16,11 @@ function extraerEnlace(f) {
   return html.match(/href="(https:\/\/registro[^"]+)"/)[1].replaceAll('&amp;', '&');
 }
 
-function postRevisar(enlace, campos, origen = 'https://registro-cronquiles.shellaquiles.org') {
+function postRevisar(enlace, campos, origen = 'https://registro-cronquiles.shellaquiles.org', extra = {}) {
   const u = new URL(enlace);
   const cuerpo = new URLSearchParams({ id: u.searchParams.get('id'), exp: u.searchParams.get('exp'), sig: u.searchParams.get('sig'), ...campos });
-  return new Request('https://registro-cronquiles.shellaquiles.org/revisar', { method: 'POST', headers: { Origin: origen }, body: cuerpo });
+  const headers = { ...(origen === null ? {} : { Origin: origen }), ...extra };
+  return new Request('https://registro-cronquiles.shellaquiles.org/revisar', { method: 'POST', headers, body: cuerpo });
 }
 
 test('registro correcto: guarda, avisa al equipo y confirma a la persona', async () => {
@@ -148,4 +149,38 @@ test('POST de revisión con origen ajeno se rechaza', async () => {
   await registrar(env, f);
   const r = await handleRevisarPost(postRevisar(extraerEnlace(f), { accion: 'aprobar' }, 'https://malo.example'), env, f);
   assert.equal(r.status, 403);
+});
+
+test('POST de revisión: Origin "null" solo se acepta si el navegador declara mismo origen', async () => {
+  // Reproduce lo que envía el navegador cuando la página usa Referrer-Policy: no-referrer.
+  const preparar = async () => {
+    const env = entorno();
+    const f = fetchFalso();
+    await registrar(env, f);
+    return { env, f, enlace: extraerEnlace(f) };
+  };
+
+  const a = await preparar();
+  const mismo = await handleRevisarPost(postRevisar(a.enlace, { accion: 'rechazar', motivo: 'No cumple requisitos' }, 'null', { 'Sec-Fetch-Site': 'same-origin' }), a.env, a.f);
+  assert.equal(mismo.status, 200);
+
+  const b = await preparar();
+  const sinDeclarar = await handleRevisarPost(postRevisar(b.enlace, { accion: 'aprobar' }, 'null'), b.env, b.f);
+  assert.equal(sinDeclarar.status, 403);
+
+  const c = await preparar();
+  const sinOrigin = await handleRevisarPost(postRevisar(c.enlace, { accion: 'aprobar' }, null, { 'Sec-Fetch-Site': 'same-origin' }), c.env, c.f);
+  assert.equal(sinOrigin.status, 200);
+
+  const d = await preparar();
+  const cruzado = await handleRevisarPost(postRevisar(d.enlace, { accion: 'aprobar' }, 'null', { 'Sec-Fetch-Site': 'cross-site' }), d.env, d.f);
+  assert.equal(cruzado.status, 403);
+});
+
+test('la página de revisión usa Referrer-Policy same-origin (no filtra el enlace firmado)', async () => {
+  const env = entorno();
+  const f = fetchFalso();
+  await registrar(env, f);
+  const r = await handleRevisarGet(new Request(extraerEnlace(f)), env);
+  assert.equal(r.headers.get('referrer-policy'), 'same-origin');
 });

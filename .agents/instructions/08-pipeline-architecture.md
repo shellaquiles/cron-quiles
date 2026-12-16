@@ -41,6 +41,7 @@ El CLI lee estos archivos al iniciar (`main.py`).
 ### 2.2 Filtro por país
 
 - Solo se conservan eventos con `country_code == "MX"` o eventos marcados como **online**. El resto se descarta.
+- Si evaluar un evento lanza una excepción, ese evento se omite y se registra (ver 2.8); no se interrumpe el pipeline.
 
 ### 2.3 Geocoding – Fase 1 (eventos recién descargados)
 
@@ -69,6 +70,15 @@ El CLI lee estos archivos al iniciar (`main.py`).
 - Se vuelve a deduplicar y se reescribe todo el historial con esa lista para mantener consistencia.
 
 **Resultado**: Una única lista de `EventNormalized` (México + online, deduplicada y con historial aplicado).
+
+### 2.8 Aislamiento de errores por evento
+
+Un dato inesperado de un feed (por ejemplo `location` o `description` en `None`) **no debe tumbar la publicación completa**.
+
+- Las etapas por evento (filtro de país, geocodificación fases 1 y 2, fusión con historial, sincronización final) capturan la excepción, **omiten ese evento** y lo anotan en `ICSAggregator.eventos_omitidos` (y `HistoryManager.omitidos` para la fusión).
+- `main.py` lista lo omitido al final del log (`⚠ N evento(s) omitido(s) por error`) y, dentro de GitHub Actions, emite una anotación `::warning::`.
+- Al escribir código nuevo que procese eventos: no asumas que `location`, `description` o `title` son `str`; usa `(valor or "")`. Recuerda que `dict.get("k", "")` devuelve `None` si la clave existe con valor nulo.
+- Un evento omitido es un **síntoma que hay que investigar**, no un estado normal: revisa el log y corrige la causa.
 
 ---
 
@@ -107,7 +117,15 @@ Workflow: `.github/workflows/update-events.yml`.
    - Commit con mensaje tipo "🤖 Auto-update: Refresh events calendar & persist data [skip ci]" y push a `gh-pages`.
    - Configurar Pages, subir el artifact desde `${RUNNER_TEMP}/pages-to-deploy` y desplegar con `deploy-pages`.
 
-La página que ves en `https://<usuario>.github.io/cron-quiles/` es el contenido de esa rama (o del artifact que sube el workflow). Se actualiza solo cuando el workflow corre y detecta cambios en los datos.
+La página que ves en `https://cronquiles.shellaquiles.org/` (dominio propio, `gh-pages/CNAME`; la URL anterior `shellaquiles.github.io/cron-quiles` redirige) es el contenido de esa rama (o del artifact que sube el workflow). Se actualiza solo cuando el workflow corre y detecta cambios en los **datos**.
+
+> **Ojo:** un cambio que solo toque HTML/CSS/JS de `gh-pages/` no se despliega por sí mismo si los datos no cambiaron; se publica en la siguiente corrida con cambios de datos. Y si el paso "Generate calendars" falla, **no se publica nada**: revisa siempre la ejecución de *Update Events Calendar* en `main` después de fusionar un PR.
+
+### 4.3 Verificación en Pull Requests
+
+- `.github/workflows/tests.yml`: pruebas unitarias (matriz Python 3.10–3.12). El check `test` es obligatorio en `main`.
+- `.github/workflows/pipeline-check.yml`: corre el **pipeline completo** (`main --all-cities --json`) con el `history.json` y el `geocoding_cache.json` de la rama `gh-pages`, **sin desplegar**, y falla si no se generan eventos o el pipeline termina con error. Se dispara al tocar `src/`, `tests/`, `tools/`, `config/`, `pyproject.toml` o `uv.lock`. Puede tardar hasta ~25 min (geocodificación) y fallar por un feed externo caído.
+- Las pruebas unitarias no sustituyen al pipeline completo: los fallos reales han venido de datos de feeds en vivo.
 
 ---
 
@@ -116,6 +134,8 @@ La página que ves en `https://<usuario>.github.io/cron-quiles/` es el contenido
 | Ubicación | Descripción |
 |-----------|-------------|
 | `config/feeds.yaml` | Fuente de verdad de feeds (una lista plana). |
+| `config/feeds_inactive.yaml` | Feeds archivados por inactividad (se reactivan copiando su bloque a `feeds.yaml`). |
+| `worker/registro-comunidades/` | Worker de Cloudflare del registro automático de comunidades. |
 | `config/manual_events.json` | Eventos manuales (opcional). |
 | `data/history.json` | Base de datos de eventos (persistida entre ejecuciones). |
 | `data/geocoding_cache.json` | Cache de geocoding. |
@@ -144,4 +164,4 @@ make serve
 # o desde gh-pages: ./serve.sh o python3 serve.py
 ```
 
-Para más detalle sobre la estructura del proyecto, ver `docs/PROJECT_STRUCTURE.md`. Para configuración de GitHub Pages, ver `docs/GITHUB_PAGES_SETUP.md`.
+Para más detalle sobre la estructura del proyecto, ver `.agents/instructions/09-project-structure.md`. Para el alta de comunidades, ver `docs/REGISTRO_COMUNIDADES.md`; para retirarlas, `docs/DEPURACION_COMUNIDADES.md`.

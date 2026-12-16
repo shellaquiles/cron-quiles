@@ -22,6 +22,12 @@ make format-check
 
 # 1.3 Simular corrida rápida del pipeline
 make run ARGS="--fast"
+
+# 1.4 Si el cambio toca src/, config/ o tools/: pipeline completo (equivale a pipeline-check.yml)
+make run-all
+
+# 1.5 Si el cambio toca worker/registro-comunidades/
+make worker-test
 ```
 
 ---
@@ -81,3 +87,6 @@ Al abrir el PR hacia `main`:
 * [ ] `CHANGELOG.md` documenta los cambios bajo `[Unreleased]` o la nueva versión `[X.Y.Z]`.
 * [ ] Si hay nuevas dependencias, se actualizaron en `pyproject.toml` y `uv.lock`.
 * [ ] Si se agregaron comunidades/eventos, se validaron los feeds y las coordenadas geográficas.
+* [ ] Si el cambio toca el pipeline, `pipeline-check` pasó (o se corrió `make run-all`) y no hay eventos omitidos en el log.
+* [ ] Si se agregan archivos `.json` nuevos al repo, comprobar que no los ignora `.gitignore` (`git check-ignore -v <archivo>`; la regla `*.json` ya dejó fuera un `package.json`).
+* [ ] Tras fusionar a `main`, revisar la ejecución de *Update Events Calendar*: si falla, el sitio no se publica.
