@@ -28,6 +28,7 @@ ${fila('Comunidad', `<strong>${escapeHtml(sol.nombre)}</strong>`)}
 ${fila('Ciudad/Estado', escapeHtml(sol.ciudad))}
 ${fila('Plataforma', escapeHtml(sol.plataforma))}
 ${fila('Feed', `<a href="${escapeHtml(sol.feed)}">${escapeHtml(sol.feed)}</a>`)}
+${sol.enlace_original ? fila('Enlace enviado', `<a href="${escapeHtml(sol.enlace_original)}">${escapeHtml(sol.enlace_original)}</a> (era un evento; se usó su calendario)`) : ''}
 ${fila('Descripción', escapeHtml(sol.descripcion))}
 ${sol.sitio ? fila('Sitio/redes', `<a href="${escapeHtml(sol.sitio)}">${escapeHtml(sol.sitio)}</a>`) : ''}
 </table>`;

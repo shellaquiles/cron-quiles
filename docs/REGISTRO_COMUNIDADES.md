@@ -16,6 +16,9 @@ Página de revisión (GET /revisar?id&exp&sig)
 
 Código: [`worker/registro-comunidades/`](../worker/registro-comunidades/). Formulario: `gh-pages/comunidades.html` + `gh-pages/js/ui/RegistroForm.js`.
 
+## Enlaces de eventos de Luma
+Es común que peguen el enlace de su **último evento** en lugar del de su calendario. Al registrar, el Worker abre la página de Luma, toma el `calendar_api_id` del evento y usa el feed `https://api2.luma.com/ics/get?entity=calendar&id=cal-…`, que además se prueba y cuenta eventos. El correo de revisión muestra el enlace original como "Enlace enviado". Si Luma responde HTTP 429 (suele bloquear IPs de Cloudflare) o la página no es de un evento, se conserva el enlace tal cual y el pipeline lo resuelve después con su propia conversión.
+
 ## Qué pasa después de aprobar
 1. El Worker abre un PR con la rama `registro/<nombre>-<id>` que agrega el feed a `config/feeds.yaml` y la fila a `docs/COMMUNITIES.md`.
 2. Una persona del equipo lo revisa y lo fusiona en GitHub (el PR dispara `tests.yml` y, si aplica, `pipeline-check.yml`).

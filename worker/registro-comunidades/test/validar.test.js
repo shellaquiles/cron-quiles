@@ -56,3 +56,7 @@ test('validarSolicitud: reporta errores por campo', () => {
 test('claveFeed iguala variantes del mismo feed', () => {
   assert.equal(claveFeed('https://www.meetup.com/a/events/ical'), claveFeed('https://meetup.com/a/'));
 });
+
+test('perfil de usuario de Luma: se rechaza con un mensaje que explica qué pegar', () => {
+  assert.throws(() => normalizarFeed('https://luma.com/user/DevBarrio'), /perfiles de Luma.*último evento/);
+});

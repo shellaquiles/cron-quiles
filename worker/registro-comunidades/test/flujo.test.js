@@ -200,3 +200,45 @@ test('MAIL_BCC: se envía como copia oculta en todos los correos y se omite si e
   await enviarCorreo({ ...entorno(), MAIL_BCC: '' }, { ...base, to: 'a@x.org' }, f);
   assert.equal('bcc' in enviados[2], false);
 });
+
+const PAGINA_EVENTO_LUMA =
+  '<html>..."calendar":{"access_level":"public","api_id":"cal-q1Dr6VaNzrfIPo4"},"event":{"api_id":"evt-IYzMVIxjoyu6PvC","calendar_api_id":"cal-q1Dr6VaNzrfIPo4","name":"Evento"}...</html>';
+
+/** fetch que responde distinto a la página de Luma (evento) y al ICS del calendario. */
+function fetchLuma(base, { paginaEstado = 200, pagina = PAGINA_EVENTO_LUMA } = {}) {
+  const impl = async (url, op) => {
+    const u = String(url);
+    if (u.startsWith('https://luma.com/')) return new Response(pagina, { status: paginaEstado });
+    return base(url, op);
+  };
+  impl.llamadas = base.llamadas;
+  return impl;
+}
+
+test('Luma: si pegan el enlace de un evento, se usa el calendario del organizador', async () => {
+  const env = entorno();
+  const f = fetchLuma(fetchFalso());
+  const r = await registrar(env, f, { ...FORMULARIO, nombre: 'DevBarrio', feed_url: 'https://luma.com/2rwctm2s' });
+  assert.equal(r.status, 200);
+  const html = correosEnviados(f)[0].html;
+  assert.ok(html.includes('https://api2.luma.com/ics/get?entity=calendar&amp;id=cal-q1Dr6VaNzrfIPo4'), 'el feed es el ICS del calendario');
+  assert.ok(html.includes('https://luma.com/2rwctm2s'), 'se muestra el enlace original enviado');
+  assert.ok(html.includes('Calendario iCal válido'), 'el ICS se prueba y cuenta eventos');
+});
+
+test('Luma: si la página responde 429, se conserva el enlace original y no se rompe el registro', async () => {
+  const env = entorno();
+  const f = fetchLuma(fetchFalso(), { paginaEstado: 429 });
+  const r = await registrar(env, f, { ...FORMULARIO, nombre: 'DevBarrio', feed_url: 'https://luma.com/2rwctm2s' });
+  assert.equal(r.status, 200);
+  const html = correosEnviados(f)[0].html;
+  assert.ok(html.includes('href="https://luma.com/2rwctm2s"'));
+  assert.equal(html.includes('Enlace enviado'), false);
+});
+
+test('Luma: un enlace de calendario (sin evento en la página) no se modifica', async () => {
+  const env = entorno();
+  const f = fetchLuma(fetchFalso(), { pagina: '<html>calendario sin evento</html>' });
+  await registrar(env, f, { ...FORMULARIO, feed_url: 'https://luma.com/ai-cdmx' });
+  assert.ok(correosEnviados(f)[0].html.includes('href="https://luma.com/ai-cdmx"'));
+});
