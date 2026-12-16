@@ -11,6 +11,7 @@
     <meta name="keywords" content="eventos tech mexico, meetups cdmx, python cdmx, conferencias software mexico, inteligencia artificial mexico, luma tech cdmx">
     <meta name="author" content="Shellaquiles">
     <meta name="robots" content="index, follow">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje">
     <link rel="canonical" href="https://cronquiles.shellaquiles.org/eventos.html">
 
     <!-- Open Graph / Redes Sociales / Discord / Slack -->
@@ -33,6 +34,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/calendar-v2.css?v=3">
     
     <!-- Anti-flicker Theme Init (Bloquea el flash blanco antes del primer renderizado) -->
     <script>
@@ -83,27 +85,6 @@
         </header>
 
         <main>
-            <!-- Filtros Compactos Unificados en 1 Fila -->
-            <div class="filter-toolbar">
-                <div class="filter-dropdown-group">
-                    <label class="filter-field city-filter-group">
-                        <span class="field-label" data-i18n="filter.city">CIUDAD:</span>
-                        <select class="swiss-select" id="city-select">
-                            <option value="mexico">Cargando ciudades...</option>
-                        </select>
-                    </label>
-
-                    <label class="filter-field format-filter-group">
-                        <span class="field-label" data-i18n="filter.format">FORMATO:</span>
-                        <select class="swiss-select" id="format-select">
-                            <option value="all" data-i18n="filter.all">Todos</option>
-                            <option value="in-person" data-i18n="filter.inPerson">Presencial</option>
-                            <option value="online" data-i18n="filter.online">Remoto</option>
-                        </select>
-                    </label>
-                </div>
-            </div>
-
             <div id="calendar-container">
                 <div class="events-loading" data-i18n="calendar.loading">Cargando eventos...</div>
             </div>
@@ -111,8 +92,9 @@
 
         <!-- Barra inferior de atajos de teclado -->
         <div class="kbd-shortcuts-bar">
-            <span><kbd>U</kbd> Próximos</span>
-            <span><kbd>←</kbd> <kbd>→</kbd> Meses</span>
+            <span><kbd>U</kbd> Agenda</span>
+            <span><kbd>←</kbd> <kbd>→</kbd> Días</span>
+            <span><kbd>[</kbd> <kbd>]</kbd> Meses</span>
             <span><kbd>{</kbd> <kbd>}</kbd> Años</span>
             <span><kbd>T</kbd> Mes actual</span>
             <span><kbd>D</kbd> Tema</span>
@@ -126,8 +108,10 @@
                     <span>ATAJOS DE TECLADO</span>
                     <button class="btn-nav" id="closeHelpModal">ESC</button>
                 </div>
-                <div class="shortcut-row"><span>Alternar Próximos Eventos / Mes</span> <span><kbd>U</kbd> o <kbd>P</kbd></span></div>
-                <div class="shortcut-row"><span>Mes siguiente / anterior</span> <span><kbd>→</kbd> <kbd>←</kbd> / <kbd>]</kbd> <kbd>[</kbd></span></div>
+                <div class="shortcut-row"><span>Alternar vista Agenda / Mes</span> <span><kbd>U</kbd> o <kbd>P</kbd></span></div>
+                <div class="shortcut-row"><span>Día siguiente / anterior</span> <span><kbd>→</kbd> <kbd>←</kbd></span></div>
+                <div class="shortcut-row"><span>Semana siguiente / anterior</span> <span><kbd>↓</kbd> <kbd>↑</kbd></span></div>
+                <div class="shortcut-row"><span>Mes siguiente / anterior</span> <span><kbd>]</kbd> <kbd>[</kbd></span></div>
                 <div class="shortcut-row"><span>Año siguiente / anterior</span> <span><kbd>}</kbd> <kbd>{</kbd></span></div>
                 <div class="shortcut-row"><span>Saltar al Mes Actual</span> <span><kbd>T</kbd></span></div>
                 <div class="shortcut-row"><span>Alternar Modo Claro / Matrix Oscuro</span> <span><kbd>D</kbd></span></div>
@@ -152,6 +136,10 @@
                     <a href="https://shellaquiles.org" target="_blank" rel="noopener" class="footer-sublink">shellaquiles.org</a>
                     <span class="sep">•</span>
                     <a href="comunidades.html" class="footer-sublink" data-i18n="footer.communities">Comunidades</a>
+                    <span class="sep">•</span>
+                    <a href="acerca.html" class="footer-sublink">¿Qué es Cron-Quiles?</a>
+                    <span class="sep">•</span>
+                    <a href="desarrolladores.html" class="footer-sublink">Para desarrolladores</a>
                 </div>
             </div>
 
@@ -159,7 +147,7 @@
             <div class="footer-right">
                 <div class="sync-status">
                     <span class="sync-label" data-i18n="footer.version">VERSIÓN:</span>
-                    <span class="sync-badge" data-version>v2.0.1</span>
+                    <span class="sync-badge" data-version>v2.0.3</span>
                 </div>
                 <div class="sync-status">
                     <span class="sync-label" data-i18n="footer.lastUpdate">ÚLTIMA ACTUALIZACIÓN:</span>
@@ -169,7 +157,7 @@
         </footer>
     </div>
 
-    <script type="module" src="js/app.js?v=5"></script>
+    <script type="module" src="js/app.js?v=10"></script>
     <script>
         // Modal helper closing listener
         document.addEventListener('DOMContentLoaded', () => {

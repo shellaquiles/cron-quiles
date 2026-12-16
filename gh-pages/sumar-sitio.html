@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='4' width='18' height='17' rx='2' stroke='%2300ff66' stroke-width='2'/><line x1='8' y1='2' x2='8' y2='5' stroke='%2300ff66' stroke-width='2'/><line x1='16' y1='2' x2='16' y2='5' stroke='%2300ff66' stroke-width='2'/><line x1='3' y1='9' x2='21' y2='9' stroke='%2300ff66' stroke-width='2'/><path d='M7 14l3 2-3 2' stroke='%2300ff66' stroke-width='2'/><line x1='13' y1='18' x2='17' y2='18' stroke='%2300ff66' stroke-width='2'/></svg>">
+    
+    <!-- Metadatos SEO -->
+    <title>Agregar mi sitio a «Quién usa Cron-Quiles» • CRON-QUILES</title>
+    <meta name="description" content="Si tu sitio o app muestra los eventos de Cron-Quiles, solicita aparecer en la lista pública de quién usa los datos.">
+    <meta name="keywords" content="comunidades tech mexico, grupos python mexico, meetups tecnologia cdmx, gremios tech mexico">
+    <meta name="author" content="Shellaquiles">
+    <meta name="robots" content="index, follow">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje">
+    <link rel="canonical" href="https://cronquiles.shellaquiles.org/sumar-sitio.html">
+
+    <!-- Open Graph / Redes Sociales / Discord / Slack -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cronquiles.shellaquiles.org/sumar-sitio.html">
+    <meta property="og:title" content="Agregar mi sitio a «Quién usa Cron-Quiles»">
+    <meta property="og:description" content="Solicita aparecer en la lista de sitios y apps que usan los datos de Cron-Quiles.">
+    <meta property="og:image" content="https://cronquiles.shellaquiles.org/assets/og-preview.png">
+    <meta property="og:locale" content="es_MX">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Agregar mi sitio a «Quién usa Cron-Quiles»">
+    <meta name="twitter:description" content="Solicita aparecer en la lista de sitios que usan Cron-Quiles.">
+    <meta name="twitter:image" content="https://cronquiles.shellaquiles.org/assets/og-preview.png">
+
+    <!-- Google Fonts: Geist & Geist Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/styles.css?v=5">
+    
+    <!-- Anti-flicker Theme Init (Bloquea el flash blanco antes del primer renderizado) -->
+    <script>
+        (function() {
+            var saved = localStorage.getItem('theme');
+            var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (saved === null && systemDark) || saved === null) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header class="site-header site-header-compact">
+            <div class="header-left">
+                <a href="index.html" class="brand-title">
+                    <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                        <line x1="8" y1="2" x2="8" y2="5"></line>
+                        <line x1="16" y1="2" x2="16" y2="5"></line>
+                        <line x1="3" y1="9" x2="21" y2="9"></line>
+                        <path d="M7 14l3 2-3 2"></path>
+                        <line x1="13" y1="18" x2="17" y2="18" class="prompt-cursor"></line>
+                    </svg>
+                    <span class="brand-text">CRON-QUILES</span>
+                </a>
+                <nav class="main-nav" aria-label="Navegación principal">
+                    <a href="index.html" class="nav-link" data-i18n="nav.linkInicio">Inicio</a>
+                    <a href="eventos.html" class="nav-link" data-i18n="nav.linkEventos">Eventos</a>
+                    <a href="suscribir.html" class="nav-link" data-i18n="nav.linkSuscribir">Añadir al cal</a>
+                    <a href="comunidades.html" class="nav-link" data-i18n="nav.linkComunidades">Comunidades</a>
+                </nav>
+            </div>
+            
+            <div class="header-controls">
+                <div class="lang-switcher" aria-label="Idioma">
+                    <button class="lang-btn active" data-lang="es" aria-label="Español">ES</button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                    <span id="themeIcon">◐</span>
+                    <span id="themeLabel">MODO OSCURO</span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Solicitud para aparecer en «Quién usa Cron-Quiles» (mismo flujo que el registro de comunidades) -->
+            <section class="editorial-card" style="margin-bottom: 2rem;">
+                <h2>Suma tu sitio o app a «Quién usa Cron-Quiles»</h2>
+                <p style="margin-top: 0.5rem; line-height: 1.6;">
+                    Si tu sitio, app, bot o comunidad muestra los eventos de Cron-Quiles con tu propio diseño, cuéntanoslo y aparecerás en la lista pública con un enlace a tu proyecto. ¿Aún no los usas? Mira primero <a href="desarrolladores.html">cómo integrar los datos</a>.
+                </p>
+
+                <div id="requisitos" style="margin-top: 1rem; padding-left: 1rem; border-left: 2px solid var(--border);">
+                    <strong style="color: var(--text); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em;">Lo que te pedimos:</strong>
+                    <ul style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; color: var(--text-muted);">
+                        <li>Que tu sitio o app sea público (dirección con https://) y ya muestre eventos de Cron-Quiles.</li>
+                        <li>Que incluya un enlace a Cron-Quiles como fuente, por ejemplo «Datos: Cron-Quiles» apuntando a cronquiles.shellaquiles.org.</li>
+                        <li>Que el nombre y la descripción sean claros y sin publicidad engañosa. Una persona del equipo revisa cada solicitud.</li>
+                    </ul>
+                    <p style="margin-top: 0.6rem; font-size: 0.85rem; color: var(--text-muted);">Texto sugerido para el enlace: <code>&lt;a href="https://cronquiles.shellaquiles.org" rel="noopener"&gt;Datos: Cron-Quiles&lt;/a&gt;</code></p>
+                </div>
+
+                <form id="registro-form" class="registro-form" data-endpoint="integraciones" data-mensaje-ok="Recibimos tu solicitud. Te enviamos un correo de confirmación y la revisaremos pronto." novalidate>
+                    <h3 class="registro-titulo">Cuéntanos de tu sitio</h3>
+                    <div class="registro-grid">
+                        <label class="registro-campo">Nombre de tu sitio, app o comunidad
+                            <input type="text" name="nombre" maxlength="60" required autocomplete="organization">
+                            <span class="registro-error" data-error-for="nombre"></span>
+                        </label>
+                        <label class="registro-campo">Dirección donde se ven los eventos
+                            <input type="url" name="url" maxlength="300" required placeholder="https://tu-sitio.com/eventos">
+                            <span class="registro-error" data-error-for="url"></span>
+                        </label>
+                        <label class="registro-campo registro-ancho">Cómo usas los datos (10–120 caracteres)
+                            <textarea name="descripcion" maxlength="120" rows="2" required placeholder="Muestra en la portada los próximos meetups presenciales."></textarea>
+                            <span class="registro-error" data-error-for="descripcion"></span>
+                        </label>
+                        <label class="registro-campo">Tu nombre
+                            <input type="text" name="contacto_nombre" maxlength="80" required autocomplete="name">
+                            <span class="registro-error" data-error-for="contacto_nombre"></span>
+                        </label>
+                        <label class="registro-campo">Tu correo (solo para avisarte; no se publica)
+                            <input type="email" name="contacto_correo" maxlength="120" required autocomplete="email">
+                            <span class="registro-error" data-error-for="contacto_correo"></span>
+                        </label>
+                    </div>
+                    <!-- Campo trampa para bots: las personas no lo ven -->
+                    <div class="registro-trampa" aria-hidden="true">
+                        <label>Empresa <input type="text" name="empresa" tabindex="-1" autocomplete="off"></label>
+                    </div>
+                    <label class="registro-check">
+                        <input type="checkbox" name="acepta" required>
+                        <span>Mi sitio es público, usa datos de Cron-Quiles y enlaza a Cron-Quiles como fuente.</span>
+                    </label>
+                    <span class="registro-error" data-error-for="acepta"></span>
+                    <div id="registro-turnstile" class="registro-turnstile"></div>
+                    <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+                        <button type="submit" class="btn btn-main" id="registro-enviar">Enviar solicitud</button>
+                        <a href="desarrolladores.html" class="btn btn-outline">← Volver a desarrolladores</a>
+                    </div>
+                    <p id="registro-estado" class="registro-estado" role="status" aria-live="polite"></p>
+                    <p class="registro-nota">Una persona revisa cada solicitud y te responde por correo. Tu correo solo lo usamos para eso y lo borramos cuando resolvemos tu solicitud. ¿Prefieres GitHub? <a href="https://github.com/shellaquiles/cron-quiles/issues/new?template=agregar_integracion.md" target="_blank" rel="noopener">Abre un issue</a>.</p>
+                </form>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <!-- Columna Izquierda: Atribución y Enlaces -->
+            <div class="footer-left">
+                <div class="footer-credits">
+                    <span class="brand-sep">//</span>
+                    <span data-i18n="footer.project">un proyecto de</span>
+                    <a href="https://shellaquiles.org" target="_blank" rel="noopener" class="footer-link"><strong>shellaquiles.org</strong></a>
+                    <span class="sep">•</span>
+                    <span data-i18n="footer.by">por</span>
+                    <a href="https://github.com/pixelead0" target="_blank" rel="noopener" class="footer-link"><strong>pixelead0</strong></a>
+                </div>
+                <div class="footer-nav">
+                    <a href="https://github.com/shellaquiles/cron-quiles" target="_blank" rel="noopener" class="footer-sublink" data-i18n="footer.github">GitHub</a>
+                    <span class="sep">•</span>
+                    <a href="https://shellaquiles.org" target="_blank" rel="noopener" class="footer-sublink">shellaquiles.org</a>
+                    <span class="sep">•</span>
+                    <a href="comunidades.html" class="footer-sublink" data-i18n="footer.communities">Comunidades</a>
+                    <span class="sep">•</span>
+                    <a href="acerca.html" class="footer-sublink">¿Qué es Cron-Quiles?</a>
+                    <span class="sep">•</span>
+                    <a href="desarrolladores.html" class="footer-sublink">Para desarrolladores</a>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Timestamp Técnico -->
+            <div class="footer-right">
+                <div class="sync-status">
+                    <span class="sync-label" data-i18n="footer.version">VERSIÓN:</span>
+                    <span class="sync-badge" data-version>v2.0.3</span>
+                </div>
+                <div class="sync-status">
+                    <span class="sync-label" data-i18n="footer.lastUpdate">ÚLTIMA ACTUALIZACIÓN:</span>
+                    <span class="sync-badge" id="last-update" data-i18n="footer.loading">Cargando...</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="js/app.js?v=10"></script>
+</body>
+</html>

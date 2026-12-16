@@ -89,106 +89,152 @@ function downloadEventIcs(event) {
     document.body.removeChild(link);
 }
 
+// Colores por región (los mismos se usan en chips, puntos del mes y badges de tarjeta)
+// Los colores viven en calendar-v2.css como --r-<CÓDIGO> (ajustados por tema claro/oscuro)
+const REGION_CODES = ['ONLINE', 'CDMX', 'JAL', 'MTY', 'PUE', 'BCN', 'YUC', 'QRO', 'TLA', 'MEX'];
+const SLUG_TO_CODE = {
+    'mx-cmx': 'CDMX', 'mx-jal': 'JAL', 'mx-nle': 'MTY', 'mx-pue': 'PUE', 'mx-bcn': 'BCN',
+    'mx-yuc': 'YUC', 'mx-qro': 'QRO', 'mx-tla': 'TLA', 'mx-mex': 'MEX'
+};
+const MX_TZ = 'America/Mexico_City';
+const MAX_DOTS = 3;
+const AGENDA_PAGE = 30;
+
+const pad2 = (n) => String(n).padStart(2, '0');
+const dayKey = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
+const regionColor = (code) => `var(--r-${REGION_CODES.includes(code) ? code : 'DEFAULT'})`;
+
 export class Calendar {
     constructor(containerId) {
         this.container = document.getElementById(containerId);
+        this.isMain = containerId === 'calendar-container';
         this.currentDate = new Date();
-        this.selectedDateStr = null; // YYYY-MM-DD o null si se ve todo el mes
-        this.currentWeekOffset = 0;  // Offset de semanas dentro del mes
-        this.isFullMonthActive = false; // Alternador de vista semana / todo el mes
+        this.currentDate.setDate(1);
+        this.selectedDateStr = null; // YYYY-MM-DD (zona México)
+        this.viewMode = 'month';     // 'month' | 'agenda'
+        this.agendaLimit = AGENDA_PAGE;
         this.events = [];
         this.hasLoadedOnce = false;
+        this._refocus = false;
+        this._moreOpen = false;
 
-        // Atajos de teclado registrados
-        this.initKeyboardShortcuts();
+        // Solo el calendario principal escucha teclado y filtros (la portada reutiliza las tarjetas)
+        if (this.isMain) {
+            this.initKeyboardShortcuts();
+            appStore.subscribe('formatFilter', () => this.render());
+        }
+    }
 
-        // Suscribirse a cambios
-        appStore.subscribe('formatFilter', () => this.render());
+    get isEs() {
+        return String(i18n.getLocale()).startsWith('es');
+    }
+
+    tr(es, en) {
+        return this.isEs ? es : en;
+    }
+
+    countLabel(n) {
+        return this.isEs ? `${n} ${n === 1 ? 'evento' : 'eventos'}` : `${n} ${n === 1 ? 'event' : 'events'}`;
+    }
+
+    todayKey() {
+        return new Date().toLocaleDateString('en-CA', { timeZone: MX_TZ });
+    }
+
+    eventKey(e) {
+        return new Date(e.dtstart).toLocaleDateString('en-CA', { timeZone: MX_TZ });
     }
 
     setEvents(events) {
-        this.events = events || [];
-        
-        // Auto-enfoque inteligente: Si el mes actual no tiene ningún evento,
-        // navegar automáticamente al mes más cercano con eventos (futuro o más reciente).
-        if (this.events.length > 0) {
-            const currentYear = this.currentDate.getFullYear();
-            const currentMonth = this.currentDate.getMonth();
-            const hasEventsInCurrentMonth = this.events.some(e => {
-                if (!e.dtstart) return false;
-                const d = new Date(e.dtstart);
-                return d.getFullYear() === currentYear && d.getMonth() === currentMonth;
-            });
+        this.events = (events || []).filter(e => e && e.dtstart && !isNaN(new Date(e.dtstart)));
 
-            if (!hasEventsInCurrentMonth) {
-                // Buscar eventos futuros o el evento más reciente
-                const now = new Date();
-                const futureEvents = this.events
-                    .filter(e => e.dtstart && new Date(e.dtstart) >= now)
-                    .sort((a, b) => new Date(a.dtstart) - new Date(b.dtstart));
-
-                if (futureEvents.length > 0) {
-                    const targetDate = new Date(futureEvents[0].dtstart);
-                    this.currentDate = new Date(targetDate.getFullYear(), targetDate.getMonth(), 1);
-                } else {
-                    // Si todos son pasados, ir al más reciente
-                    const sorted = [...this.events]
-                        .filter(e => e.dtstart)
-                        .sort((a, b) => new Date(b.dtstart) - new Date(a.dtstart));
-                    if (sorted.length > 0) {
-                        const targetDate = new Date(sorted[0].dtstart);
-                        this.currentDate = new Date(targetDate.getFullYear(), targetDate.getMonth(), 1);
-                    }
-                }
-                this.selectedDateStr = null;
-                this.currentWeekOffset = 0;
+        // Auto-enfoque: si el mes visible no tiene eventos, ir al más cercano (futuro o reciente)
+        if (this.events.length > 0 && !this.hasLoadedOnce) {
+            const prefix = `${this.currentDate.getFullYear()}-${pad2(this.currentDate.getMonth() + 1)}`;
+            const hasInMonth = this.events.some(e => this.eventKey(e).startsWith(prefix));
+            if (!hasInMonth) {
+                const today = this.todayKey();
+                const sorted = [...this.events].sort((a, b) => new Date(a.dtstart) - new Date(b.dtstart));
+                const target = sorted.find(e => this.eventKey(e) >= today) || sorted[sorted.length - 1];
+                const [y, m] = this.eventKey(target).split('-').map(Number);
+                this.currentDate = new Date(y, m - 1, 1);
             }
         }
-
-        this.render();
-    }
-
-    changeYear(direction) {
-        const nextYear = this.currentDate.getFullYear() + direction;
-        const currentMonth = this.currentDate.getMonth();
-        this.setMonthDate(nextYear, currentMonth);
-    }
-
-    setMonthDate(year, month) {
-        this.currentDate = new Date(year, month, 1);
         this.selectedDateStr = null;
-        this.currentWeekOffset = 0;
-        appStore.set('viewDate', new Date(this.currentDate));
         this.render();
     }
 
     getFilteredEvents() {
         const formatFilter = appStore.get('formatFilter') || 'all';
-        let filtered = this.events;
-
-        if (formatFilter === 'in-person') {
-            filtered = filtered.filter(e => !this.isEventOnline(e));
-        } else if (formatFilter === 'online') {
-            filtered = filtered.filter(e => this.isEventOnline(e));
-        }
-
-        return filtered;
+        if (formatFilter === 'in-person') return this.events.filter(e => !this.isEventOnline(e));
+        if (formatFilter === 'online') return this.events.filter(e => this.isEventOnline(e));
+        return this.events;
     }
 
-    getEventDatesSet() {
-        const dates = new Set();
-        this.events.forEach(e => {
-            if (e.dtstart) {
-                const d = new Date(e.dtstart);
-                const localeDateStr = d.toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
-                dates.add(localeDateStr);
-            }
+    /** Mapa YYYY-MM-DD -> eventos ordenados por hora */
+    indexByDay(events) {
+        const map = new Map();
+        events.forEach(e => {
+            const k = this.eventKey(e);
+            if (!map.has(k)) map.set(k, []);
+            map.get(k).push(e);
         });
-        return dates;
+        map.forEach(list => list.sort((a, b) => (this.isEventOnline(a) - this.isEventOnline(b)) || (new Date(a.dtstart) - new Date(b.dtstart))));
+        return map;
     }
+
+    // ---------- Navegación ----------
+
+    setMonthDate(year, month, selectKey = undefined) {
+        this.currentDate = new Date(year, month, 1);
+        this.selectedDateStr = selectKey || null;
+        this.render();
+    }
+
+    shiftMonth(delta) {
+        const d = new Date(this.currentDate.getFullYear(), this.currentDate.getMonth() + delta, 1);
+        this.setMonthDate(d.getFullYear(), d.getMonth());
+    }
+
+    changeYear(delta) {
+        this.setMonthDate(this.currentDate.getFullYear() + delta, this.currentDate.getMonth());
+    }
+
+    goToToday() {
+        const [y, m] = this.todayKey().split('-').map(Number);
+        this.viewMode = 'month';
+        this.setMonthDate(y, m - 1);
+    }
+
+    selectDay(key, refocus = false) {
+        const [y, m] = key.split('-').map(Number);
+        this.currentDate = new Date(y, m - 1, 1);
+        this.selectedDateStr = key;
+        this._refocus = refocus;
+        this.render();
+    }
+
+    /** Día seleccionado por defecto: hoy (si está en el mes) o el primero con eventos */
+    resolveSelectedDay(byDay) {
+        const y = this.currentDate.getFullYear();
+        const m = this.currentDate.getMonth();
+        const prefix = `${y}-${pad2(m + 1)}`;
+        if (this.selectedDateStr && this.selectedDateStr.startsWith(prefix)) return this.selectedDateStr;
+        const today = this.todayKey();
+        const withEvents = [...byDay.keys()].filter(k => k.startsWith(prefix)).sort();
+        if (today.startsWith(prefix)) {
+            // Hoy si tiene eventos; si no, el próximo día con eventos (evita abrir un panel vacío)
+            return byDay.has(today) ? today : (withEvents.find(k => k > today) || today);
+        }
+        return withEvents[0] || dayKey(y, m, 1);
+    }
+
+    // ---------- Render principal ----------
 
     render() {
         if (!this.container) return;
+        const active = document.activeElement;
+        const focusId = active && this.container.contains(active) ? active.getAttribute('data-fid') : null;
         DOM.clear(this.container);
 
         if (this.events.length === 0 && !this.hasLoadedOnce) {
@@ -197,250 +243,402 @@ export class Calendar {
         }
         this.hasLoadedOnce = true;
 
-        const year = this.currentDate.getFullYear();
-        const month = this.currentDate.getMonth();
-        const monthNames = i18n.t('months');
+        const filtered = this.getFilteredEvents();
+        const byDay = this.indexByDay(filtered);
+        this.selectedDateStr = this.viewMode === 'month' ? this.resolveSelectedDay(byDay) : this.selectedDateStr;
 
-        // ==== 1. NAVEGADOR DE 12 MESES (YEAR TIMELINE SUIZA) ====
-        const navPanel = DOM.create('div', { className: 'calendar-controls-box' });
+        const root = DOM.create('div', { className: 'cq2' });
+        root.appendChild(this.renderChips());
 
-        // Tira horizontal interactiva de los 12 meses del año flanqueada por botones de año [ ◀ ] y [ ▶ ]
-        const monthsTimeline = DOM.create('div', { className: 'months-timeline', id: 'monthsTimeline' });
-        
-        const prevYearBtn = DOM.create('button', {
-            className: 'timeline-year-nav',
-            id: 'btnPrevYear',
-            title: `Año anterior (${year - 1})`,
-            text: '◀'
-        });
-        prevYearBtn.addEventListener('click', () => {
-            this.isUpcomingView = false;
-            this.changeYear(-1);
-        });
-        monthsTimeline.appendChild(prevYearBtn);
-
-        const monthShortNames = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-        
-        // Contar eventos por cada mes del año actual y calcular densidad
-        const monthEventCounts = new Array(12).fill(0);
-        this.events.forEach(e => {
-            if (e.dtstart) {
-                const d = new Date(e.dtstart);
-                if (d.getFullYear() === year) {
-                    monthEventCounts[d.getMonth()]++;
-                }
-            }
-        });
-
-        const maxEventsInYear = Math.max(...monthEventCounts, 1);
-
-        monthShortNames.forEach((shortName, idx) => {
-            const count = monthEventCounts[idx];
-            const hasEv = count > 0;
-            
-            // Nivel de intensidad de calor (Heatmap)
-            let density = 'none';
-            if (count > 0) {
-                const ratio = count / maxEventsInYear;
-                if (ratio >= 0.7) density = 'max';
-                else if (ratio >= 0.35) density = 'high';
-                else if (ratio >= 0.15) density = 'mid';
-                else density = 'low';
-            }
-
-            const isSelectedMonth = !this.isUpcomingView && idx === month;
-
-            const monthTab = DOM.create('button', {
-                className: `month-tab ${isSelectedMonth ? 'active' : ''} ${hasEv ? 'has-events' : ''} density-${density}`,
-                attributes: { 
-                    'data-month': idx,
-                    'data-density': density,
-                    'title': `${monthNames[idx]} ${year}: ${count} eventos`
-                },
-                text: shortName
-            });
-
-            monthTab.addEventListener('click', () => {
-                this.isUpcomingView = false;
-                this.setMonthDate(year, idx);
-            });
-
-            monthsTimeline.appendChild(monthTab);
-        });
-
-        const nextYearBtn = DOM.create('button', {
-            className: 'timeline-year-nav',
-            id: 'btnNextYear',
-            title: `Año siguiente (${year + 1})`,
-            text: '▶'
-        });
-        nextYearBtn.addEventListener('click', () => {
-            this.isUpcomingView = false;
-            this.changeYear(1);
-        });
-        monthsTimeline.appendChild(nextYearBtn);
-
-        navPanel.appendChild(monthsTimeline);
-
-        // Cabecera Editorial del Mes Seleccionado o Vista de Próximos Eventos
-        const monthHeaderRow = DOM.create('div', { className: 'month-summary-bar' });
-        const relevantEvents = this.getFilteredEvents();
-        const now = new Date();
-        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-        let displayedEvents = [];
-        let headerTitleText = '';
-        let headerCountText = '';
-
-        if (this.isUpcomingView) {
-            // Filtrar todos los eventos desde hoy hacia el futuro
-            displayedEvents = relevantEvents.filter(e => {
-                if (!e.dtstart) return false;
-                return new Date(e.dtstart) >= startOfToday;
-            });
-
-            // Si no hay eventos a futuro, traer los más recientes del histórico
-            if (displayedEvents.length === 0 && relevantEvents.length > 0) {
-                displayedEvents = [...relevantEvents]
-                    .filter(e => e.dtstart)
-                    .sort((a, b) => new Date(b.dtstart) - new Date(a.dtstart))
-                    .slice(0, 30);
-            }
-
-            headerTitleText = 'PRÓXIMOS EVENTOS';
-            headerCountText = `${displayedEvents.length} eventos futuros`;
+        const layout = DOM.create('div', { className: 'cq2-layout' });
+        if (this.viewMode === 'month') {
+            layout.appendChild(this.renderMonthPanel(byDay, filtered));
+            layout.appendChild(this.renderDayPanel(byDay));
         } else {
-            // Modo Mes Seleccionado
-            displayedEvents = relevantEvents.filter(e => {
-                if (!e.dtstart) return false;
-                const d = new Date(e.dtstart);
-                return d.getFullYear() === year && d.getMonth() === month;
-            });
+            layout.classList.add('cq2-layout--agenda');
+            layout.appendChild(this.renderAgendaPanel(filtered));
+        }
+        root.appendChild(layout);
+        this.container.appendChild(root);
 
-            headerTitleText = `${monthNames[month].toUpperCase()} ${year}`;
-            headerCountText = `${displayedEvents.length} eventos en total`;
+        this.injectSchemaOrgJsonLd(this.visibleForSchema(byDay, filtered));
+
+        // Degradado de chips solo si realmente hay desbordamiento
+        const sc = this.container.querySelector('.cq2-chips-scroll');
+        if (sc && sc.scrollWidth > sc.clientWidth + 1) sc.classList.add('is-overflowing');
+        const activeChip = this.container.querySelector('.cq2-chips-scroll .is-active');
+        if (activeChip && sc && sc.classList.contains('is-overflowing')) {
+            sc.scrollLeft = Math.max(0, activeChip.offsetLeft - 16);
         }
 
-        const leftSummary = DOM.create('div', { className: 'summary-left' });
-        const monthTitle = DOM.create('span', { 
-            className: 'month-title-display', 
-            id: 'currentMonthYear',
-            text: headerTitleText
-        });
-        const totalCountSpan = DOM.create('span', {
-            className: 'month-events-count',
-            text: headerCountText
-        });
-        leftSummary.append(monthTitle, totalCountSpan);
-
-        // Botón de alternar vista con iconos vectoriales Lucide
-        const toggleBtn = DOM.create('button', {
-            className: `btn-upcoming-toggle ${this.isUpcomingView ? 'active' : ''}`,
-            id: 'btnUpcomingToggle'
-        });
-
-        if (this.isUpcomingView) {
-            // Icono Lucide Calendar
-            toggleBtn.innerHTML = `
-                <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
-                    <line x1="16" x2="16" y1="2" y2="6"></line>
-                    <line x1="8" x2="8" y1="2" y2="6"></line>
-                    <line x1="3" x2="21" y1="10" y2="10"></line>
-                </svg>
-                <span>VER POR MES</span>
-            `;
-        } else {
-            // Icono Lucide Sparkles / Zap
-            toggleBtn.innerHTML = `
-                <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
-                </svg>
-                <span>TODOS LOS PRÓXIMOS</span>
-            `;
+        if (this._refocus) {
+            this._refocus = false;
+            const cell = this.container.querySelector('.cq2-day-cell.is-selected');
+            if (cell) cell.focus({ preventScroll: false });
+        } else if (focusId) {
+            const el = this.container.querySelector(`[data-fid="${focusId}"]`);
+            if (el) el.focus({ preventScroll: true });
         }
-        toggleBtn.addEventListener('click', () => {
-            this.isUpcomingView = !this.isUpcomingView;
-            if (!this.isUpcomingView) {
-                // Volver a situar en el mes actual o con eventos
-                const nowDate = new Date();
-                this.currentDate = new Date(nowDate.getFullYear(), nowDate.getMonth(), 1);
-            }
-            this.render();
-        });
-
-        monthHeaderRow.append(leftSummary, toggleBtn);
-        navPanel.appendChild(monthHeaderRow);
-
-        this.container.appendChild(navPanel);
-
-        // ==== 2. LISTA DE EVENTOS (FEED CRONOLÓGICO CONTINUO) ====
-        this.renderEventList(year, month, displayedEvents);
     }
 
-    renderEventList(year, month, visibleEvents = []) {
-        const eventsContainer = DOM.create('div', { className: 'event-list', id: 'eventList' });
+    visibleForSchema(byDay, filtered) {
+        if (this.viewMode === 'agenda') return this.upcomingEvents(filtered).slice(0, 50);
+        const prefix = `${this.currentDate.getFullYear()}-${pad2(this.currentDate.getMonth() + 1)}`;
+        return filtered.filter(e => this.eventKey(e).startsWith(prefix));
+    }
 
-        visibleEvents.sort((a, b) => new Date(a.dtstart) - new Date(b.dtstart));
+    // ---------- Chips de región ----------
 
-        // Inyección dinámica de Schema.org JSON-LD de los eventos visibles
-        this.injectSchemaOrgJsonLd(visibleEvents);
+    renderChips() {
+        const city = appStore.get('city') || 'mexico';
+        const format = appStore.get('formatFilter') || 'all';
+        const states = (window.app && window.app.states) || [];
 
-        if (visibleEvents.length > 0) {
-            visibleEvents.forEach(event => {
-                eventsContainer.appendChild(this.createEventCard(event));
+        const regions = states
+            // 'online' ya tiene su propio chip (filtro de formato)
+            .filter(s => !['mexico', 'online'].includes(s.slug) && ((s.event_count || 0) > 0 || s.slug === city))
+            .sort((a, b) => (b.event_count || 0) - (a.event_count || 0));
+        const primary = regions.slice(0, 4);
+        const extra = regions.slice(4);
+        // Si la región activa quedó en "Más", subirla a la fila principal
+        const activeExtra = extra.find(s => s.slug === city);
+        if (activeExtra) primary.push(activeExtra);
+
+        const wrap = DOM.create('div', { className: 'cq2-chips', attributes: { role: 'group', 'aria-label': this.tr('Filtrar por región', 'Filter by region') } });
+        const scroller = DOM.create('div', { className: 'cq2-chips-scroll' });
+
+        const mkChip = (label, color, active, onClick, count) => {
+            const b = DOM.create('button', {
+                className: `cq2-chip ${active ? 'is-active' : ''} ${color === 'var(--text)' ? 'cq2-chip--all' : ''}`,
+                attributes: { type: 'button', 'aria-pressed': active ? 'true' : 'false', style: `--rc:${color}`, 'data-fid': `chip-${label}` }
             });
-        } else {
-            const emptyContainer = DOM.create('div', {
-                className: 'no-events-msg',
-                attributes: { style: 'display: block; text-align: center;' }
+            b.append(DOM.create('span', { className: 'cq2-chip-dot' }), DOM.create('span', { text: label }));
+            if (count != null) b.appendChild(DOM.create('span', { className: 'cq2-chip-count', text: String(count) }));
+            b.addEventListener('click', onClick);
+            return b;
+        };
+
+        const select = (c, f) => {
+            appStore.set('formatFilter', f);
+            appStore.set('city', c);
+            this.selectedDateStr = null;
+        };
+
+        scroller.appendChild(mkChip(this.tr('Todo México', 'All Mexico'), 'var(--text)', city === 'mexico' && format === 'all', () => select('mexico', 'all')));
+        scroller.appendChild(mkChip('Online', regionColor('ONLINE'), format === 'online', () => select('mexico', 'online')));
+        primary.forEach(s => {
+            const code = SLUG_TO_CODE[s.slug];
+            const name = { 'mx-cmx': 'CDMX', 'mx-mex': 'Edomex' }[s.slug] || s.name;
+            scroller.appendChild(mkChip(name, regionColor(code), city === s.slug && format !== 'online', () => select(s.slug, 'all'), s.future_event_count || null));
+        });
+        wrap.appendChild(scroller);
+
+        if (extra.length) {
+            const more = DOM.create('div', { className: 'cq2-more' });
+            const btn = DOM.create('button', {
+                className: 'cq2-chip cq2-chip--ghost',
+                attributes: { type: 'button', 'data-fid': 'more', 'aria-expanded': this._moreOpen ? 'true' : 'false' },
+                text: `+ ${this.tr('Más', 'More')}`, title: this.tr('Más regiones', 'More regions')
             });
-
-            const msgText = DOM.create('p', {
-                text: this.selectedDateStr 
-                    ? `NO HAY EVENTOS PROGRAMADOS PARA EL ${this.selectedDateStr}` 
-                    : `NO HAY EVENTOS REGISTRADOS EN ESTE MES (${monthNames[month].toUpperCase()} ${year}).`
+            const menu = DOM.create('div', { className: `cq2-more-menu ${this._moreOpen ? 'open' : ''}` });
+            extra.forEach(s => {
+                const item = DOM.create('button', { className: 'cq2-more-item', attributes: { type: 'button', style: `--rc:${regionColor(SLUG_TO_CODE[s.slug])}` } });
+                item.append(DOM.create('span', { className: 'cq2-chip-dot' }), DOM.create('span', { text: s.slug === 'mx-mex' ? 'Estado de México' : s.name }), DOM.create('span', { className: 'cq2-chip-count', text: String(s.event_count || 0) }));
+                item.addEventListener('click', () => { this._moreOpen = false; select(s.slug, 'all'); });
+                menu.appendChild(item);
             });
-            emptyContainer.appendChild(msgText);
+            btn.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                this._moreOpen = !this._moreOpen;
+                menu.classList.toggle('open', this._moreOpen);
+                btn.setAttribute('aria-expanded', String(this._moreOpen));
+            });
+            more.append(btn, menu);
+            wrap.appendChild(more);
+        }
+        return wrap;
+    }
 
-            // Si hay eventos en otros meses, mostrar enlaces rápidos para saltar a ellos
-            if (relevantEvents.length > 0) {
-                const monthsWithEvents = new Map();
-                relevantEvents.forEach(e => {
-                    if (e.dtstart) {
-                        const d = new Date(e.dtstart);
-                        const k = `${d.getFullYear()}-${d.getMonth()}`;
-                        const label = `${monthNames[d.getMonth()]} ${d.getFullYear()}`;
-                        monthsWithEvents.set(k, { year: d.getFullYear(), month: d.getMonth(), label });
-                    }
-                });
+    // ---------- Barra Mes / Agenda ----------
 
-                if (monthsWithEvents.size > 0) {
-                    const jumpHint = DOM.create('div', { 
-                        style: 'margin-top: 0.8rem; font-size: 0.8rem; color: var(--text-muted);',
-                        text: 'MESES CON EVENTOS DISPONIBLES: ' 
-                    });
-                    
-                    monthsWithEvents.forEach(({ year: y, month: m, label }) => {
-                        const jumpBtn = DOM.create('button', {
-                            className: 'btn-nav',
-                            style: 'margin: 0.2rem 0.4rem; display: inline-block;',
-                            text: `${label} ↗`
-                        });
-                        jumpBtn.addEventListener('click', () => {
-                            this.setMonthDate(y, m);
-                        });
-                        jumpHint.appendChild(jumpBtn);
-                    });
+    renderModeBar(countText) {
+        const bar = DOM.create('div', { className: 'cq2-modebar' });
+        const seg = DOM.create('div', { className: 'cq2-seg', attributes: { role: 'group', 'aria-label': this.tr('Vista', 'View') } });
+        [['month', this.tr('Mes', 'Month')], ['agenda', 'Agenda']].forEach(([mode, label]) => {
+            const active = this.viewMode === mode;
+            const b = DOM.create('button', {
+                className: `cq2-seg-btn ${active ? 'is-active' : ''}`,
+                attributes: { type: 'button', 'aria-pressed': active ? 'true' : 'false', 'data-fid': `mode-${mode}` },
+                text: label
+            });
+            b.addEventListener('click', () => {
+                if (this.viewMode === mode) return;
+                this.viewMode = mode;
+                this.agendaLimit = AGENDA_PAGE;
+                this.render();
+            });
+            seg.appendChild(b);
+        });
 
-                    emptyContainer.appendChild(jumpHint);
-                }
+        const right = DOM.create('div', { className: 'cq2-modebar-right' });
+        const today = DOM.create('button', { className: 'cq2-btn', attributes: { type: 'button', title: 'T', 'data-fid': 'today' }, text: this.tr('HOY', 'TODAY') });
+        today.addEventListener('click', () => this.goToToday());
+        right.appendChild(today);
+        if (countText) right.appendChild(DOM.create('span', { className: 'cq2-pill', text: countText }));
+        bar.append(seg, right);
+        return bar;
+    }
+
+    // ---------- Vista Mes ----------
+
+    renderMonthPanel(byDay, filtered) {
+        const y = this.currentDate.getFullYear();
+        const m = this.currentDate.getMonth();
+        const prefix = `${y}-${pad2(m + 1)}`;
+        const monthCount = filtered.filter(e => this.eventKey(e).startsWith(prefix)).length;
+        const locale = i18n.getLocale();
+        const monthName = new Date(y, m, 1).toLocaleDateString(locale, { month: 'long' });
+
+        const panel = DOM.create('section', { className: 'cq2-panel cq2-calendar', attributes: { 'aria-label': this.tr('Calendario', 'Calendar') } });
+        panel.appendChild(this.renderModeBar(null));
+
+        const head = DOM.create('div', { className: 'cq2-monthhead' });
+        const monthEvents = filtered.filter(e => this.eventKey(e).startsWith(prefix));
+        const nOnline = monthEvents.filter(e => this.isEventOnline(e)).length;
+        const nInPerson = monthEvents.length - nOnline;
+        const monthBreakdown = `${nInPerson} ${this.tr('presenciales', 'in person')} · ${nOnline} online`;
+        const titleBox = DOM.create('div', { className: 'cq2-titlebox' });
+        titleBox.appendChild(DOM.create('h2', { className: 'cq2-monthtitle', text: `${monthName} ${y}`.toUpperCase() }));
+        titleBox.appendChild(DOM.create('span', { className: 'cq2-count', text: monthBreakdown }));
+        head.appendChild(titleBox);
+        const nav = DOM.create('div', { className: 'cq2-monthnav' });
+        const prev = DOM.create('button', { className: 'cq2-icon-btn', attributes: { type: 'button', 'data-fid': 'prev', 'aria-label': this.tr('Mes anterior', 'Previous month') }, text: '‹' });
+        const next = DOM.create('button', { className: 'cq2-icon-btn', attributes: { type: 'button', 'data-fid': 'next', 'aria-label': this.tr('Mes siguiente', 'Next month') }, text: '›' });
+        prev.addEventListener('click', () => this.shiftMonth(-1));
+        next.addEventListener('click', () => this.shiftMonth(1));
+        nav.append(prev, next);
+        head.appendChild(nav);
+        panel.appendChild(head);
+
+        // Cabecera de días (lunes primero)
+        const weekdays = DOM.create('div', { className: 'cq2-weekdays', attributes: { 'aria-hidden': 'true' } });
+        for (let i = 0; i < 7; i++) {
+            const ref = new Date(2024, 0, 7 + i); // 7 ene 2024 = domingo
+            weekdays.appendChild(DOM.create('span', { text: ref.toLocaleDateString(locale, { weekday: 'short' }).replace('.', '').toUpperCase() }));
+        }
+        panel.appendChild(weekdays);
+
+        const panelLabel = `${monthName} ${y}`;
+        const grid = DOM.create('div', { className: 'cq2-grid', attributes: { role: 'group', 'aria-label': panelLabel, 'aria-describedby': 'cq2-grid-hint' } });
+        const offset = new Date(y, m, 1).getDay(); // semana domingo a sábado
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const rows = Math.ceil((offset + daysInMonth) / 7);
+        const today = this.todayKey();
+
+        for (let i = 0; i < rows * 7; i++) {
+            const date = new Date(y, m, 1 - offset + i);
+            const key = dayKey(date.getFullYear(), date.getMonth(), date.getDate());
+            const inMonth = date.getMonth() === m;
+            if (!inMonth) {
+                grid.appendChild(DOM.create('div', { className: 'cq2-day-cell is-outside', attributes: { 'aria-hidden': 'true' }, text: String(date.getDate()) }));
+                continue;
             }
+            const list = byDay.get(key) || [];
+            const isSelected = key === this.selectedDateStr;
+            const isToday = key === today;
+            const cls = ['cq2-day-cell'];
+            if (isSelected) cls.push('is-selected');
+            if (isToday) cls.push('is-today');
+            if (key < today) cls.push('is-past');
+            if (list.length) cls.push('has-events');
 
-            eventsContainer.appendChild(emptyContainer);
+            const longDate = date.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
+            const countLabel = list.length ? this.countLabel(list.length) : this.tr('sin eventos', 'no events');
+            const cell = DOM.create('button', {
+                className: cls.join(' '),
+                attributes: {
+                    type: 'button', 'data-date': key,
+                    'aria-label': `${longDate}, ${countLabel}${isToday ? `, ${this.tr('hoy', 'today')}` : ''}`,
+                    'aria-pressed': isSelected ? 'true' : 'false',
+                    ...(isToday ? { 'aria-current': 'date' } : {}),
+                    tabindex: isSelected ? '0' : '-1'
+                }
+            });
+            cell.appendChild(DOM.create('span', { className: 'cq2-day-num', text: String(date.getDate()) }));
+            if (isToday) cell.appendChild(DOM.create('span', { className: 'cq2-today-tag', text: this.tr('HOY', 'TODAY') }));
+
+            if (list.length) {
+                // Un punto por región distinta (máx. 4) y "+N" cuando hay más eventos
+                const codes = [...new Set(list.map(e => this.getStateBadge(e)))].sort((a, b) => (a === 'ONLINE') - (b === 'ONLINE'));
+                const foot = DOM.create('span', { className: 'cq2-foot', attributes: { 'aria-hidden': 'true' } });
+                const dots = DOM.create('span', { className: 'cq2-dots' });
+                codes.slice(0, MAX_DOTS).forEach(c => dots.appendChild(DOM.create('i', { className: c === 'ONLINE' ? 'is-online' : '', attributes: { style: `--rc:${regionColor(c)}` } })));
+                foot.appendChild(dots);
+                // "+N" = eventos que no caben como punto (no regiones)
+                if (list.length > Math.min(codes.length, MAX_DOTS)) foot.appendChild(DOM.create('span', { className: 'cq2-day-more', text: `+${list.length - Math.min(codes.length, MAX_DOTS)}` }));
+                cell.appendChild(foot);
+            }
+            cell.addEventListener('click', () => this.selectDay(key, false));
+            grid.appendChild(cell);
+        }
+        panel.appendChild(DOM.create('span', { className: 'cq2-sr', id: 'cq2-grid-hint', text: this.tr('Usa las flechas del teclado para moverte entre días.', 'Use the arrow keys to move between days.') }));
+        panel.appendChild(grid);
+
+        // Leyenda de colores presentes en el mes
+        const present = new Map();
+        filtered.filter(e => this.eventKey(e).startsWith(prefix)).forEach(e => {
+            const c = this.getStateBadge(e);
+            present.set(c, (present.get(c) || 0) + 1);
+        });
+        if (present.size > 1) {
+            const legend = DOM.create('div', { className: 'cq2-legend', attributes: { 'aria-label': this.tr('Leyenda de colores', 'Color legend') } });
+            [...present.entries()].sort((a, b) => b[1] - a[1]).forEach(([c]) => {
+                const li = DOM.create('span', { className: 'cq2-legend-item', attributes: { style: `--rc:${regionColor(c)}` } });
+                li.className += c === 'ONLINE' ? ' is-online' : '';
+                li.append(DOM.create('i'), document.createTextNode(c === 'ONLINE' ? 'Online' : c));
+                legend.appendChild(li);
+            });
+            panel.appendChild(legend);
+        }
+        return panel;
+    }
+
+    // ---------- Panel del día ----------
+
+    renderDayPanel(byDay) {
+        const key = this.selectedDateStr;
+        const list = byDay.get(key) || [];
+        const [y, m, d] = key.split('-').map(Number);
+        const date = new Date(y, m - 1, d);
+        const locale = i18n.getLocale();
+        const title = date.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'short' }).replace(/\./g, '').toUpperCase();
+
+        const panel = DOM.create('section', { className: 'cq2-panel cq2-daypanel' });
+        const head = DOM.create('div', { className: 'cq2-dayhead' });
+        head.appendChild(DOM.create('h2', { className: 'cq2-daytitle', text: title }));
+        head.appendChild(DOM.create('span', { className: 'cq2-pill', text: this.countLabel(list.length) }));
+        panel.appendChild(head);
+        panel.appendChild(DOM.create('div', { className: 'cq2-sr', attributes: { role: 'status' }, text: `${title}, ${this.countLabel(list.length)}` }));
+
+        const body = DOM.create('div', { className: 'cq2-cards', id: 'eventList' });
+        if (list.length) {
+            list.forEach(ev => body.appendChild(this.createEventCard(ev, { compact: true })));
+        } else {
+            body.appendChild(this.renderEmptyDay(byDay, key));
+        }
+        panel.appendChild(body);
+        return panel;
+    }
+
+    renderEmptyDay(byDay, key) {
+        const box = DOM.create('div', { className: 'cq2-empty' });
+        box.appendChild(DOM.create('p', { text: this.tr('Sin eventos este día.', 'No events this day.') }));
+        const nextKey = [...byDay.keys()].filter(k => k > key).sort()[0];
+        if (nextKey) {
+            const [y, m, d] = nextKey.split('-').map(Number);
+            const label = new Date(y, m - 1, d).toLocaleDateString(i18n.getLocale(), { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
+            const btn = DOM.create('button', { className: 'cq2-btn cq2-btn--accent', attributes: { type: 'button' }, text: `${this.tr('Ir al siguiente evento', 'Jump to next event')} · ${label} →` });
+            btn.addEventListener('click', () => this.selectDay(nextKey, true));
+            box.appendChild(btn);
+        } else {
+            box.appendChild(DOM.create('p', { className: 'cq2-empty-hint', text: this.tr('No hay más eventos programados con este filtro.', 'No more events scheduled with this filter.') }));
+        }
+        return box;
+    }
+
+    // ---------- Portada: próximos eventos destacados ----------
+
+    /** Pinta en el contenedor los próximos eventos agrupados por día (presenciales primero). */
+    renderFeatured(events, limit = 8) {
+        if (!this.container) return { upcoming: 0, inPerson: 0 };
+        this.events = (events || []).filter(e => e && e.dtstart && !isNaN(new Date(e.dtstart)));
+        const today = this.todayKey();
+        const upcoming = this.events
+            .filter(e => this.eventKey(e) >= today)
+            .sort((a, b) => this.eventKey(a).localeCompare(this.eventKey(b))
+                || (this.isEventOnline(a) - this.isEventOnline(b))
+                || (new Date(a.dtstart) - new Date(b.dtstart)));
+        const inPerson = upcoming.filter(e => !this.isEventOnline(e)).length;
+
+        DOM.clear(this.container);
+        const root = DOM.create('div', { className: 'cq2 cq2-featured' });
+        if (!upcoming.length) {
+            root.appendChild(DOM.create('div', { className: 'cq2-empty', text: i18n.t('calendar.noEvents') }));
+            this.container.appendChild(root);
+            return { upcoming: 0, inPerson: 0 };
         }
 
-        this.container.appendChild(eventsContainer);
+        const locale = i18n.getLocale();
+        let lastKey = null;
+        let group = null;
+        upcoming.slice(0, limit).forEach(ev => {
+            const key = this.eventKey(ev);
+            if (key !== lastKey) {
+                lastKey = key;
+                group = DOM.create('div', { className: 'cq2-agenda-group' });
+                const [y, m, d] = key.split('-').map(Number);
+                const label = new Date(y, m - 1, d).toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'short' }).replace(/\./g, '').toUpperCase();
+                const h = DOM.create('h3', { className: 'cq2-agenda-day', text: label });
+                if (key === today) h.appendChild(DOM.create('span', { className: 'cq2-today-tag', text: this.tr('HOY', 'TODAY') }));
+                group.appendChild(h);
+                root.appendChild(group);
+            }
+            group.appendChild(this.createEventCard(ev, { compact: true }));
+        });
+        this.container.appendChild(root);
+        return { upcoming: upcoming.length, inPerson };
+    }
+
+    // ---------- Vista Agenda ----------
+
+    upcomingEvents(filtered) {
+        const today = this.todayKey();
+        return filtered
+            .filter(e => this.eventKey(e) >= today)
+            .sort((a, b) => new Date(a.dtstart) - new Date(b.dtstart));
+    }
+
+    renderAgendaPanel(filtered) {
+        const upcoming = this.upcomingEvents(filtered);
+        const panel = DOM.create('section', { className: 'cq2-panel cq2-agenda' });
+        panel.appendChild(this.renderModeBar(this.tr(`${upcoming.length} próximos`, `${upcoming.length} upcoming`)));
+
+        const body = DOM.create('div', { className: 'cq2-agenda-body', id: 'eventList' });
+        if (!upcoming.length) {
+            const box = DOM.create('div', { className: 'cq2-empty' });
+            box.appendChild(DOM.create('p', { text: this.tr('No hay eventos próximos con este filtro.', 'No upcoming events with this filter.') }));
+            body.appendChild(box);
+            panel.appendChild(body);
+            return panel;
+        }
+
+        const visible = upcoming.slice(0, this.agendaLimit);
+        const today = this.todayKey();
+        const locale = i18n.getLocale();
+        let lastKey = null;
+        let group = null;
+        visible.forEach(ev => {
+            const key = this.eventKey(ev);
+            if (key !== lastKey) {
+                lastKey = key;
+                group = DOM.create('div', { className: 'cq2-agenda-group' });
+                const [y, m, d] = key.split('-').map(Number);
+                const label = new Date(y, m - 1, d).toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'short' }).replace(/\./g, '').toUpperCase();
+                const h = DOM.create('h3', { className: 'cq2-agenda-day', text: label });
+                if (key === today) h.appendChild(DOM.create('span', { className: 'cq2-today-tag', text: this.tr('HOY', 'TODAY') }));
+                group.appendChild(h);
+                body.appendChild(group);
+            }
+            group.appendChild(this.createEventCard(ev, { compact: true }));
+        });
+
+        if (upcoming.length > visible.length) {
+            const more = DOM.create('button', { className: 'cq2-btn cq2-btn--wide', attributes: { type: 'button', 'data-fid': 'agenda-more' }, text: this.tr(`Mostrar más (${upcoming.length - visible.length} restantes)`, `Show more (${upcoming.length - visible.length} left)`) });
+            more.addEventListener('click', () => { this.agendaLimit += AGENDA_PAGE; this.render(); });
+            body.appendChild(more);
+        }
+        panel.appendChild(body);
+        return panel;
     }
 
     injectSchemaOrgJsonLd(events) {
@@ -552,7 +750,7 @@ export class Calendar {
         if (raw.includes('YUC') || raw.includes('YUCATÁN') || raw.includes('MÉRIDA')) return 'YUC';
         if (raw.includes('QRO') || raw.includes('QUERÉTARO')) return 'QRO';
         if (raw.includes('TLA') || raw.includes('TLAXCALA')) return 'TLA';
-        if (raw.includes('MEX') || raw.includes('EDOMEX')) return 'MEX';
+        if (raw.includes('MEX') || raw.includes('EDOMEX') || raw.includes('ESTADO DE M')) return 'MEX';
         return raw.slice(0, 4) || 'MX';
     }
 
@@ -590,8 +788,10 @@ export class Calendar {
         return this.formatMarkdown(text);
     }
 
-    createEventCard(event) {
-        const card = DOM.create('article', { className: 'event-item' });
+    createEventCard(event, opts = {}) {
+        const compact = !!opts.compact;
+        const card = DOM.create('article', { className: `event-item${compact ? ' event-item--compact' : ''} ${this.isEventOnline(event) ? 'event-item--online' : 'event-item--presencial'}` });
+        card.style.setProperty('--rc', regionColor(this.getStateBadge(event)));
         const d = new Date(event.dtstart);
         card.setAttribute('data-date', d.toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' }));
 
@@ -600,7 +800,7 @@ export class Calendar {
         const dateCol = DOM.create('div', { className: 'date-badge' });
         dateCol.appendChild(DOM.create('span', { className: 'date-number', text: dateBadgeInfo.dayNumber }));
         dateCol.appendChild(DOM.create('span', { className: 'date-meta', text: dateBadgeInfo.dayMeta }));
-        card.appendChild(dateCol);
+        if (!compact) card.appendChild(dateCol);
 
         // 2. Información del Evento
         const infoCol = DOM.create('div', { className: 'event-content' });
@@ -620,6 +820,19 @@ export class Calendar {
 
         // Fila 1: Comunidad + Estado + Live
         const metaTop = DOM.create('div', { className: 'event-meta-top' });
+
+        // Vista compacta: la hora va primero (dato clave para decidir asistir)
+        if (compact) {
+            const s0 = DateUtils.formatTime(event.dtstart);
+            const e0 = DateUtils.formatTime(event.dtend);
+            if (s0) {
+                metaTop.appendChild(DOM.create('span', {
+                    className: 'cq2-time',
+                    attributes: { title: `${s0}${e0 && e0 !== s0 ? ` – ${e0}` : ''} (hora CDMX)` },
+                    text: s0
+                }));
+            }
+        }
         
         if (orgName) {
             metaTop.appendChild(DOM.create('span', { className: 'org-badge', text: orgName.toUpperCase() }));
@@ -629,7 +842,7 @@ export class Calendar {
         const stateCode = this.getStateBadge(event);
         const stateBadge = DOM.create('span', { 
             className: `badge-state state-${stateCode.toLowerCase()}`, 
-            attributes: { 'data-state': stateCode.toLowerCase() },
+            attributes: { 'data-state': stateCode.toLowerCase(), style: `--rc:${regionColor(stateCode)}` },
             text: stateCode 
         });
         metaTop.appendChild(stateBadge);
@@ -644,7 +857,7 @@ export class Calendar {
         infoCol.appendChild(metaTop);
 
         // Fila 2: Título Principal
-        const titleEl = DOM.create('h2', { className: 'event-title' });
+        const titleEl = DOM.create(compact ? 'h3' : 'h2', { className: 'event-title' });
         const mainUrl = event.url || (event.sources && event.sources[0]?.url) || '#';
         if (mainUrl && mainUrl !== '#') {
             const link = DOM.create('a', {
@@ -664,8 +877,8 @@ export class Calendar {
         // Fila 3: CUÁNDO (Horario con Icono Lineal)
         const startStr = DateUtils.formatTime(event.dtstart);
         const endStr = DateUtils.formatTime(event.dtend);
-        const timeStr = (startStr && endStr && startStr !== endStr) ? `${startStr} – ${endStr} CST` : (startStr ? `${startStr} CST` : '');
-        if (timeStr) {
+        const timeStr = (startStr && endStr && startStr !== endStr) ? `${startStr} – ${endStr} (hora CDMX)` : (startStr ? `${startStr} (hora CDMX)` : '');
+        if (timeStr && !compact) {
             const timeRow = DOM.create('div', { className: 'meta-row' });
             timeRow.innerHTML = `
                 <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -699,7 +912,7 @@ export class Calendar {
                     <line x1="2" y1="12" x2="22" y2="12"></line>
                     <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                 </svg>
-                <span class="meta-text">Evento Virtual / Remoto</span>
+                <span class="meta-text">${this.tr('En línea', 'Online')}</span>
             `;
             infoCol.appendChild(venueRow);
         }
@@ -745,6 +958,7 @@ export class Calendar {
             text: '+ Cal ▾',
             attributes: {
                 type: 'button',
+                'aria-haspopup': 'true',
                 title: 'Añadir a Google Calendar, Outlook o Apple Calendar (.ics)'
             }
         });
@@ -804,112 +1018,76 @@ export class Calendar {
     }
 
     initKeyboardShortcuts() {
+        const moveDay = (delta) => {
+            const base = this.selectedDateStr || this.todayKey();
+            const [y, m, d] = base.split('-').map(Number);
+            const next = new Date(y, m - 1, d + delta);
+            this.selectDay(dayKey(next.getFullYear(), next.getMonth(), next.getDate()), true);
+        };
+
         document.addEventListener('keydown', (e) => {
             if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
 
-            const key = e.key.toLowerCase();
-            const cells = Array.from(document.querySelectorAll('.day-cell'));
-            const activeIndex = cells.findIndex(c => c.classList.contains('active'));
+            const key = e.key;
+            const modal = document.getElementById('helpModal');
 
-            if (key === '?' || (e.shiftKey && e.key === '/')) {
+            // Flechas: solo cuando el foco está dentro de la cuadrícula del mes (no secuestran el scroll)
+            const arrows = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 };
+            if (key in arrows) {
+                // Sin foco en ningún control (body) o dentro de la cuadrícula; no se secuestran otros controles
+                const t = e.target;
+                const free = t === document.body || t === document.documentElement || (t.closest && t.closest('.cq2-grid'));
+                if (this.viewMode === 'month' && free && !document.querySelector('.modal-backdrop.open')) {
+                    e.preventDefault();
+                    moveDay(arrows[key]);
+                }
+                return;
+            }
+
+            if (key === '?' || (e.shiftKey && key === '/')) {
                 e.preventDefault();
-                const modal = document.getElementById('helpModal');
                 if (modal) modal.classList.toggle('open');
                 return;
             }
 
             switch (key) {
-                case 'arrowright':
-                case 'l':
+                case ']': e.preventDefault(); this.viewMode = 'month'; this.shiftMonth(1); break;
+                case '[': e.preventDefault(); this.viewMode = 'month'; this.shiftMonth(-1); break;
+                case '}': e.preventDefault(); this.changeYear(1); break;
+                case '{': e.preventDefault(); this.changeYear(-1); break;
+                case 't': case 'T': e.preventDefault(); this.goToToday(); break;
+                case 'u': case 'U':
                     e.preventDefault();
-                    if (activeIndex !== -1 && activeIndex < cells.length - 1) {
-                        cells[activeIndex + 1].click();
-                    } else if (activeIndex === -1 && cells.length > 0) {
-                        cells[0].click();
-                    }
-                    break;
-
-                case 'arrowleft':
-                case 'h':
-                    e.preventDefault();
-                    if (activeIndex > 0) {
-                        cells[activeIndex - 1].click();
-                    }
-                    break;
-
-                case '}':
-                    e.preventDefault();
-                    this.changeYear(1);
-                    break;
-
-                case '{':
-                    e.preventDefault();
-                    this.changeYear(-1);
-                    break;
-
-                case 'arrowright':
-                case 'l':
-                case ']':
-                    e.preventDefault();
-                    this.setMonthDate(this.currentDate.getFullYear(), (this.currentDate.getMonth() + 1) % 12);
-                    break;
-
-                case 'arrowleft':
-                case 'h':
-                case '[':
-                    e.preventDefault();
-                    this.setMonthDate(this.currentDate.getFullYear(), (this.currentDate.getMonth() + 11) % 12);
-                    break;
-
-                case 't':
-                    e.preventDefault();
-                    this.isUpcomingView = false;
-                    const nowT = new Date();
-                    this.setMonthDate(nowT.getFullYear(), nowT.getMonth());
-                    break;
-
-                case 'u':
-                case 'p':
-                    e.preventDefault();
-                    this.isUpcomingView = !this.isUpcomingView;
+                    this.viewMode = this.viewMode === 'month' ? 'agenda' : 'month';
+                    this.agendaLimit = AGENDA_PAGE;
                     this.render();
                     break;
-
-                case 'd':
+                case 'd': case 'D':
                     e.preventDefault();
-                    if (window.app && window.app.header) {
-                        window.app.header.toggleTheme();
-                    } else {
-                        const themeBtn = document.getElementById('themeToggle');
-                        if (themeBtn) themeBtn.click();
-                    }
+                    if (window.app && window.app.header) window.app.header.toggleTheme();
+                    else { const b = document.getElementById('themeToggle'); if (b) b.click(); }
                     break;
-
-                case 'a':
-                    e.preventDefault();
-                    this.isFullMonthActive = !this.isFullMonthActive;
-                    if (this.isFullMonthActive) this.selectedDateStr = null;
-                    this.render();
-                    break;
-
-                case 'escape':
-                    e.preventDefault();
-                    this.selectedDateStr = null;
-                    this.isFullMonthActive = false;
-                    const modal = document.getElementById('helpModal');
+                case 'Escape':
                     if (modal && modal.classList.contains('open')) {
                         modal.classList.remove('open');
-                    } else {
+                    } else if (this._moreOpen) {
+                        this._moreOpen = false;
                         this.render();
                     }
                     break;
             }
         });
 
-        // Cerrar menús desplegables de + Cal al hacer clic fuera
+        // Cerrar menús flotantes al hacer clic fuera
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.cal-dropdown-wrapper')) {
                 document.querySelectorAll('.cal-dropdown-menu.open').forEach(m => m.classList.remove('open'));
+            }
+            if (this._moreOpen && !e.target.closest('.cq2-more')) {
+                this._moreOpen = false;
+                document.querySelectorAll('.cq2-more-menu.open').forEach(m => m.classList.remove('open'));
+                document.querySelectorAll('.cq2-more > button').forEach(b => b.setAttribute('aria-expanded', 'false'));
             }
         });
     }

@@ -5,13 +5,26 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), v
 
 ## [Unreleased]
 
+---
+
+## [2.0.3] - 2026-12-16
+
 ### Added
+- **Calendario v2** (`gh-pages/css/calendar-v2.css`, `js/ui/Calendar.js`): chips de región, alternancia Mes/Agenda, cuadrícula mensual de domingo a sábado con puntos de color por región, panel del día con tarjetas compactas, eventos presenciales con más peso visual que los online y atajos de teclado (← → días, `[ ]` meses, `{ }` años, `t`, `u`, `d`, `?`).
+- **Páginas nuevas**: `registrar.html` (registro de comunidad, separado del directorio), `acerca.html` («¿Qué es Cron-Quiles?») y `desarrolladores.html` (datos abiertos: archivos, campos del JSON, ejemplos en JS/Python/curl y buenas prácticas).
+- **«Quién usa Cron-Quiles»**: lista pública de sitios y apps que consumen los datos (`gh-pages/integraciones.json`), visible en `desarrolladores.html`, `acerca.html` y `llms-full.txt`. Se solicita con el formulario `sumar-sitio.html`, que usa el mismo Worker que el registro de comunidades (`POST /integraciones`): validación, prueba de atribución, correo con enlace firmado de revisión y, al aprobar, Pull Request automático a `integraciones.json` (`worker/registro-comunidades/src/sitio.js`, pruebas en `test/integraciones.test.js`). Plantilla de issue `agregar_integracion.md`, `docs/INTEGRACIONES.md` y `tests/test_integraciones.py` (valida formato, `https` y duplicados). Se versiona con una excepción en `.gitignore`.
+- **SEO para buscadores e IA**: `llms.txt`, `llms-full.txt`, `robots.txt` con reglas explícitas para rastreadores de IA, JSON-LD (FAQPage, WebApplication, Dataset, TechArticle) y sitemap ampliado.
+- **`llms-full.txt` generado**: `config/llms-full.template.txt` + `tools/generate_llms_full.py` (paso 9 de `main.py`, aislado con try/except) insertan la lista de comunidades y de integraciones. El archivo generado está en `.gitignore`. Pruebas en `tests/test_llms_full.py`.
+- Portada con estadísticas (eventos próximos, presenciales, comunidades) y destacados siempre de todo México.
 - Workflow `pipeline-check.yml`: corre el pipeline completo con el historial de producción en cada PR (sin desplegar).
 - **Registro de comunidades automatizado**: formulario en `comunidades.html` + Worker de Cloudflare (`worker/registro-comunidades/`, `registro-cronquiles.shellaquiles.org`). Valida y prueba el feed, avisa por correo a `cronquiles@shellaquiles.org` con un enlace firmado de revisión y, tras aprobación manual, abre un Pull Request con el alta en `config/feeds.yaml` y `docs/COMMUNITIES.md`. Ver `docs/REGISTRO_COMUNIDADES.md`.
 - **`tools/prune_inactive_communities.py`** (`make tools-prune-inactive[-apply]`): archiva en `config/feeds_inactive.yaml` los feeds sin actividad conservando `data/history.json`.
 - Dominio propio `cronquiles.shellaquiles.org` (archivo `gh-pages/CNAME`, URLs canónicas, sitemap y robots actualizados).
 
 ### Changed
+- **Textos y copy**: portada, sección «¿Organizas…?», `suscribir.html` (pasos numerados por aplicación, lenguaje para el usuario promedio) y pie de página reescritos; se eliminó la palabra «colectivos» en sitio, docs, `feeds.yaml` y correos del Worker.
+- Las horas de las tarjetas indican «(hora CDMX)» y «En línea» se muestra traducido.
+- El enlace de registro del README apunta a `registrar.html`.
 - `config/feeds.yaml`: de 100 a 49 feeds; 51 comunidades inactivas pasaron a `config/feeds_inactive.yaml`.
 - **Documentación** actualizada: `README.md`, `AI.md`, `.agents/` (arquitectura del pipeline §2.8 y §4.3, estructura, skills, prompts y workflows) y `docs/` (nuevos `REGISTRO_COMUNIDADES.md` y `DEPURACION_COMUNIDADES.md`). Se corrigieron en el README los enlaces a plantillas de issue inexistentes y en `09-project-structure.md` la lista de documentos.
 
@@ -225,7 +238,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), v
 
 ---
 
-[Unreleased]: https://github.com/shellaquiles/cron-quiles/compare/v2.0.2...HEAD
+[Unreleased]: https://github.com/shellaquiles/cron-quiles/compare/v2.0.3...HEAD
+[2.0.3]: https://github.com/shellaquiles/cron-quiles/compare/v2.0.2...v2.0.3
 [2.0.2]: https://github.com/shellaquiles/cron-quiles/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/shellaquiles/cron-quiles/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/shellaquiles/cron-quiles/compare/v1.9.0...v2.0.0

@@ -8,8 +8,17 @@ description: "Pautas para editar o interactuar con el render de gh-pages"
 El directorio `gh-pages/` contiene el código estático (HTML, CSS, JS) que alimenta la cara pública y la interfaz de usuario del proyecto (ej: renderización de tarjetas, vistas de calendario, etc.).
 
 ## Estructura
-- Archivos clave: `index.html`, `eventos.html`, `comunidades.html`, `suscribir.html`.
+- Archivos clave: `index.html`, `eventos.html`, `comunidades.html`, `registrar.html`, `suscribir.html`, `acerca.html`, `desarrolladores.html`.
+- Listas editadas a mano: `integraciones.json` (sitios que usan los datos; formato en `docs/INTEGRACIONES.md`, validado por `tests/test_integraciones.py`).
+- Archivos para IA: `llms.txt` es estático; `llms-full.txt` se **genera** desde `config/llms-full.template.txt` (no lo edites; está en `.gitignore`).
 - Los datos visualizados los extrae directamente del backend en forma de `/data/cronquiles-mexico.json` o `/data/states_metadata.json`.
+
+## Calendario v2
+- Estilos en `css/calendar-v2.css` (clases `.cq2-*`, colores por región con variables `--r-<CÓDIGO>` por tema) y lógica en `js/ui/Calendar.js`.
+- Vistas Mes (semana domingo–sábado) y Agenda; presenciales antes que online; tarjetas compactas (`event-item--compact`).
+- Atajos: ← → días, `[ ]` meses, `{ }` años, `t` hoy, `u` agenda, `d` día, `?` ayuda, Esc cierra.
+- La portada usa `Calendar.renderFeatured()` y siempre carga todo México.
+- Tras cambiar CSS/JS, sube el parámetro `?v=` en los HTML para evitar caché.
 
 ## Consola Interactiva (Terminal)
 

@@ -1,9 +1,10 @@
 import { base64DeTexto, slugify, textoDeBase64, unaLinea } from './util.js';
-import { claveFeed } from './validar.js';
+import { claveFeed, claveSitio } from './validar.js';
 
 const API = 'https://api.github.com';
 const ARCHIVO_FEEDS = 'config/feeds.yaml';
 const ARCHIVO_COMUNIDADES = 'docs/COMMUNITIES.md';
+const ARCHIVO_INTEGRACIONES = 'gh-pages/integraciones.json';
 
 /** Texto seguro para una celda de tabla Markdown o un enlace. */
 function limpiarMd(texto) {
@@ -148,6 +149,89 @@ export async function crearPullRequest(env, sol, probe, fetchImpl = fetch) {
     /* sin etiqueta */
   }
   return { numero: pr.number, url: pr.html_url, rama };
+}
+
+/** Agrega una entrada a la lista de integraciones (texto JSON). Lanza 'DUPLICADO' si el sitio ya está. */
+export function agregarIntegracion(textoJson, sol) {
+  let lista;
+  try {
+    lista = JSON.parse(textoJson);
+  } catch {
+    throw new Error('integraciones.json no es un JSON válido.');
+  }
+  if (!Array.isArray(lista)) throw new Error('integraciones.json debe ser una lista.');
+  const clave = claveSitio(sol.url);
+  if (lista.some((e) => claveSitio(e?.url) === clave)) throw new Error('DUPLICADO');
+  lista.push({ name: unaLinea(sol.nombre), url: sol.url, description: unaLinea(sol.descripcion) });
+  return `${JSON.stringify(lista, null, 2)}\n`;
+}
+
+export function cuerpoPRIntegracion(sol, probe) {
+  const prueba = probe ? `${probe.ok ? '✅' : '⚠️'} ${probe.detalle}` : 'Sin prueba registrada.';
+  return [
+    '## Nuevo sitio para «Quién usa Cron-Quiles»',
+    '',
+    `- **Nombre**: ${limpiarMd(sol.nombre)}`,
+    `- **Sitio**: ${sol.url}`,
+    `- **Descripción**: ${limpiarMd(sol.descripcion)}`,
+    `- **Atribución**: ${prueba}`,
+    '',
+    'Cambio: una entrada en `gh-pages/integraciones.json`.',
+    'Los datos de contacto de quien lo envió **no** se publican aquí.',
+    '',
+    '🤖 Generado automáticamente por el Worker `cronquiles-registro` tras aprobación manual.',
+  ].join('\n');
+}
+
+/** Crea la rama, el commit y el Pull Request de una integración. Devuelve { numero, url, rama }. */
+export async function crearPullRequestIntegracion(env, sol, probe, fetchImpl = fetch) {
+  const base = env.GITHUB_BASE_BRANCH || 'main';
+  const ref = await gh(env, `/git/ref/heads/${base}`, {}, fetchImpl);
+  const archivo = await gh(env, `/contents/${ARCHIVO_INTEGRACIONES}?ref=${base}`, {}, fetchImpl);
+  const nuevo = agregarIntegracion(textoDeBase64(archivo.content), sol);
+
+  const rama = `integracion/${slugify(sol.nombre)}-${sol.id.slice(0, 8)}`;
+  await gh(env, '/git/refs', { method: 'POST', body: JSON.stringify({ ref: `refs/heads/${rama}`, sha: ref.object.sha }) }, fetchImpl);
+  await gh(env, `/contents/${ARCHIVO_INTEGRACIONES}`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      message: `feat: agrega ${limpiarMd(sol.nombre)} a «Quién usa Cron-Quiles»`,
+      content: base64DeTexto(nuevo),
+      sha: archivo.sha,
+      branch: rama,
+    }),
+  }, fetchImpl);
+  const pr = await gh(env, '/pulls', {
+    method: 'POST',
+    body: JSON.stringify({
+      title: `feat: agrega ${limpiarMd(sol.nombre)} a «Quién usa Cron-Quiles»`,
+      head: rama,
+      base,
+      body: cuerpoPRIntegracion(sol, probe),
+    }),
+  }, fetchImpl);
+  try {
+    await gh(env, `/issues/${pr.number}/labels`, { method: 'POST', body: JSON.stringify({ labels: ['community'] }) }, fetchImpl);
+  } catch {
+    /* sin etiqueta */
+  }
+  return { numero: pr.number, url: pr.html_url, rama };
+}
+
+/** Consulta pública (sin token) para saber si el sitio ya está en la lista. */
+export async function integracionYaListada(env, url, fetchImpl = fetch) {
+  try {
+    const base = env.GITHUB_BASE_BRANCH || 'main';
+    const r = await fetchImpl(`https://raw.githubusercontent.com/${env.GITHUB_REPO}/${base}/${ARCHIVO_INTEGRACIONES}`, {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) return false;
+    const lista = await r.json();
+    const clave = claveSitio(url);
+    return Array.isArray(lista) && lista.some((e) => claveSitio(e?.url) === clave);
+  } catch {
+    return false;
+  }
 }
 
 /** Consulta pública (sin token) para avisar pronto si la comunidad ya está integrada. */

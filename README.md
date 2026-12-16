@@ -42,10 +42,13 @@ Si organizas un meetup, hackathon, taller o conferencia puntual (presencial o vi
 
 ### Sumar tu Comunidad a la Red Abierta
 Si lideras un grupo de usuarios, capítulo local o gremio tecnológico con agenda periódica:
-* [x] **Formulario de registro:** llena el formulario en **[cronquiles.shellaquiles.org/comunidades.html](https://cronquiles.shellaquiles.org/comunidades.html)** con el calendario público de tu grupo (Meetup, Luma, Eventbrite o `.ics`). Una persona del equipo lo revisa y, al aprobarlo, se abre un Pull Request automático con el alta. Detalles en [docs/REGISTRO_COMUNIDADES.md](docs/REGISTRO_COMUNIDADES.md).
+* [x] **Formulario de registro:** llena el formulario en **[cronquiles.shellaquiles.org/registrar.html](https://cronquiles.shellaquiles.org/registrar.html)** con el calendario público de tu grupo (Meetup, Luma, Eventbrite o `.ics`). Una persona del equipo lo revisa y, al aprobarlo, se abre un Pull Request automático con el alta. Detalles en [docs/REGISTRO_COMUNIDADES.md](docs/REGISTRO_COMUNIDADES.md).
 * [x] **Sincronización continua:** una vez integrada, tus eventos se actualizan solos cada 6 horas.
 * [ ] **Vía GitHub:** también puedes abrir un issue con la plantilla **[Agregar Nuevo Feed](https://github.com/shellaquiles/cron-quiles/issues/new?template=add_feed.md)**.
 * [ ] Consulta el catálogo activo en [docs/COMMUNITIES.md](docs/COMMUNITIES.md). Los feeds sin actividad se archivan conservando su historial ([docs/DEPURACION_COMUNIDADES.md](docs/DEPURACION_COMUNIDADES.md)).
+
+### Usar los datos en tu sitio o app
+El JSON y el `.ics` son archivos estáticos, sin llave de API, documentados en **[desarrolladores.html](https://cronquiles.shellaquiles.org/desarrolladores.html)**. Si los usas, puedes aparecer en la lista «Quién usa Cron-Quiles» con la plantilla **[Agregar mi sitio o app](https://github.com/shellaquiles/cron-quiles/issues/new?template=agregar_integracion.md)** o con el formulario [sumar-sitio.html](https://cronquiles.shellaquiles.org/sumar-sitio.html), que sigue el mismo flujo de revisión que el registro de comunidades (ver [docs/INTEGRACIONES.md](docs/INTEGRACIONES.md)).
 
 ### Suscripción a tu Calendario Personal
 Mantén tu agenda al día en tu cliente de calendario preferido:
@@ -188,6 +191,13 @@ cron-quiles/
 │   ├── eventos.html                # Calendario mensual y vista continua
 │   ├── comunidades.html            # Catálogo de comunidades aliadas
 │   ├── suscribir.html              # Guía de suscripción iCal / WebCal
+│   ├── registrar.html              # Formulario de registro de comunidades
+│   ├── sumar-sitio.html            # Formulario «Quién usa Cron-Quiles» (Worker)
+│   ├── acerca.html                 # «¿Qué es Cron-Quiles?» (datos clave y FAQ)
+│   ├── desarrolladores.html        # Datos abiertos: JSON/ICS, campos y ejemplos
+│   ├── integraciones.json          # Sitios y apps que usan los datos (se edita a mano)
+│   ├── llms.txt                    # Resumen para asistentes de IA (estático)
+│   ├── llms-full.txt               # Versión completa (generada, no se versiona)
 │   ├── robots.txt                  # Directivas de rastreo
 │   └── sitemap.xml                 # Sitemap XML oficial
 ├── worker/registro-comunidades/    # Worker de Cloudflare: registro automático de comunidades

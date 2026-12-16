@@ -63,12 +63,14 @@ cron-quiles/
 │   ├── scrape_meetup_history.py    # Scraper de eventos históricos de Meetup
 │   ├── sort_history.py             # Ordenamiento cronológico del historial
 │   ├── update_communities_status.py # Actualización de estados de comunidades
-│   └── prune_inactive_communities.py # Archiva feeds inactivos (conserva history.json)
+│   ├── prune_inactive_communities.py # Archiva feeds inactivos (conserva history.json)
+│   └── generate_llms_full.py       # Genera gh-pages/llms-full.txt desde config/llms-full.template.txt
 │
 ├── docs/                            # Documentación adicional
 │   ├── COMMUNITIES.md              # Lista de comunidades integradas (generada por tools/update_communities_status.py)
 │   ├── REGISTRO_COMUNIDADES.md     # Registro automático: formulario → Worker → PR (y puesta en marcha)
 │   ├── DEPURACION_COMUNIDADES.md   # Cómo se archivan los feeds inactivos sin perder el historial
+│   ├── INTEGRACIONES.md            # Lista «Quién usa Cron-Quiles» (formato, criterios y flujo)
 │   ├── MANUAL_EVENTS.md            # Especificación de config/manual_events.json
 │   └── OCGROUPS.md                 # Integración de Open Community Groups (ocgroups.dev)
 │
@@ -87,6 +89,13 @@ cron-quiles/
 │   │   ├── cronquiles-mexico.ics    # Calendario nacional unificado
 │   │   └── cronquiles-{slug}.ics    # Calendarios por estado (dinámicos)
 │   ├── index.html                  # Página principal con calendario embebido
+│   ├── eventos.html / comunidades.html / suscribir.html  # Calendario, directorio y guía de suscripción
+│   ├── registrar.html              # Registro de comunidades (Worker)
+│   ├── sumar-sitio.html            # Formulario para aparecer en «Quién usa Cron-Quiles» (Worker, POST /integraciones)
+│   ├── acerca.html                 # Qué es Cron-Quiles (SEO/IA)
+│   ├── desarrolladores.html        # Documentación de datos abiertos
+│   ├── integraciones.json          # Lista pública de integraciones (a mano, versionada)
+│   ├── llms.txt / llms-full.txt    # Para asistentes de IA (llms-full.txt se genera; no se versiona)
 │   ├── serve.py                    # Servidor HTTP para desarrollo local
 │   ├── serve.sh                    # Script para iniciar servidor local
 │   └── README-LOCAL.md             # Guía para desarrollo local
@@ -128,12 +137,14 @@ Scripts de mantenimiento y utilidad:
 - **`scrape_meetup_history.py`**: Scraper para obtener eventos históricos de grupos de Meetup.
 - **`deduplicate_events.py`**: Script para limpiar duplicados en `history.json` re-normalizando eventos.
 - **`sort_history.py`**: Script para asegurar el ordenamiento cronológico descendente del historial.
+- **`generate_llms_full.py`**: Rellena `config/llms-full.template.txt` con la lista de comunidades (de `cronquiles-mexico.json`) y de integraciones (`gh-pages/integraciones.json`). Lo invoca `main.py`; un fallo solo se registra.
 
 ### `docs/`
 Documentación adicional del proyecto:
 - **`COMMUNITIES.md`**: Lista de comunidades integradas. Se regenera con `tools/update_communities_status.py` (no se edita a mano el encabezado ni el orden).
 - **`REGISTRO_COMUNIDADES.md`**: Flujo de registro automático, secretos, dominio y operación del Worker.
 - **`DEPURACION_COMUNIDADES.md`**: Criterio y uso de `tools/prune_inactive_communities.py`.
+- **`INTEGRACIONES.md`**: Formato y criterios de la lista «Quién usa Cron-Quiles».
 - **`MANUAL_EVENTS.md`**: Especificación de eventos manuales.
 - **`OCGROUPS.md`**: Integración con `ocgroups.dev`.
 

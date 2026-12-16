@@ -23,6 +23,8 @@ export const CONFIG = {
     // Registro de comunidades (Worker de Cloudflare)
     REGISTRO: {
         API_URL: 'https://registro-cronquiles.shellaquiles.org/registrar',
+        // Solicitudes para aparecer en «Quién usa Cron-Quiles» (mismo Worker)
+        API_URL_INTEGRACIONES: 'https://registro-cronquiles.shellaquiles.org/integraciones',
         // Clave PÚBLICA de Cloudflare Turnstile (la secreta vive solo en el Worker).
         // Mientras esté vacía, el formulario avisa que el envío no está disponible.
         TURNSTILE_SITE_KEY: '0x4AAAAAAGxtCfh_9hiFtcCh'

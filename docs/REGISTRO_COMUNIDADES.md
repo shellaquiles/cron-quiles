@@ -3,7 +3,7 @@
 Flujo para que una comunidad se sume al calendario sin abrir un issue a mano.
 
 ```
-Formulario (comunidades.html)
+Formulario (registrar.html)
    └─ POST https://registro-cronquiles.shellaquiles.org/registrar
         ├─ valida Origin, límite por IP, Turnstile y datos; prueba el feed
         ├─ guarda la solicitud en KV (pendiente, 30 días)
@@ -14,14 +14,23 @@ Página de revisión (GET /revisar?id&exp&sig)
    └─ Rechazar → exige motivo y avisa a la persona
 ```
 
-Código: [`worker/registro-comunidades/`](../worker/registro-comunidades/). Formulario: `gh-pages/comunidades.html` + `gh-pages/js/ui/RegistroForm.js`.
+Código: [`worker/registro-comunidades/`](../worker/registro-comunidades/). Formularios: `gh-pages/registrar.html` y `gh-pages/sumar-sitio.html` + `gh-pages/js/ui/RegistroForm.js` (el atributo `data-endpoint` elige el flujo).
+
+## Segundo flujo: «Quién usa Cron-Quiles»
+El mismo Worker recibe las solicitudes de sitios y apps que usan los datos (formulario `gh-pages/sumar-sitio.html`, `POST /integraciones`). Reutiliza Turnstile, límite por IP, correo con enlace firmado, bloqueo de duplicados y pantalla de revisión; cambia lo siguiente:
+
+- **Validación** (`validarIntegracion`): nombre ≤ 60, descripción 10–120, dirección `https://` pública (no se acepta el propio sitio de Cron-Quiles). Los límites coinciden con `tests/test_integraciones.py`.
+- **Prueba** (`src/sitio.js`): se abre el sitio y se busca una mención a Cron-Quiles. Es informativa; quien revisa decide. Se repite al aprobar.
+- **Aprobar** (`crearPullRequestIntegracion`): rama `integracion/<nombre>-<id>` y PR que agrega la entrada a `gh-pages/integraciones.json`. Falla con `DUPLICADO` si el sitio ya está.
+- **Reserva de duplicados**: clave `feed:integ|<host+ruta>` en el KV; las solicitudes llevan `tipo: "integracion"` en `sol:<id>`.
+- **Correos**: variantes `*Integracion` en `src/mail.js`. Formato y criterios editoriales: [INTEGRACIONES.md](INTEGRACIONES.md).
 
 ## Feeds de Luma
 La página de Luma responde HTTP 429 a las IPs de servidores (Cloudflare y GitHub Actions), pero su API JSON no. Por eso, para toda solicitud de Luma el Worker consulta `https://api2.luma.com/url?url=<slug>` y guarda el feed iCal real: `https://api2.luma.com/ics/get?entity=calendar&id=cal-…`.
 
 - **Enlace de calendario** (`luma.com/mi-comunidad`): se usa el id de ese calendario.
 - **Enlace de un evento** (es común que peguen su último evento): se usa el calendario al que pertenece el evento.
-- El correo y la página de revisión muestran el **enlace enviado** y el **nombre del calendario**. Para enlaces de evento aparece una advertencia: un evento colectivo (p. ej. *Mexico Tech Week*) pertenece al calendario del colectivo, no al de la comunidad; en ese caso **rechaza** y pide el enlace de su calendario propio.
+- El correo y la página de revisión muestran el **enlace enviado** y el **nombre del calendario**. Para enlaces de evento aparece una advertencia: un evento compartido (p. ej. *Mexico Tech Week*) pertenece al calendario de sus organizadores, no al de la comunidad; en ese caso **rechaza** y pide el enlace de su calendario propio.
 - Al **aprobar** se vuelve a resolver, por si la solicitud llegó con una versión anterior del Worker, y se actualiza la prueba del feed.
 - Los perfiles `luma.com/user/…` no tienen feed iCal y se rechazan en el formulario.
 - El pipeline hace la misma resolución por API (`LumaAggregator._resolver_por_api`), así que un `luma.com/slug` en `feeds.yaml` también funciona en CI sin depender de la página.
