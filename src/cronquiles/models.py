@@ -739,8 +739,6 @@ class EventNormalized:
         # 1. Prioridad: Verificar si la ubicación es explícitamente online
         if (
             "online" in location_lower
-            or "en línea" in location_lower
-            or "en linea" in location_lower
             or "virtual" in location_lower
             or "zoom" in location_lower
             or "meet" in location_lower
