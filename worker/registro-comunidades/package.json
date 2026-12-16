@@ -1,0 +1,11 @@
+{
+  "name": "cronquiles-registro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev": "npx --yes --package=node@22 --package=wrangler --call \"wrangler dev --port 8788\"",
+    "deploy": "npx --yes --package=node@22 --package=wrangler --call \"wrangler deploy\""
+  }
+}
