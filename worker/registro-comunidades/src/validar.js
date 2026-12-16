@@ -66,7 +66,9 @@ export function normalizarFeed(entrada) {
   if (HOST_LUMA.includes(host)) {
     const slug = segmentos[0];
     if (segmentos.length !== 1 || !/^[\w-]+$/.test(slug)) {
-      throw new ErrorValidacion('Usa la URL de tu calendario de Luma, por ejemplo https://luma.com/tu-comunidad');
+      throw new ErrorValidacion(
+        'Los perfiles de Luma (luma.com/user/…) no se pueden sincronizar. Pega el enlace de tu calendario (luma.com/tu-comunidad) o el de tu último evento.'
+      );
     }
     const feed = `https://luma.com/${slug}`;
     return { plataforma: 'luma', feed, enlace: feed };
