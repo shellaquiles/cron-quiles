@@ -21,12 +21,15 @@ async function leerTextoLimitado(respuesta) {
 }
 
 /**
- * Muchas personas pegan el enlace de su ÚLTIMO EVENTO de Luma en lugar del de su
- * calendario. La página de un evento incluye el id del calendario al que pertenece;
- * con él se arma el feed iCal estable. Nunca lanza: si no se puede resolver
- * (HTTP 429, no es evento, sin id), devuelve null y se conserva el enlace original.
+ * Resuelve el feed iCal estable de un enlace de Luma (calendario o evento).
+ * La página HTML de Luma responde 429 a las IPs de servidores (Cloudflare,
+ * GitHub Actions); su API JSON no, así que se usa primero. Nunca lanza:
+ * devuelve { feed, calendario, tipo } o null si no se pudo resolver.
+ *  - tipo "evento": pegaron el enlace de un evento; se usa el calendario al que pertenece.
+ *  - tipo "calendario": pegaron el enlace del calendario.
+ * "calendario" es el nombre del calendario, para que quien revisa confirme que es el de la comunidad.
  */
-export async function resolverCalendarioLuma(enlace, fetchImpl = fetch) {
+export async function resolverFeedLuma(enlace, fetchImpl = fetch) {
   const urlIcs = (id) => `https://api2.luma.com/ics/get?entity=calendar&id=${id}`;
   const pedir = async (url, accept) => {
     const r = await fetchImpl(url, {
@@ -37,25 +40,37 @@ export async function resolverCalendarioLuma(enlace, fetchImpl = fetch) {
     return r.ok ? leerTextoLimitado(r) : null;
   };
   try {
-    // 1) API JSON de Luma: la página HTML responde 429 a las IPs de servidores
-    //    (Cloudflare, GitHub Actions), pero esta API no.
     const slug = new URL(enlace).pathname.split('/').filter(Boolean)[0];
     try {
       const texto = await pedir(`https://api2.luma.com/url?url=${encodeURIComponent(slug)}`, 'application/json');
       const d = texto ? JSON.parse(texto) : null;
-      if (d?.kind === 'calendar') return null;
-      const id = d?.kind === 'event' ? d?.data?.event?.calendar_api_id : null;
-      if (/^cal-[\w]+$/.test(id || '')) return urlIcs(id);
+      const cal = d?.kind === 'calendar' ? d?.data?.calendar : d?.kind === 'event' ? d?.data?.calendar : null;
+      const id = d?.kind === 'calendar' ? cal?.api_id : d?.data?.event?.calendar_api_id;
+      if ((d?.kind === 'calendar' || d?.kind === 'event') && /^cal-[\w]+$/.test(id || '')) {
+        return { feed: urlIcs(id), calendario: cal?.name || null, tipo: d.kind === 'event' ? 'evento' : 'calendario' };
+      }
     } catch {
       // se intenta con la página
     }
-    // 2) Respaldo: la página del evento incluye el id del calendario.
+    // Respaldo: la página de un evento incluye el id de su calendario.
     const html = await pedir(enlace, 'text/html');
     const m = html?.match(/"event":\{"api_id":"evt-[\w]+","calendar_api_id":"(cal-[\w]+)"/);
-    return m ? urlIcs(m[1]) : null;
+    return m ? { feed: urlIcs(m[1]), calendario: null, tipo: 'evento' } : null;
   } catch {
     return null;
   }
+}
+
+/** Aplica la resolución a una solicitud de Luma (si aún no tiene feed ICS). Devuelve true si cambió. */
+export async function aplicarFeedLuma(sol, fetchImpl = fetch) {
+  if (sol.plataforma !== 'luma' || sol.feed.startsWith('https://api2.luma.com/')) return false;
+  const r = await resolverFeedLuma(sol.feed, fetchImpl);
+  if (!r) return false;
+  sol.enlace_original = sol.feed;
+  sol.feed = r.feed;
+  sol.calendario_nombre = r.calendario;
+  sol.tipo_enlace = r.tipo;
+  return true;
 }
 
 /**

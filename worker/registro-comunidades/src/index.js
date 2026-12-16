@@ -1,4 +1,4 @@
-import { probarFeed, resolverCalendarioLuma } from './feed.js';
+import { aplicarFeedLuma, probarFeed } from './feed.js';
 import { feedYaIntegrado } from './github.js';
 import { correoConfirmacion, correoRevision, enviarCorreo } from './mail.js';
 import { handleRevisarGet, handleRevisarPost } from './revisar.js';
@@ -80,14 +80,8 @@ export async function handleRegistrar(request, env, fetchImpl = fetch) {
   if (!validacion.ok) return json({ error: 'Revisa los datos del formulario.', errores: validacion.errores }, 422, origen);
   const datos = validacion.valor;
 
-  // Si pegaron el enlace de un evento de Luma, usamos el calendario al que pertenece.
-  if (datos.plataforma === 'luma' && !datos.feed.startsWith('https://api2.luma.com/')) {
-    const ics = await resolverCalendarioLuma(datos.feed, fetchImpl);
-    if (ics) {
-      datos.enlace_original = datos.feed;
-      datos.feed = ics;
-    }
-  }
+  // Luma: se guarda el feed iCal real (del calendario, o el del evento pegado).
+  await aplicarFeedLuma(datos, fetchImpl);
 
   const clave = claveFeed(datos.feed);
   if ((await feedReservado(env, clave)) || (await feedYaIntegrado(env, datos.feed, fetchImpl))) {

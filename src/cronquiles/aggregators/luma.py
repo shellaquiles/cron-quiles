@@ -103,6 +103,32 @@ class LumaAggregator(GenericICSAggregator):
 
         return None
 
+    def _resolver_por_api(self, url: str) -> Optional[str]:
+        """
+        Devuelve la URL ICS del calendario de un enlace de Luma (calendario o
+        evento) usando api2.luma.com/url, o None si no se puede resolver.
+        """
+        try:
+            slug = [p for p in urlparse(url).path.split("/") if p][0]
+            r = self.session.get(
+                "https://api2.luma.com/url", params={"url": slug}, timeout=self.timeout
+            )
+            if r.status_code != 200:
+                return None
+            d = r.json() or {}
+            datos = d.get("data") or {}
+            if d.get("kind") == "calendar":
+                cal_id = (datos.get("calendar") or {}).get("api_id")
+            elif d.get("kind") == "event":
+                cal_id = (datos.get("event") or {}).get("calendar_api_id")
+            else:
+                return None
+            if cal_id and re.fullmatch(r"cal-\w+", cal_id):
+                return f"https://api2.luma.com/ics/get?entity=calendar&id={cal_id}"
+        except Exception as e:
+            logger.debug(f"API de Luma no resolvió {url}: {e}")
+        return None
+
     def _convert_luma_url_to_ics(self, url: str) -> str:
         """
         Convierte URLs de luma.com/calendar-name a formato API ICS.
@@ -123,7 +149,15 @@ class LumaAggregator(GenericICSAggregator):
                 )
                 return cached_api_url
 
-            # 2. Cache miss: obtener del HTML
+            # 2. API JSON de Luma: la página HTML responde 429 a las IPs de
+            #    servidores (GitHub Actions), pero esta API no.
+            ics_url = self._resolver_por_api(url)
+            if ics_url:
+                conversion_cache[url] = ics_url
+                logger.info(f"Convertido por API a ICS URL: {ics_url}")
+                return ics_url
+
+            # 3. Respaldo: obtener del HTML
             for attempt in range(self.max_retries):
                 try:
                     logger.info(
