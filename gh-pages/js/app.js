@@ -9,6 +9,7 @@ import { Storage } from './services/Storage.js';
 import { Calendar } from './ui/Calendar.js';
 import { CommunityList } from './ui/CommunityList.js';
 import { Header } from './ui/Header.js';
+import { RegistroForm } from './ui/RegistroForm.js';
 import { Terminal } from './ui/Terminal.js';
 
 function getPage() {
@@ -26,6 +27,7 @@ class App {
         this.terminal = new Terminal();
         this.calendar = document.getElementById('calendar-container') ? new Calendar('calendar-container') : null;
         this.communityList = document.getElementById('communities-grid') ? new CommunityList('communities-grid') : null;
+        this.registro = document.getElementById('registro-form') ? new RegistroForm('registro-form') : null;
 
         this.init();
     }
@@ -268,7 +270,7 @@ class App {
         // Tomar hasta 50 eventos para el rich snippet
         const relevant = events.slice(0, 50).map((e, index) => {
             const isOnline = !e.location || e.online === true || (e.location && e.location.toLowerCase().includes('online'));
-            const mainUrl = e.url || (e.sources && e.sources[0]?.url) || 'https://shellaquiles.github.io/cron-quiles/';
+            const mainUrl = e.url || (e.sources && e.sources[0]?.url) || 'https://cronquiles.shellaquiles.org/';
             
             const eventSchema = {
                 "@type": "Event",

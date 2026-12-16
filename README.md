@@ -6,12 +6,12 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Deployment](https://img.shields.io/badge/Deploy-GitHub%20Pages-2ea44f?logo=github)](https://shellaquiles.github.io/cron-quiles/)
+[![Deployment](https://img.shields.io/badge/Deploy-GitHub%20Pages-2ea44f?logo=github)](https://cronquiles.shellaquiles.org/)
 
 [![Buy Me A Coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=☕&slug=pixelead0&button_colour=FFDD00&font_colour=000000&font_family=Inter&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/pixelead0)
 
 > [!TIP]
-> **Sitio Web Oficial & Calendario en Vivo:** [https://shellaquiles.github.io/cron-quiles/](https://shellaquiles.github.io/cron-quiles/)
+> **Sitio Web Oficial & Calendario en Vivo:** [https://cronquiles.shellaquiles.org/](https://cronquiles.shellaquiles.org/)
 
 ---
 
@@ -51,7 +51,7 @@ Mantén tu agenda al día en tu cliente de calendario preferido:
 * **Google Calendar:** `+ Añadir calendario` $\rightarrow$ `Por URL` $\rightarrow$ Pega el feed `.ics`.
 * **Apple Calendar (iOS / macOS):** `Archivo` $\rightarrow$ `Nueva suscripción de calendario` $\rightarrow$ Pega la URL.
 * **Microsoft Outlook / Office 365:** `Agregar calendario` $\rightarrow$ `Suscribir desde web`.
-* Enlaces directos en: [https://shellaquiles.github.io/cron-quiles/suscribir.html](https://shellaquiles.github.io/cron-quiles/suscribir.html)
+* Enlaces directos en: [https://cronquiles.shellaquiles.org/suscribir.html](https://cronquiles.shellaquiles.org/suscribir.html)
 
 ---
 

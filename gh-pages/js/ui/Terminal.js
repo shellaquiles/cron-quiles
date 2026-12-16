@@ -338,7 +338,7 @@ export class Terminal {
         const suscribir = () => {
             console.log(`%c📅 Suscripción al Calendario`, 'color: #00ff00; font-weight: bold;');
             console.log(`%cSincroniza los eventos en tiempo real con Google Calendar, Apple Calendar u Outlook.`, 'color: #fff;');
-            console.log(`%cURL: https://shellaquiles.github.io/cron-quiles/suscribir.html`, 'color: #00ff00; text-decoration: underline;');
+            console.log(`%cURL: https://cronquiles.shellaquiles.org/suscribir.html`, 'color: #00ff00; text-decoration: underline;');
             return "Enlaces de suscripción disponibles en la web.";
         };
 

@@ -1,0 +1,29 @@
+name = "cronquiles-registro"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+
+routes = [
+  { pattern = "registro-cronquiles.shellaquiles.org", custom_domain = true }
+]
+
+[vars]
+SITE_URL = "https://cronquiles.shellaquiles.org"
+BASE_URL = "https://registro-cronquiles.shellaquiles.org"
+# Orígenes autorizados a enviar el formulario (separados por coma).
+ALLOWED_ORIGINS = "https://cronquiles.shellaquiles.org,https://shellaquiles.github.io"
+MAIL_FROM = "Cron-Quiles <cronquiles@shellaquiles.org>"
+MAIL_TO = "cronquiles@shellaquiles.org"
+GITHUB_REPO = "shellaquiles/cron-quiles"
+GITHUB_BASE_BRANCH = "main"
+
+# Namespace de KV: CRONQUILES_kv (el código lo usa con el binding REGISTRO_KV).
+[[kv_namespaces]]
+binding = "REGISTRO_KV"
+id = "fb3edfa6c96e4e76a126d08ced83d9c2"  # namespace CRONQUILES_kv
+
+# Secretos requeridos (wrangler secret put <NOMBRE>):
+# - RESEND_API_KEY
+# - SIGNING_SECRET            (firma de los enlaces de revisión)
+# - SIGNING_SECRET_PREVIOUS   (opcional, para rotar sin invalidar enlaces)
+# - TURNSTILE_SECRET          (Cloudflare Turnstile, verificación del formulario)
+# - GITHUB_TOKEN              (fine-grained, solo el repo: Contents RW + Pull requests RW)

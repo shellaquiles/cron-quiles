@@ -1280,6 +1280,25 @@ kbd {
     }
 }
 
+/* ===== Formulario de registro de comunidades ===== */
+.registro-form { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.registro-titulo { font-size: 1rem; margin: 0 0 0.75rem; }
+.registro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 1rem; }
+.registro-ancho { grid-column: 1 / -1; }
+.registro-campo { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8rem; color: var(--text-muted); }
+.registro-campo input, .registro-campo textarea {
+    font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg-subtle);
+    border: 1px solid var(--border); padding: 0.55rem 0.65rem; border-radius: 0;
+}
+.registro-campo input:focus, .registro-campo textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.registro-error, .registro-estado-error { color: #ef4444; font-size: 0.78rem; min-height: 1em; }
+.registro-check { display: flex; gap: 0.5rem; align-items: flex-start; margin-top: 1rem; font-size: 0.85rem; color: var(--text); }
+.registro-trampa { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.registro-turnstile { margin-top: 0.75rem; }
+.registro-estado { margin-top: 0.75rem; font-size: 0.85rem; }
+.registro-nota { margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); }
+@media (max-width: 640px) { .registro-grid { grid-template-columns: 1fr; } }
+
 @media (max-width: 640px) {
     .filter-row {
         grid-template-columns: 1fr;

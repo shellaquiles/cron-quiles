@@ -47,6 +47,7 @@ cron-quiles/
 │
 ├── config/                          # Archivos de configuración
 │   ├── feeds.yaml                  # Configuración de feeds (YAML)
+│   ├── feeds_inactive.yaml         # Feeds archivados por inactividad
 │   ├── list_icals.txt              # Lista alternativa de feeds (texto)
 │   └── manual_events.json          # Eventos agregados manualmente
 │
@@ -57,7 +58,8 @@ cron-quiles/
 │   ├── scan_feeds_and_cache.py     # Escaneo de feeds y cacheo de ubicaciones
 │   ├── scrape_meetup_history.py    # Scraper de eventos históricos de Meetup
 │   ├── sort_history.py             # Ordenamiento cronológico del historial
-│   └── update_communities_status.py # Actualización de estados de comunidades
+│   ├── update_communities_status.py # Actualización de estados de comunidades
+│   └── prune_inactive_communities.py # Archiva feeds inactivos (conserva history.json)
 │
 ├── docs/                            # Documentación adicional
 │   ├── AGENTS.md                   # Especificaciones del proyecto
@@ -69,6 +71,9 @@ cron-quiles/
 ├── main.py                          # Punto de entrada CLI (raíz)
 ├── requirements.txt                # Dependencias Python
 ├── pyproject.toml                   # Configuración del proyecto (PEP 518)
+│
+├── worker/
+│   └── registro-comunidades/        # Worker de Cloudflare: registro de comunidades (ver docs/REGISTRO_COMUNIDADES.md)
 │
 ├── gh-pages/                        # Archivos para GitHub Pages
 │   ├── css/                        # Estilos CSS
