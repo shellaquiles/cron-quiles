@@ -1,7 +1,7 @@
 {
   "version": "2.0.2",
-  "generated_at": "2026-12-16T02:45:32.397191+00:00",
-  "total_events": 672,
+  "generated_at": "2026-12-16T08:16:59.879291+00:00",
+  "total_events": 673,
   "city": "Online",
   "communities": [
     {
@@ -120,8 +120,13 @@
     },
     {
       "name": "Sudo FCiencias",
-      "description": "Sudo FCiencias (UNAM Facultad de Ciencias). Eventos sobre bases de datos, programación y tech (Ciudad de México).",
+      "description": "Sudo FCiencias es una comunidad estudiantil de la Facultad de Ciencias de la UNAM. En Sudo buscamos acercar el conocimiento tecnológico a todxs sin importar el nivel que tengas. No somos expertxs, somos Sudo.",
       "links": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/sudo_fciencias_2026",
+          "label": "Luma"
+        },
         {
           "platform": "luma",
           "url": "https://luma.com/e17fbtoo",
@@ -3220,7 +3225,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -3385,7 +3390,7 @@
         "devops",
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -10594,7 +10599,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -14676,7 +14681,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -15536,7 +15541,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -19228,7 +19233,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -20049,6 +20054,35 @@
       "hash_key": "kolkata claude build day_2027-01-16T04:00:00+00:00"
     },
     {
+      "title": "Rust-AICollective|Make AI Deliver (w/ The AI Collective)|Online",
+      "description": "Get up-to-date information at: https://luma.com/aic-ab-1-20\n\nHosted by The AI Collective & 4 others",
+      "url": "https://luma.com/aic-ab-1-20",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/aic-ab-1-20",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-cV6f6PCO4rMkBN4",
+      "online": true,
+      "organizer": "Rust-AICollective",
+      "dtstart": "2027-01-20T15:00:00+00:00",
+      "dtend": "2027-01-20T16:30:00+00:00",
+      "tags": [
+        "ai"
+      ],
+      "source": "https://luma.com/rust-ios-ai",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-cV6f6PCO4rMkBN4",
+      "hash_key": "make ai deliver w the ai collective_2027-01-20T14:00:00+00:00"
+    },
+    {
       "title": "Kong Mexico City|Crossing the Divide: How Agents Authenticate Beyond the Enterprise|Online",
       "description": "Kong/MEXICO-CITY\nInside the enterprise, agent authentication is a problem you can manage. You own the identity provider, the tokens, and the policy. But agents need to perform tasks beyond your organizations’ borders - opening tickets in a partner’s system, querying a customer’s API, or handing off a task to another company’s agent. Now there are many identity providers, many definitions of trust, and a user whose identity has to survive the trip between them.\nAgents make this crossing harder than it was for traditional applications. They act on behalf of users, run unattended, chain calls across tools, and decide at runtime which systems to reach. The usual shortcuts: shared API keys, multiple service accounts - are neither secure nor scalable enough to be deployed reliably.\nUnfortunately, our industry is still catching up, and there is no one-size-fits all solution. Instead we have multiple solutions - OBO token exchange, ID-JAG, token vaulting, and emerging standards like identity chaining and transaction tokens. How do each of these work, what are the trade-offs, when are each a good fit, and how can we keep this complexity away from developers?\nIn this webinar we’ll walk through these different strategies giving practical grounded examples of each, including how and when to apply them.\n**What you’ll learn:**\n\n* Why agents break the trust assumptions that held for human users and traditional service-to-service traffic\n* How OBO, ID-JAG, identity chaining, and token vaulting work, and what each one assumes about the other side\n* How to pick the right pattern based on who controls the identity provider, the authorization server, and the target API\n* What an AI gateway does in each pattern, from token exchange to credential injection and refresh\n* How to carry user context, attenuate privileges, and keep an auditable delegation chain across organizational boundaries",
       "url": "https://www.meetup.com/kong-mexico-city/events/317835079/",
@@ -20447,7 +20481,7 @@
       "dtstart": null,
       "dtend": null,
       "tags": [],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
