@@ -1,13 +1,5 @@
 feeds:
   # -----------------------------------
-- url: https://www.meetup.com/330ohms/events/ical
-  name: 330ohms
-  description: Comunidad enfocada en hardware, electrónica e Internet de las Cosas (IoT).
-  # -----------------------------------
-- url: https://www.meetup.com/agilility-talks/events/ical
-  name: Agility Talks
-  description: Espacio para compartir conocimientos sobre metodologías ágiles, Scrum, Kanban y transformación digital.
-  # -----------------------------------
 - url: https://www.meetup.com/ai-cdmx/events/ical
   name: AI/IA CDMX
   description: Canal de Meetup de la comunidad de IA en Ciudad de México.
@@ -20,18 +12,6 @@ feeds:
   name: Ajolotes en la Nube
   description: Grupo dedicado a Cloud Computing y arquitecturas modernas en la nube.
   # -----------------------------------
-- url: https://www.meetup.com/apache-spark-mexicocity/events/ical
-  name: Apache Spark Mexico City
-  description: Grupo dedicado a Apache Spark y el ecosistema de procesamiento de Big Data.
-  # -----------------------------------
-- url: https://www.meetup.com/aws-cdmx/events/ical
-  name: AWS Ajolotes Ciudad de México
-  description: User Group oficial de AWS en CDMX. Eventos sobre servicios en la nube de Amazon.
-  # -----------------------------------
-- url: https://www.meetup.com/amazon-web-services-jalisco/events/ical
-  name: AWS User Group Jalisco
-  description: Comunidad de usuarios de AWS en Guadalajara. Eventos sobre servicios en la nube de Amazon.
-  # -----------------------------------
 - url: https://api2.luma.com/ics/get?entity=calendar&id=cal-gKhhS6fDDrX3mqz
   name: Claude Users Group
   description: ""
@@ -39,34 +19,6 @@ feeds:
 - url: https://luma.com/nc2fac44
   name: CHIDAS TECH
   description: Comunidad tech. Eventos sobre redes, infraestructura y desarrollo (ej. Networking 101, Fundamentos de Redes).
-  # -----------------------------------
-- url: https://www.meetup.com/big-data-developers-in-mexico-city/events/ical
-  name: Data, Cloud and AI in Mexico City
-  description: IBM sponsored Meetup group geared towards developers, data scientists, data engineers, and ALL Big Data, Cloud and AI enthusiasts.
-  # -----------------------------------
-- url: https://www.meetup.com/devops-workshop/events/ical
-  name: DevOps Workshop
-  description: Aprende cómo aplicar diferentes tecnologías para construir un producto. En este grupo vas a mejorar tu conocimiento de diferentes sistemas operativos.
-  # -----------------------------------
-- url: https://www.meetup.com/digitaloceanmex/events/ical
-  name: DigitalOcean México City
-  description: Meet software developers of all skill levels to share resources, learn, and form discussions around cloud and devops topics.
-  # -----------------------------------
-- url: https://www.meetup.com/elixir-mexico-city/events/ical
-  name: Elixir Mexico City
-  description: Comunidad enfocada en el lenguaje de programación Elixir y el framework Phoenix.
-  # -----------------------------------
-- url: https://www.meetup.com/embajadoras-cloud/events/ical
-  name: Embajadoras Cloud
-  description: Comunidad dedicada a impulsar a mujeres hispanohablantes en cloud computing. Enfocada en AWS, aprendizaje colaborativo y desarrollo profesional.
-  # -----------------------------------
-- url: https://www.eventbrite.com.mx/o/epam-27283356907
-  name: EPAM
-  description: EPAM Tech Talks Mexico City
-  # -----------------------------------
-- url: https://www.meetup.com/eventloop/events/ical
-  name: Eventloop
-  description: La comunidad de JavaScript de la Ciudad de México es una organización sin fines de lucro con el objetivo de elevar la competitividad técnica de la ciudad.
   # -----------------------------------
 - url: https://luma.com/eofagheq
   name: FinTech México
@@ -76,10 +28,6 @@ feeds:
   name: FinTech México
   description: Comunidad FinTech México. FinTech México Week, Fuckup Nights y eventos de la comunidad (Ciudad de México).
   # -----------------------------------
-- url: https://www.meetup.com/flutter-mexico-city/events/ical
-  name: Flutter Mexico City
-  description: Desarrollo multiplataforma con Flutter. Charlas técnicas y talleres.
-  # -----------------------------------
 - url: https://luma.com/FFMexico2026
   name: Founder Friends Mexico
   description: Comunidad de founders en México por Hustle Fund. Conexión, historias y networking (Ciudad de México).
@@ -88,61 +36,13 @@ feeds:
   name: Fvckup Nights
   description: Gestión del Fracaso para la productividad e innovación. Solo eventos en México (filtrado por país en el pipeline).
   # -----------------------------------
-- url: https://www.meetup.com/gittogether-cdmx/events/ical
-  name: GitTogether CDMX
-  description: GitHub GitTogether CDMX es un evento mensual creado por desarrolladores para desarrolladores para aprender acerca de GitHub y Open Source.
-  # -----------------------------------
-- url: https://www.meetup.com/gittogether-latam/events/ical
-  name: GitTogether LATAM
-  description: Comunidad latinoamericana de GitHub. Open Source y colaboración.
-  # -----------------------------------
-- url: https://www.meetup.com/globalaicdmx/events/ical
-  name: Global AI CDMX
-  description: Capítulo local de la Global AI Community. Enfoque en Microsoft AI y tecnologías Azure.
-  # -----------------------------------
-- url: https://www.eventbrite.com/o/global-startup-ecosystem-26000946435
-  name: Global Startup Ecosystem
-  description: Digital career accelerator and community.
-  # -----------------------------------
-- url: https://www.meetup.com/grupo-de-meetup-de-linux-en-ciudad-de-mexico/events/ical
-  name: GNU / SysAdmin Linux en Ciudad de México
-  description: Comunidad de Sysadmins que se dedican a dar soporte con Software Libre.
-  # -----------------------------------
-- url: https://www.meetup.com/gophersmx/events/ical
-  name: Gophers MX
-  description: Comunidad de desarrolladores del lenguaje Go en México.
-  # -----------------------------------
-- url: https://www.meetup.com/guadalajara-kafka/events/ical
-  name: Guadalajara Apache Kafka Meetup
-  description: Guadalajara Apache Kafka Meetup
-  # -----------------------------------
-- url: https://www.eventbrite.com.mx/o/hackgdl-72541932683
-  name: HackGDL
-  description: Comunidad de tecnología e innovación en Guadalajara.
-  # -----------------------------------
-- url: https://www.meetup.com/hackrobotsmx/events/ical
-  name: HackrobotsMX
-  description: HackrobotsMX es la primera y única comunidad en América sin fines de lucro dedicada a la formación y capacitación en robótica.
-  # -----------------------------------
 - url: https://www.meetup.com/html5-ciudad-de-mexico/events/ical
   name: HTML5 CDMX
   description: Desarrollo web, estándares W3C y tecnologías de frontend.
   # -----------------------------------
-- url: https://www.meetup.com/j4guanatos/events/ical
-  name: j4Guanatos
-  description: Comunidad de Java en Guadalajara. Eventos sobre Java y tecnologías relacionadas.
-  # -----------------------------------
 - url: https://www.meetup.com/kong-mexico-city/events/ical
   name: Kong Mexico City
   description: Eventos sobre APIs, Microservicios, Service Mesh e Insomnia.
-  # -----------------------------------
-- url: https://www.meetup.com/meetup-de-network-orquestrators-creating-unicorns/events/ical
-  name: Meetup de Network Orquestrators, Creating Unicorns
-  description: En este grupo estamos intentando construir empresas Unicornio. Queremos contactar con startuperos interesados en intercambiar ideas y contactos.
-  # -----------------------------------
-- url: https://www.meetup.com/meetup-mexico/events/ical
-  name: Meetup México
-  description: Comunidad general de usuarios y organizadores de Meetup en México.
   # -----------------------------------
 - url: https://luma.com/qhszdqs3
   name: Management In Tech
@@ -152,45 +52,13 @@ feeds:
   name: MexAI - Comunidad de IA
   description: Comunidad de IA en Guadalajara. Eventos sobre Inteligencia Artificial.
   # -----------------------------------
-- url: https://www.meetup.com/mexico-kafka/events/ical
-  name: Mexico City Apache Kafka Meetup
-  description: Mexico City Apache Kafka Meetup
-  # -----------------------------------
 - url: https://api2.luma.com/ics/get?entity=calendar&id=cal-jWh40NRx2vB56Tu
   name: Mexico Tech Week
   description: Calendario oficial de Mexico Tech Week 2025.
   # -----------------------------------
-- url: https://www.eventbrite.com/e/mujeres-en-tech-ciudad-de-mexico-outgeekwomen-tickets-1354031136579?aff=ebdsoporgprofile
-  name: Mujeres en Tech CDMX
-  description: OutGeekWomen networking event.
-  # -----------------------------------
 - url: https://luma.com/mobil3
   name: Mobil3
   description: Canal de Luma de la comunidad de Mobil3.
-  # -----------------------------------
-- url: https://www.meetup.com/mexico-city-docker-friends/events/ical
-  name: México City Docker friends
-  description: Learn, Collaborate & Dockerize! Meet other developers and ops engineers in your community that are using and learning about Docker.
-  # -----------------------------------
-- url: https://www.meetup.com/notrustsec/events/ical
-  name: NoTrustSec
-  description: Ciberseguridad, hacking ético y seguridad ofensiva/defensiva.
-  # -----------------------------------
-- url: https://www.meetup.com/odoo-community-days-america-latina/events/ical
-  name: Odoo Latinoamérica
-  description: Comunidad del ERP Open Source Odoo en América Latina.
-  # -----------------------------------
-- url: https://www.meetup.com/openinfrastructurecdmx/events/ical
-  name: Open Infra CDMX
-  description: Infraestructura abierta, OpenStack y tecnologías de cloud open source.
-  # -----------------------------------
-- url: https://www.meetup.com/php-the-right-way/events/ical
-  name: PHP Mexico
-  description: ¡Hacemos la web! PHP es el lenguaje más usado de la web, en este grupo podrás encontrar el siguiente nivel en tu carrera como programador PHP.
-  # -----------------------------------
-- url: https://www.meetup.com/postgresql-mexico/events/ical
-  name: PostgreSQL México
-  description: Usuarios y administradores de bases de datos PostgreSQL.
   # -----------------------------------
 - url: https://www.meetup.com/product-management-society-cdmx-chapter/events/ical
   name: Product Management Society | CDMX Chapter
@@ -208,10 +76,6 @@ feeds:
   name: Python CDMX
   description: Comunidad de entusiastas de Python en México. Charlas, talleres y networking para todos los niveles.
   # -----------------------------------
-- url: https://www.meetup.com/grupo-de-python-en-puebla/events/ical
-  name: Python Puebla
-  description: Comunidad de Python en el estado de Puebla. Charlas y talleres.
-  # -----------------------------------
 - url: https://reuniones.pythonistas-gdl.org/events/1/pythonistas-gdl
   name: Pythonistas GDL
   description: Comunidad de entusiastas de Python en Guadalajara. Reuniones mensuales, charlas técnicas y networking.
@@ -219,14 +83,6 @@ feeds:
 - url: https://www.meetup.com/pythonista/events/ical
   name: Pythonista
   description: Una de las comunidades de Python más grandes y activas de México. Charlas y talleres para todos los niveles.
-  # -----------------------------------
-- url: https://www.meetup.com/red-hat-user-group-mexico/events/ical
-  name: Red Hat User Group
-  description: Tecnologías Red Hat, Linux Enterprise y OpenShift.
-  # -----------------------------------
-- url: https://www.eventbrite.com/o/richard-kasperowski-4717258269
-  name: Richard Kasperowski
-  description: High-performance teams and Agile protocols.
   # -----------------------------------
 - url: https://www.meetup.com/rust-mx/events/ical
   name: Rust MX
@@ -236,10 +92,6 @@ feeds:
   name: Rust-AICollective
   description: Comunidad de Rust y AI en Ciudad de México. Eventos sobre desarrollo en Rust, inteligencia artificial y desafíos técnicos.
   # -----------------------------------
-- url: https://www.meetup.com/scala-and-functional-programming-cdmx-and-remote/events/ical
-  name: Scala & FP CDMX
-  description: Programación funcional y lenguaje Scala.
-  # -----------------------------------
 - url: https://luma.com/sudo_fciencias_2026
   name: Sudo FCiencias
   description: Sudo FCiencias es una comunidad estudiantil de la Facultad de Ciencias de la UNAM. En Sudo buscamos acercar el conocimiento tecnológico a todxs sin importar el nivel que tengas. No somos expertxs, somos Sudo.
@@ -247,18 +99,6 @@ feeds:
 - url: https://luma.com/e17fbtoo
   name: Sudo FCiencias
   description: Sudo FCiencias (UNAM Facultad de Ciencias). Eventos sobre bases de datos, programación y tech (Ciudad de México).
-  # -----------------------------------
-- url: https://www.meetup.com/sysarmy-mexico/events/ical
-  name: Sysarmy México
-  description: Hola, somos el capitulo oficial de Sysarmy en México. Una comunidad de sistemas enfocada a reunir a todos los profesionales del sector.
-  # -----------------------------------
-- url: https://www.meetup.com/thedatapub/events/ical
-  name: The Data Pub
-  description: Punto de encuentro para amantes de los datos, ciencia de datos y visualización.
-  # -----------------------------------
-- url: https://www.meetup.com/the-dojo-mx/events/ical
-  name: The Dojo MX
-  description: Aprende y desarrolla habilidades de manos de los mejores desarrolladores de México. Talleres presenciales o en línea.
   # -----------------------------------
 - url: https://luma.com/lkn7cfxz
   name: This Week in Fintech
@@ -271,10 +111,6 @@ feeds:
 - url: https://luma.com/fdg8riz2
   name: v0 Prompt to Production Mexico City
   description: Evento oficial de v0 (Vercel) en México. AI builders, hackathon global. Hosted by aibuilders.mx (Ciudad de México).
-  # -----------------------------------
-- url: https://www.meetup.com/cdmx-vim-meetup/events/ical
-  name: Vim CDMX
-  description: Nuestro objetivo es atraer a usuarios noveles y expertos en Vim para aprender el arte de la edición modal, mejorar, o compartir flujos de trabajo.
   # -----------------------------------
 - url: https://www.meetup.com/awsugmixtli/events/ical
   name: AWS User Group Mixtli
@@ -300,10 +136,6 @@ feeds:
   name: Frutero Club
   description: Comunidad y plataforma enfocada en formar, conectar y activar talento tecnológico en América Latina. Eventos de builders, Web3 y desarrollo.
   # -----------------------------------
-- url: https://www.meetup.com/rladies-cdmx/events/ical
-  name: R-Ladies CDMX
-  description: Comunidad de R-Ladies en Ciudad de México. Eventos sobre programación en R, ciencia de datos y estadística para mujeres y personas de género diverso.
-  # -----------------------------------
 - url: https://api2.luma.com/ics/get?entity=calendar&id=cal-KqGqtx1zbUKDXTy
   name: Talavera Valley
   description: Comunidad que está construyendo el ecosistema de startups más ambicioso y robusto de la región de Puebla. Eventos para startups, talento emergente y capital.
@@ -315,53 +147,17 @@ feeds:
   name: GDG CDMX
   description: Google Developer Group CDMX. Eventos sobre tecnologías de Google y desarrollo en general.
   # -----------------------------------
-- url: https://gdg.community.dev/gdg-cancun/
-  name: GDG Cancún
-  description: "Disclaimer: GDG Cancún is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation. To learn more about the GDG program, visit https://developers.google.com/community/gdg/"
-  # -----------------------------------
 - url: https://gdg.community.dev/gdg-cloud-mexico-city/
   name: GDG Cloud Mexico City
   description: Google Developer Group CloudMX. Eventos sobre tecnologías de Google Cloud y desarrollo en la nube.
-  # -----------------------------------
-- url: https://gdg.community.dev/gdg-guadalajara/
-  name: GDG Guadalajara
-  description: GDG Guadalajara es una comunidad abierta de entusiastas y profesionales de la tecnología apasionados por el aprendizaje colaborativo. Como parte de la red global de Google Developer Groups, nuestro objetivo es conectar a desarrolladores locales para compartir conocimientos sobre el ecosistema de Google y las tendencias tecnológicas más actuales (AI, Cloud, Mobile, Web). Fomentamos un espacio inclusivo donde la innovación y el crecimiento profesional se impulsan a través de talleres, charlas y eventos de gran escala como el DevFest.
-  # -----------------------------------
-- url: https://gdg.community.dev/gdg-hermosillo/
-  name: GDG Hermosillo
-  description: "Disclaimer: GDG Hermosillo is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation. To learn more about the GDG program, visit https://developers.google.com/community/gdg "
   # -----------------------------------
 - url: https://gdg.community.dev/gdg-heroica-veracruz/
   name: GDG Heroica Veracruz
   description: "GDG Veracruz is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation. To learn more about the GDG program, visit https://developers.google.com/community/gdg"
   # -----------------------------------
-- url: https://gdg.community.dev/gdg-ipn/
-  name: GDG IPN
-  description: "Disclaimer: GDG IPN is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation. To learn more about the GDG program, visit https://developers.google.com/community/gdg/"
-  # -----------------------------------
-- url: https://gdg.community.dev/gdg-monterrey/
-  name: GDG Monterrey
-  description: "Disclaimer: GDG Monterrey is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation. To learn more about the GDG program, visit https://developers.google.com/community/gdg"
-  # -----------------------------------
-- url: https://gdg.community.dev/gdg-orizaba/
-  name: GDG Orizaba
-  description: "Si eres estudiante, profesor o alguien que le interesa la tecnología, únete a GDG Orizaba, se parte de los eventos que haremos de manera virtual o presencial en la región de Orizaba, Veracruz.\nRegístrate dando clic en el botón de arriba: 'Join us' para unirte a la comunidad y llena el siguiente formulario que nos será de ayuda para los próximos eventos: https://forms.gle/n1UDaaDWq42MeBXV8\nSíguenos en redes sociales: https://beacons.ai/gdgorizaba\nDisclaimer: GDG Orizaba is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation. To learn more about the GDG program, visit https://developers.google.com/community/gdg"
-  # -----------------------------------
-- url: https://gdg.community.dev/gdg-queretaro/
-  name: GDG Querétaro
-  description: "GDG es la plataforma comunitaria oficial de Google for Developers que nos motiva a reunirnos en Querétaro para hablar sobre las tecnologías con las que queremos construir el futuro del Ecosistema de Software.\nGDG Querétaro es un capítulo que busca reunir talento de la ciudad para conversar sobre Desarrollo de Software, Open Source, Diseño, Crecimiento Profesional y también Tecnologías Google.\n¡Da click en ÚNASE A NOSOTROS para conocer los próximos eventos en la ciudad!"
-  # -----------------------------------
 - url: https://gdg.community.dev/gdg-san-francisco-de-campeche/
   name: GDG San Francisco de Campeche
   description: El Grupo de Desarrolladores de Google (GDG) en San Francisco de Campeche es un colectivo de entusiastas de la tecnología dedicado a fomentar el aprendizaje, la colaboración y la productividad entre los desarrolladores en Campeche y sus alrededores. Fundado en mayo de 2019, nuestra comunidad es un hervidero de innovación y creatividad tecnológica.
-  # -----------------------------------
-- url: https://gdg.community.dev/gdg-tapachula-chiapas/
-  name: GDG Tapachula Chiapas
-  description: "Creamos, Enseñamos y Compartimos.. Únete a nosotros para seguir generando comunidad.\nRegístrate dando clic en el botón de arriba: 'Join us' para unirte a la comunidad y llena el siguiente formulario que será de ayuda para próximos eventos:  https://docs.google.com/forms/d/e/1FAIpQLScOBbSBK-edOrnZ7KUuOv9iji1Ctfkp6j4Ro7MCOo13B5CVxg/viewform\nSíguenos en redes sociales: https://linkr.bio/gdgtapachula\nDisclaimer: GDG Tapachula is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation. To learn more about the GDG program, visit https://developers.google.com/community/gdg"
-  # -----------------------------------
-- url: https://gdg.community.dev/gdg-tepic/
-  name: GDG Tepic
-  description: "GDG Tepic is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation. To learn more about the GDG program, visit https://developers.google.com/community/gdg"
   # -----------------------------------
 - url: https://gdg.community.dev/gdg-tijuana/
   name: GDG Tijuana
