@@ -4,9 +4,13 @@
 cron-quiles/
 ├── .github/
 │   ├── workflows/
-│   │   ├── update-events.yml      # GitHub Actions workflow
-│   │   └── README.md               # Documentación del workflow
+│   │   ├── update-events.yml       # Pipeline + publicación en GitHub Pages (cada 6 h y en push a main)
+│   │   ├── tests.yml               # Pruebas (pytest, matriz 3.10-3.12) en PRs; check obligatorio "test"
+│   │   ├── pipeline-check.yml      # Corre el pipeline COMPLETO en PRs, sin desplegar
+│   │   └── worker-registro-tests.yml  # Pruebas del Worker de registro de comunidades
 │   ├── ISSUE_TEMPLATE/
+│   │   ├── add_feed.md             # Sugerir una comunidad con feed (alternativa al formulario)
+│   │   ├── add_manual_event.md     # Proponer un evento puntual
 │   │   ├── bug_report.md           # Template para reportar bugs
 │   │   └── feature_request.md      # Template para solicitar features
 │   ├── PULL_REQUEST_TEMPLATE.md    # Template para PRs
@@ -62,11 +66,11 @@ cron-quiles/
 │   └── prune_inactive_communities.py # Archiva feeds inactivos (conserva history.json)
 │
 ├── docs/                            # Documentación adicional
-│   ├── AGENTS.md                   # Especificaciones del proyecto
-│   ├── FLUJO.md                    # Flujo completo: pipeline + publicación (ver este doc para el flujo actual)
-│   ├── GITHUB_PAGES_SETUP.md       # Configuración de GitHub Pages
-│   ├── COMMUNITIES.md              # Lista de comunidades integradas
-│   └── PROJECT_STRUCTURE.md        # Este archivo
+│   ├── COMMUNITIES.md              # Lista de comunidades integradas (generada por tools/update_communities_status.py)
+│   ├── REGISTRO_COMUNIDADES.md     # Registro automático: formulario → Worker → PR (y puesta en marcha)
+│   ├── DEPURACION_COMUNIDADES.md   # Cómo se archivan los feeds inactivos sin perder el historial
+│   ├── MANUAL_EVENTS.md            # Especificación de config/manual_events.json
+│   └── OCGROUPS.md                 # Integración de Open Community Groups (ocgroups.dev)
 │
 ├── main.py                          # Punto de entrada CLI (raíz)
 ├── requirements.txt                # Dependencias Python
@@ -127,11 +131,11 @@ Scripts de mantenimiento y utilidad:
 
 ### `docs/`
 Documentación adicional del proyecto:
-- **`AGENTS.md`**: Especificaciones originales y requisitos del proyecto
-- **`FLUJO.md`**: Flujo completo del pipeline (entrada → agregación → salida) y actualización de la página (schedule, push, workflow)
-- **`GITHUB_PAGES_SETUP.md`**: Guía de configuración de GitHub Pages
-- **`COMMUNITIES.md`**: Lista de comunidades integradas (actualizado por el pipeline)
-- **`PROJECT_STRUCTURE.md`**: Este archivo con la estructura del proyecto
+- **`COMMUNITIES.md`**: Lista de comunidades integradas. Se regenera con `tools/update_communities_status.py` (no se edita a mano el encabezado ni el orden).
+- **`REGISTRO_COMUNIDADES.md`**: Flujo de registro automático, secretos, dominio y operación del Worker.
+- **`DEPURACION_COMUNIDADES.md`**: Criterio y uso de `tools/prune_inactive_communities.py`.
+- **`MANUAL_EVENTS.md`**: Especificación de eventos manuales.
+- **`OCGROUPS.md`**: Integración con `ocgroups.dev`.
 
 ### Raíz del Proyecto
 - **`main.py`**: Punto de entrada principal que permite ejecutar desde la raíz
@@ -144,7 +148,7 @@ Documentación adicional del proyecto:
 
 ### `.github/`
 Configuración de GitHub:
-- **`workflows/`**: Workflows de GitHub Actions
+- **`workflows/`**: Workflows de GitHub Actions (publicación, pruebas, verificación del pipeline y pruebas del Worker)
 - **`ISSUE_TEMPLATE/`**: Templates para crear issues
 - **`PULL_REQUEST_TEMPLATE.md`**: Template para pull requests
 - **`dependabot.yml`**: Configuración de Dependabot

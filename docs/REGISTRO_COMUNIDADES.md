@@ -16,6 +16,11 @@ Página de revisión (GET /revisar?id&exp&sig)
 
 Código: [`worker/registro-comunidades/`](../worker/registro-comunidades/). Formulario: `gh-pages/comunidades.html` + `gh-pages/js/ui/RegistroForm.js`.
 
+## Qué pasa después de aprobar
+1. El Worker abre un PR con la rama `registro/<nombre>-<id>` que agrega el feed a `config/feeds.yaml` y la fila a `docs/COMMUNITIES.md`.
+2. Una persona del equipo lo revisa y lo fusiona en GitHub (el PR dispara `tests.yml` y, si aplica, `pipeline-check.yml`).
+3. Al fusionar a `main`, el workflow *Update Events Calendar* corre y, si todo sale bien, publica el sitio con los eventos de la nueva comunidad. Revisa que esa ejecución termine en verde.
+
 ## Reglas de diseño
 - **El PR es público**: nunca incluye el correo ni el nombre de contacto.
 - Al resolver una solicitud se **borran los datos de contacto** del KV (el registro se conserva 90 días sin ellos).
@@ -58,6 +63,21 @@ ALLOWED_ORIGINS=http://localhost:8000
 DEV_SKIP_TURNSTILE=1
 ```
 y apunta `CONFIG.REGISTRO.API_URL` a `http://localhost:8788/registrar` temporalmente. **No** definas `DEV_SKIP_TURNSTILE` en producción.
+
+## Copia oculta (BCC)
+Para que otras personas reciban copia de **todos** los correos del flujo (aviso de revisión, confirmación, aprobación y rechazo), guarda `MAIL_BCC` como **secreto** (no en `wrangler.toml`, porque el repositorio es público y las direcciones quedarían expuestas):
+
+```bash
+cd worker/registro-comunidades
+npx wrangler secret put MAIL_BCC   # una o varias direcciones separadas por comas
+```
+
+Un secreto se aplica sin volver a desplegar el código. Sin el secreto, no se envía copia. Para quitarlo: `npx wrangler secret delete MAIL_BCC`. Si una dirección coincide con el destinatario principal de ese correo, se omite.
+
+## Si el correo o el PR no llegan
+- `GET /salud` debe responder `{"ok":true}`; si no, el Worker no está desplegado en `registro-cronquiles.shellaquiles.org`.
+- Los secretos requeridos se listan con `npx wrangler secret list` (solo muestra nombres).
+- El dominio del Worker debe ser de **un solo nivel** bajo `shellaquiles.org` (`registro-cronquiles…`): un nombre de dos niveles (`registro.cronquiles…`) no lo cubre el certificado gratuito `*.shellaquiles.org` y falla el TLS.
 
 ## Operación
 - Revisar una solicitud: abrir el enlace del correo. Si caducó, la persona puede volver a registrarse tras 30 días (o puedes borrar la clave `feed:<clave>` del KV).

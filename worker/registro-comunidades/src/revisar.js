@@ -8,7 +8,9 @@ const CABECERAS = {
   'content-type': 'text/html; charset=utf-8',
   'cache-control': 'no-store',
   'x-robots-tag': 'noindex, nofollow',
-  'referrer-policy': 'no-referrer',
+  // same-origin: no filtra el enlace firmado a sitios externos y permite que el
+  // navegador envíe el Origin real en el POST (con no-referrer enviaba "null").
+  'referrer-policy': 'same-origin',
   'x-frame-options': 'DENY',
   'content-security-policy':
     "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
@@ -74,9 +76,20 @@ export async function handleRevisarGet(request, env) {
   );
 }
 
-export async function handleRevisarPost(request, env, fetchImpl = fetch) {
+/**
+ * Defensa extra contra CSRF (la firma del formulario ya es la credencial).
+ * Acepta el POST si el navegador indica mismo origen: por la cabecera Origin
+ * o por Sec-Fetch-Site. Un Origin "null" solo se acepta con Sec-Fetch-Site
+ * same-origin; cualquier otro origen se rechaza.
+ */
+export function esMismoOrigen(request, env) {
   const origen = request.headers.get('Origin');
-  if (!origen || origen !== new URL(env.BASE_URL).origin) {
+  if (origen && origen !== 'null') return origen === new URL(env.BASE_URL).origin;
+  return request.headers.get('Sec-Fetch-Site') === 'same-origin';
+}
+
+export async function handleRevisarPost(request, env, fetchImpl = fetch) {
+  if (!esMismoOrigen(request, env)) {
     return pagina('Origen no permitido', '<h1>Origen no permitido</h1>', 403);
   }
   let datos;

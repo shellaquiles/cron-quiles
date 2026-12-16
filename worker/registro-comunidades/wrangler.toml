@@ -13,6 +13,8 @@ BASE_URL = "https://registro-cronquiles.shellaquiles.org"
 ALLOWED_ORIGINS = "https://cronquiles.shellaquiles.org,https://shellaquiles.github.io"
 MAIL_FROM = "Cron-Quiles <cronquiles@shellaquiles.org>"
 MAIL_TO = "cronquiles@shellaquiles.org"
+# MAIL_BCC (copia oculta) NO va aquí: el repositorio es público. Se define como secreto:
+#   npx wrangler secret put MAIL_BCC
 GITHUB_REPO = "shellaquiles/cron-quiles"
 GITHUB_BASE_BRANCH = "main"
 

@@ -13,9 +13,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), v
 
 ### Changed
 - `config/feeds.yaml`: de 100 a 49 feeds; 51 comunidades inactivas pasaron a `config/feeds_inactive.yaml`.
+- **Documentación** actualizada: `README.md`, `AI.md`, `.agents/` (arquitectura del pipeline §2.8 y §4.3, estructura, skills, prompts y workflows) y `docs/` (nuevos `REGISTRO_COMUNIDADES.md` y `DEPURACION_COMUNIDADES.md`). Se corrigieron en el README los enlaces a plantillas de issue inexistentes y en `09-project-structure.md` la lista de documentos.
 
 ### Fixed
 - **Pipeline de publicación**: `location`/`description` en `None` tumbaban `_is_online()` y `HistoryManager.merge_events`, por lo que el sitio no se publicaba desde el 13-dic.
+- `.gitignore` ignoraba el `package.json` del Worker de registro (regla `*.json`); se agregó la excepción.
 - **Aislamiento por evento**: un evento defectuoso ya no interrumpe el pipeline; se omite, se registra (`eventos_omitidos`) y se avisa al final del log y como anotación de GitHub Actions.
 - El botón "Registrar mi Comunidad" apuntaba a una plantilla de issue inexistente.
 

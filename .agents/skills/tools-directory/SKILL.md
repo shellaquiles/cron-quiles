@@ -28,4 +28,12 @@ El directorio `tools/` contiene scripts de Python de uso manual / ad-hoc para re
    Aplica un formateo estricto y orden alfabético/cronológico a `history.json` para facilitar la inspección visual en PRs o debugging.
 
 7. **`update_communities_status.py`**:
-   Pinguea las comunidades listadas para checar 404s o abandono, útil para purgar grupos inactivos.
+   Regenera `docs/COMMUNITIES.md` calculando el estado de cada comunidad a partir de `data/history.json` (🟢 activo < 12 meses, ⏸️ en pausa 12–18, 🔴 inactivo > 18) y sus estados. Lo ejecuta el pipeline al final de `main.py`.
+
+8. **`prune_inactive_communities.py`**:
+   Archiva los feeds inactivos: mueve su bloque de `config/feeds.yaml` a `config/feeds_inactive.yaml` y quita su fila de `docs/COMMUNITIES.md`, **sin tocar `data/history.json`** (verifica su hash). Por defecto solo simula.
+   ```bash
+   make tools-prune-inactive         # simulación
+   make tools-prune-inactive-apply   # aplica (opciones: ARGS="--meses 18 --meses-alta 6")
+   ```
+   Protege a los feeds de alta reciente (`--meses-alta`) o sin fecha de alta conocida. Ver `docs/DEPURACION_COMUNIDADES.md`.

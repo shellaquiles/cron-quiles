@@ -37,14 +37,15 @@ flowchart TD
 
 ### Proponer un Evento Individual
 Si organizas un meetup, hackathon, taller o conferencia puntual (presencial o virtual):
-* [x] **Vía Issue:** Abre un formulario con la plantilla **[Proponer un Evento](https://github.com/shellaquiles/cron-quiles/issues/new?template=proponer-evento.md)**.
+* [x] **Vía Issue:** Abre un formulario con la plantilla **[Agregar Evento Manual](https://github.com/shellaquiles/cron-quiles/issues/new?template=add_manual_event.md)**.
 * [ ] **Vía Pull Request:** Añade el objeto del evento en [`config/manual_events.json`](docs/MANUAL_EVENTS.md).
 
 ### Sumar tu Comunidad a la Red Abierta
 Si lideras un grupo de usuarios, capítulo local o gremio tecnológico con agenda periódica:
-* [x] **Registro Automático:** Abre un formulario en **[Registrar mi Comunidad](https://github.com/shellaquiles/cron-quiles/issues/new?template=registrar-comunidad.md)**.
-* [x] **Integración Continua:** Enlazamos tu calendario público (Meetup, Luma, Eventbrite o iCal) para sincronizar tus fechas automáticamente cada 6 horas.
-* [ ] Consulta el catálogo activo en [docs/COMMUNITIES.md](docs/COMMUNITIES.md).
+* [x] **Formulario de registro:** llena el formulario en **[cronquiles.shellaquiles.org/comunidades.html](https://cronquiles.shellaquiles.org/comunidades.html)** con el calendario público de tu grupo (Meetup, Luma, Eventbrite o `.ics`). Una persona del equipo lo revisa y, al aprobarlo, se abre un Pull Request automático con el alta. Detalles en [docs/REGISTRO_COMUNIDADES.md](docs/REGISTRO_COMUNIDADES.md).
+* [x] **Sincronización continua:** una vez integrada, tus eventos se actualizan solos cada 6 horas.
+* [ ] **Vía GitHub:** también puedes abrir un issue con la plantilla **[Agregar Nuevo Feed](https://github.com/shellaquiles/cron-quiles/issues/new?template=add_feed.md)**.
+* [ ] Consulta el catálogo activo en [docs/COMMUNITIES.md](docs/COMMUNITIES.md). Los feeds sin actividad se archivan conservando su historial ([docs/DEPURACION_COMUNIDADES.md](docs/DEPURACION_COMUNIDADES.md)).
 
 ### Suscripción a tu Calendario Personal
 Mantén tu agenda al día en tu cliente de calendario preferido:
@@ -163,6 +164,7 @@ Cuando una misma conferencia o meetup es publicado en múltiples plataformas (po
 cron-quiles/
 ├── config/
 │   ├── feeds.yaml                  # Catálogo de comunidades y feeds fuente
+│   ├── feeds_inactive.yaml         # Feeds archivados por inactividad (el historial se conserva)
 │   └── manual_events.json          # Registro de eventos manuales
 ├── src/cronquiles/
 │   ├── aggregators/                # Extractores modulares por plataforma
@@ -188,6 +190,9 @@ cron-quiles/
 │   ├── suscribir.html              # Guía de suscripción iCal / WebCal
 │   ├── robots.txt                  # Directivas de rastreo
 │   └── sitemap.xml                 # Sitemap XML oficial
+├── worker/registro-comunidades/    # Worker de Cloudflare: registro automático de comunidades
+├── tools/                          # Scripts de mantenimiento (depuración, deduplicación, cachés)
+├── docs/                           # Documentación técnica (comunidades, registro, depuración…)
 ├── tests/                          # Suite de pruebas unitarias (pytest)
 ├── Makefile                        # Tareas automatizadas de desarrollo
 └── pyproject.toml                  # Dependencias y metadatos del proyecto
@@ -227,6 +232,8 @@ make serve
 | `make run-fast` | Ejecuta el pipeline en modo rápido (omite geocoding redundante en local). |
 | `make serve` | Inicia el servidor estático local en el puerto `8042`. |
 | `make test` | Ejecuta la suite de pruebas automatizadas con `pytest`. |
+| `make worker-test` | Ejecuta las pruebas del Worker de registro (`node --test`). |
+| `make tools-prune-inactive` | Simula la depuración de comunidades inactivas (`-apply` para aplicarla). |
 | `make format` | Formatea el código con `black`. |
 | `make lint` | Ejecuta análisis estático con `flake8`. |
 | `make clean` | Elimina archivos temporales, cachés de Python y artefactos de build. |
@@ -238,6 +245,8 @@ make serve
 > [!IMPORTANT]
 > Para detalles arquitectónicos específicos y guías internas de mantenimiento:
 > - **Catálogo de Comunidades:** [`docs/COMMUNITIES.md`](docs/COMMUNITIES.md)
+> - **Registro Automático de Comunidades (Worker):** [`docs/REGISTRO_COMUNIDADES.md`](docs/REGISTRO_COMUNIDADES.md)
+> - **Depuración de Comunidades Inactivas:** [`docs/DEPURACION_COMUNIDADES.md`](docs/DEPURACION_COMUNIDADES.md)
 > - **Especificación de Eventos Manuales:** [`docs/MANUAL_EVENTS.md`](docs/MANUAL_EVENTS.md)
 > - **Integración de Open Community Groups:** [`docs/OCGROUPS.md`](docs/OCGROUPS.md)
 > - **Arquitectura del Pipeline:** [`.agents/instructions/08-pipeline-architecture.md`](.agents/instructions/08-pipeline-architecture.md)
