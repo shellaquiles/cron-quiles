@@ -205,9 +205,12 @@ const PAGINA_EVENTO_LUMA =
   '<html>..."calendar":{"access_level":"public","api_id":"cal-q1Dr6VaNzrfIPo4"},"event":{"api_id":"evt-IYzMVIxjoyu6PvC","calendar_api_id":"cal-q1Dr6VaNzrfIPo4","name":"Evento"}...</html>';
 
 /** fetch que responde distinto a la página de Luma (evento) y al ICS del calendario. */
-function fetchLuma(base, { paginaEstado = 200, pagina = PAGINA_EVENTO_LUMA } = {}) {
+function fetchLuma(base, { paginaEstado = 200, pagina = PAGINA_EVENTO_LUMA, api = null } = {}) {
   const impl = async (url, op) => {
     const u = String(url);
+    if (u.startsWith('https://api2.luma.com/url')) {
+      return api ? new Response(JSON.stringify(api), { status: 200 }) : new Response('{}', { status: 429 });
+    }
     if (u.startsWith('https://luma.com/')) return new Response(pagina, { status: paginaEstado });
     return base(url, op);
   };
@@ -240,5 +243,21 @@ test('Luma: un enlace de calendario (sin evento en la página) no se modifica', 
   const env = entorno();
   const f = fetchLuma(fetchFalso(), { pagina: '<html>calendario sin evento</html>' });
   await registrar(env, f, { ...FORMULARIO, feed_url: 'https://luma.com/ai-cdmx' });
+  assert.ok(correosEnviados(f)[0].html.includes('href="https://luma.com/ai-cdmx"'));
+});
+
+test('Luma: la API JSON resuelve el evento aunque la página responda 429 (caso real de DevBarrio)', async () => {
+  const api = { kind: 'event', data: { event: { api_id: 'evt-x', calendar_api_id: 'cal-q1Dr6VaNzrfIPo4' } } };
+  const f = fetchLuma(fetchFalso(), { paginaEstado: 429, api });
+  await registrar(entorno(), f, { ...FORMULARIO, nombre: 'DevBarrio', feed_url: 'https://luma.com/2rwctm2s' });
+  const html = correosEnviados(f)[0].html;
+  assert.ok(html.includes('id=cal-q1Dr6VaNzrfIPo4'));
+  assert.ok(html.includes('Enlace enviado'));
+});
+
+test('Luma: si la API dice que es un calendario, no se modifica', async () => {
+  const api = { kind: 'calendar', data: { calendar: { api_id: 'cal-otro' } } };
+  const f = fetchLuma(fetchFalso(), { pagina: '<html>sin evento</html>', api });
+  await registrar(entorno(), f, { ...FORMULARIO, feed_url: 'https://luma.com/ai-cdmx' });
   assert.ok(correosEnviados(f)[0].html.includes('href="https://luma.com/ai-cdmx"'));
 });
