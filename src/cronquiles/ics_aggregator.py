@@ -590,6 +590,9 @@ class ICSAggregator:
         calendar.add("X-WR-TIMEZONE", "America/Mexico_City")
 
         for event_norm in events:
+            # Un evento sin fecha de inicio no es importable en calendarios
+            if not event_norm.dtstart:
+                continue
             calendar.add_component(event_norm.to_ical_event())
 
         with open(output_file, "wb") as f:
