@@ -1,6 +1,6 @@
 {
   "version": "2.0.3",
-  "generated_at": "2026-12-16T20:36:14.025062+00:00",
+  "generated_at": "2026-12-17T03:56:01.928014+00:00",
   "total_events": 35,
   "city": "Jalisco",
   "communities": [
@@ -260,7 +260,7 @@
     },
     {
       "title": "Vive Codding Cafe|Vibe coding Café|México|Jalisco",
-      "description": "Get up-to-date information at: https://luma.com/qfsgwxrg\n\nAddress:\nHackerGarage\nGuadalajara, Jalisco\nMexico\n\nHosted by Rogelio Hernandez & Ruy",
+      "description": "Get up-to-date information at: https://luma.com/qfsgwxrg\n\nAddress:\nCheck event page for more details.\n\nHosted by Rogelio Hernandez & Ruy",
       "url": "https://luma.com/qfsgwxrg",
       "sources": [
         {
@@ -274,7 +274,9 @@
       "organizer": "Vive Codding Cafe",
       "dtstart": "2026-02-13T22:00:00+00:00",
       "dtend": "2026-02-14T02:00:00+00:00",
-      "tags": [],
+      "tags": [
+        "ai"
+      ],
       "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-W2sKbYqVIxmPXxw",
       "country": "México",
       "country_code": "MX",
