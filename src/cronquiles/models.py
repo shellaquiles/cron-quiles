@@ -2,11 +2,12 @@
 EventNormalized Model - Modelo de datos para eventos normalizados.
 """
 
+import hashlib
 import logging
 import os
 import re
 import json
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Dict, Optional, Set
 from urllib.parse import urlparse
 
@@ -1442,6 +1443,21 @@ class EventNormalized:
                     fixed_str = fix_encoding(str(value))
                     value = vText(fixed_str)
                 event.add(key, value)
+
+        # Campos que RFC 5545 exige y que Google Calendar necesita para
+        # importar: sin UID/DTSTAMP los eventos se descartan en silencio.
+        if "uid" not in event:
+            digest = hashlib.sha1(
+                f"{self.hash_key}|{self.dtstart}".encode("utf-8")
+            ).hexdigest()
+            event.add("uid", f"{digest}@cronquiles.shellaquiles.org")
+        if "dtstamp" not in event:
+            event.add("dtstamp", datetime.now(timezone.utc))
+        if "dtend" not in event and self.dtstart:
+            # Sin fin conocido: se asume una duración de 2 horas.
+            event.add("dtend", self.dtstart + timedelta(hours=2))
+        if "url" not in event and self.url:
+            event.add("url", self.url)
 
         # Agregar tags como categorías si existen
         if self.tags:
