@@ -1,7 +1,7 @@
 {
   "version": "2.0.3",
-  "generated_at": "2026-12-19T16:16:43.981605+00:00",
-  "total_events": 1462,
+  "generated_at": "2026-12-19T20:43:50.703960+00:00",
+  "total_events": 1463,
   "city": "México",
   "communities": [
     {
@@ -6596,7 +6596,7 @@
       "dtstart": "2025-09-19T22:00:00+00:00",
       "dtend": "2025-09-20T00:00:00+00:00",
       "tags": [],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "México",
       "country_code": "MX",
       "state": "Ciudad de México",
@@ -6821,7 +6821,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -7911,7 +7911,7 @@
         "devops",
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -8812,7 +8812,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "México",
       "country_code": "MX",
       "state": "Ciudad de México",
@@ -10307,7 +10307,7 @@
         "cloud",
         "python"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "México",
       "country_code": "MX",
       "state": "Ciudad de México",
@@ -11540,7 +11540,7 @@
       "dtstart": "2026-04-24T15:00:00+00:00",
       "dtend": "2026-04-24T21:00:00+00:00",
       "tags": [],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "México",
       "country_code": "MX",
       "state": "Ciudad de México",
@@ -19406,7 +19406,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -24720,7 +24720,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -25871,7 +25871,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -41277,7 +41277,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
@@ -42672,6 +42672,35 @@
       "hash_key": "sparks trust but verify w the ai collect_2027-02-04T16:00:00+00:00"
     },
     {
+      "title": "Rust-AICollective|AI Barcelona Community Virtual Gathering 2027 (w/ The AI Collective)|Online",
+      "description": "Get up-to-date information at: https://luma.com/Barcelona_Community_27\n\nHosted by The AI Collective & 4 others",
+      "url": "https://luma.com/Barcelona_Community_27",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/Barcelona_Community_27",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-GMPJKjpY1TpmEiz",
+      "online": true,
+      "organizer": "Rust-AICollective",
+      "dtstart": "2027-02-09T18:00:00+00:00",
+      "dtend": "2027-02-09T19:30:00+00:00",
+      "tags": [
+        "ai"
+      ],
+      "source": "https://luma.com/rust-ios-ai",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-GMPJKjpY1TpmEiz",
+      "hash_key": "ai barcelona community virtual gathering_2027-02-09T18:00:00+00:00"
+    },
+    {
       "title": "México City AI, Machine Learning and Computer Vision Meetup|Feb 10 - Physical AI Meetup: Robot Brains and Models|Online",
       "description": "México City AI, Machine Learning and Computer Vision Meetup\nJoin us for the Physical AI, ML and Computer Vision Meetup series focused on robotics use cases. In this session we will focus on robot brains and models.\n\n**Date, Time and Location**\n\nFeb 10, 2027\n9:00 AM - 11:00 AM PST\nOnline. **[Register for the Zoom!](https://voxel51.com/events/physical-ai-ml-and-computer-vision-meetup-robot-brains-and-models-february-10-2027)**\n\n**Robotic World Models: Cloud Versus On-Edge**\n\nCloud-hosted robotic world models can draw on substantial compute, while on-edge models promise local, low-latency inference; choosing between them depends on the reliability of their predictions. We examine this question through a from-scratch, gradient-verified reproduction of the proprioceptive Robotic World Model for ANYmal D, using recorded robot trajectories and CPU resources. Autoregressive training reproduces the model's long-horizon advantage over teacher forcing, while ensemble disagreement tracks the ordering of prediction errors but substantially underestimates their magnitude. On the released checkpoint's training episodes, disagreement is 33.4 times smaller than realized error at the method's 100-step rollout horizon, making it a useful ranking signal but not a calibrated error bar.\n\n*About the Speaker*\n\nJoyjeet Singh is an independent researcher in physics-informed machine learning and the sole author of three arXiv preprints on implicit-reasoning models, world-model reproducibility, and the planning objectives used over learned latent dynamics.\n\n**Faster Physical AI Development with CoreWeave**\n\nRobot brains are getting bigger. Vision language action models, world models and foundation policies all demand large training runs, fast experimentation and serving that keeps up with real robots. In this session, Narendra Kumar Vadapalli, Senior Specialist Field Engineer at CoreWeave, walks through how physical AI teams are building the infrastructure behind these models today. Drawing on his work helping customers design and scale AI platforms on Kubernetes, he will cover how teams organize multimodal training data, run distributed training and simulation side by side, and move models from experiment to deployment without rebuilding their stack each time. Attendees will leave with practical patterns for scaling robot learning workloads and a look at what is coming next.\n\n*About the Speaker*\n\n[Narendra Kumar Vadapalli](https://www.linkedin.com/in/narenandu/) is a Senior Specialist Field Engineer at CoreWeave, where he has helped customers design and scale AI infrastructure since 2024.\n\n**Better Lucky than Good: How to Plan Robot Data Collection for Imitation Learning Before the First Demo**\n\nRobot algorithms used to be built by teams of specialists engineering each module. Now, with imitation learning, one developer can teach a robot a skill from demonstrations, making training data the new currency in robotics. But data is expensive: DROID took 50 people a year to collect.\n\nSo which scenes should you collect? Using a low-cost SO-101 arm and Voxel51, I'll show how the right data turns a failing policy into a working one. Then I'll share a surprising result: across simulated and real robot tasks, random scene selection outperforms most structured collection strategies.\n\nI'll explain why with three simple diagnostics you can compute before recording a single demonstration, and show two stochastic modifications that let structured strategies match or beat random at the same budget.\n\n*About the Speaker*\n\n[Brent Griffin](https://www.linkedin.com/in/brent-griffin-0b6325b5/) is a Principal Machine Learning Scientist at Voxel51 specializing in low-cost ML for Physical AI. Previously, he was the Perception Lead at Agility Robotics and an assistant research scientist at the University of Michigan conducting research at the intersection of computer vision, control, and robot learning.\n\n**Building Physical AI: From Computer Vision to Embodied Intelligence**\n\nBuilding Physical AI requires bridging perception, reasoning and action in real time. This session explores how computer vision, multimodal sensor fusion, reinforcement learning and Vision-Language-Action (VLA) models integrate with robotic planning and control. Drawing on real-world engineering experience, we will examine inference latency, model generalization and the trade-offs between compute capacity (TOPS), power consumption and real-time performance on NVIDIA Jetson platforms. Attendees will gain practical insights into architecting scalable, reliable robotic systems for industrial autonomy.\n\nAbout the Speaker\n\n[Pankaj Gopi ](https://www.linkedin.com/in/pankajgopi/)is a Global Robotics - AI Leader , specializing in Physical AI, embodied intelligence and enterprise-scale industrial automation. His experience spans the delivery of $11 million automation projects, automotive R&D, warehouse automation, computer vision and strategic technology partnerships, with a vision to accelerate the Lights-Out Decade through autonomous factories and intelligent supply chains. A recipient of the Indian Achievers’ Award and CII MILCA Awards, he holds a Master of Science in Robotics from Northeastern University, Boston.",
       "url": "https://www.meetup.com/mexico-city-ai-machine-learning-and-computer-vision-meetup/events/317518805/",
@@ -43038,7 +43067,7 @@
       "dtstart": null,
       "dtend": null,
       "tags": [],
-      "source": "https://luma.com/sudo_fciencias_2026",
+      "source": "https://luma.com/e17fbtoo",
       "country": "",
       "country_code": "",
       "state": "",
