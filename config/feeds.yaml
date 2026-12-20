@@ -205,3 +205,7 @@ feeds:
 - url: https://api2.luma.com/ics/get?entity=calendar&id=cal-hMuC6LTH0UBpUtR
   name: "MOVAIRA"
   description: "Comunidad tecnológica nacida en Manzanillo, Colima, que impulsa el talento femenino a través de charlas, talleres y networking sobre inteligencia artificial, desarrollo de software, UI/UX, gestión de producto e innovación. Un espacio para aprender, crear y conectar."
+  # -----------------------------------
+- url: https://www.meetup.com/aws-sbg-at-university-of-the-isthmus-tehuantepec-campus/events/ical
+  name: "AWS Student Builder Grupo at Unistmo"
+  description: "AWS Student Builder Group UNISTMO es una comunidad estudiantil de la Universidad del Istmo enfocada en aprender e impulsar el cómputo en la nube, la IA y las tecnologías de AWS mediante talleres prácticos, charlas y proyectos colaborativos en la región del Istmo."
