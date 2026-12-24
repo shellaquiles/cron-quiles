@@ -1,6 +1,6 @@
 {
   "version": "2.0.3",
-  "generated_at": "2026-12-23T22:25:52.506838+00:00",
+  "generated_at": "2026-12-24T04:08:25.324436+00:00",
   "total_events": 438,
   "city": "México",
   "communities": [
@@ -33,11 +33,11 @@
     },
     {
       "name": "FinTech México",
-      "description": "Comunidad FinTech México. FinTech México Week, Fuckup Nights y eventos de la comunidad (Ciudad de México).",
+      "description": "Comunidad FinTech México. Eventos sobre fintech, sistemas transaccionales y escalamiento (Ciudad de México).",
       "links": [
         {
           "platform": "luma",
-          "url": "https://luma.com/02t893pf",
+          "url": "https://luma.com/eofagheq",
           "label": "Luma"
         }
       ]
@@ -83,17 +83,6 @@
       "name": "Frutero Club",
       "description": "Comunidad y plataforma enfocada en formar, conectar y activar talento tecnológico en América Latina. Eventos de builders, Web3 y desarrollo.",
       "links": []
-    },
-    {
-      "name": "Claude Community Luma",
-      "description": "Comunidad de Claude AI (Luma).",
-      "links": [
-        {
-          "platform": "luma",
-          "url": "https://luma.com/claudecommunity",
-          "label": "Luma"
-        }
-      ]
     },
     {
       "name": "Cafe Cursor Puebla",
@@ -699,7 +688,7 @@
         "ai",
         "frontend"
       ],
-      "source": "https://luma.com/02t893pf",
+      "source": "https://luma.com/eofagheq",
       "country": "México",
       "country_code": "MX",
       "state": "México",
@@ -12381,7 +12370,7 @@
       "hash_key": "cuando hablar con una ia es ms fcil que _2027-01-20T00:00:00+00:00"
     },
     {
-      "title": "Claude Community Luma|Mexico City  -  Claude for Enterprise Governance|México|México",
+      "title": "Claude Community|Mexico City  -  Claude for Enterprise Governance|México|México",
       "description": "Get up-to-date information at: https://luma.com/claude-enterprise\n\nAddress:\nMexico City, Mexico\n\nHosted by Cesar Méndez & 3 others",
       "url": "https://luma.com/claude-enterprise",
       "sources": [
@@ -12393,11 +12382,11 @@
       ],
       "location": "Mexico City, Mexico",
       "online": false,
-      "organizer": "Claude Community Luma",
+      "organizer": "Claude Community",
       "dtstart": "2027-02-13T00:00:00+00:00",
       "dtend": "2027-02-13T04:00:00+00:00",
       "tags": [],
-      "source": "https://luma.com/claudecommunity",
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-TOpA5LAFfuDeFpu",
       "country": "México",
       "country_code": "MX",
       "state": "México",

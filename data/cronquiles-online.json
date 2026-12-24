@@ -1,6 +1,6 @@
 {
   "version": "2.0.3",
-  "generated_at": "2026-12-23T22:25:52.167793+00:00",
+  "generated_at": "2026-12-24T04:08:25.087142+00:00",
   "total_events": 677,
   "city": "Online",
   "communities": [
@@ -38,11 +38,6 @@
         {
           "platform": "luma",
           "url": "https://luma.com/eofagheq",
-          "label": "Luma"
-        },
-        {
-          "platform": "luma",
-          "url": "https://luma.com/02t893pf",
           "label": "Luma"
         }
       ]
@@ -125,8 +120,13 @@
     },
     {
       "name": "Sudo FCiencias",
-      "description": "Sudo FCiencias (UNAM Facultad de Ciencias). Eventos sobre bases de datos, programación y tech (Ciudad de México).",
+      "description": "Sudo FCiencias es una comunidad estudiantil de la Facultad de Ciencias de la UNAM. En Sudo buscamos acercar el conocimiento tecnológico a todxs sin importar el nivel que tengas. No somos expertxs, somos Sudo.",
       "links": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/sudo_fciencias_2026",
+          "label": "Luma"
+        },
         {
           "platform": "luma",
           "url": "https://luma.com/e17fbtoo",
@@ -269,17 +269,6 @@
       "name": "ClawCon",
       "description": "ClawCon, surgida de la comunidad OpenClaw y su misión de otorgar poder a las personas y su soberanía sobre la IA personal, es un encuentro abierto y socialmente prioritario; no una conferencia exclusiva para desarrolladores ni una feria comercial corporativa tradicional.",
       "links": []
-    },
-    {
-      "name": "Claude Community Luma",
-      "description": "Comunidad de Claude AI (Luma).",
-      "links": [
-        {
-          "platform": "luma",
-          "url": "https://luma.com/claudecommunity",
-          "label": "Luma"
-        }
-      ]
     },
     {
       "name": "Cloud Native Mexico City",
@@ -3241,7 +3230,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -3406,7 +3395,7 @@
         "devops",
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -5181,7 +5170,7 @@
       "tags": [
         "security"
       ],
-      "source": "https://luma.com/02t893pf",
+      "source": "https://luma.com/eofagheq",
       "country": "",
       "country_code": "",
       "state": "",
@@ -5745,7 +5734,7 @@
       "dtstart": "2026-05-15T00:00:00+00:00",
       "dtend": "2026-05-15T00:50:00+00:00",
       "tags": [],
-      "source": "https://luma.com/02t893pf",
+      "source": "https://luma.com/eofagheq",
       "country": "",
       "country_code": "",
       "state": "",
@@ -10615,7 +10604,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -12004,7 +11993,7 @@
       "dtstart": "2026-08-26T22:00:00+00:00",
       "dtend": "2026-08-26T23:00:00+00:00",
       "tags": [],
-      "source": "https://luma.com/02t893pf",
+      "source": "https://luma.com/eofagheq",
       "country": "",
       "country_code": "",
       "state": "",
@@ -14697,7 +14686,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -15557,7 +15546,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -19249,7 +19238,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -20104,7 +20093,7 @@
       "hash_key": "beyond the product gtm and community in _2027-01-14T18:00:00+00:00"
     },
     {
-      "title": "Claude Community Luma|Kolkata  -  Claude Build Day|Online",
+      "title": "Claude Community|Kolkata  -  Claude Build Day|Online",
       "description": "Get up-to-date information at: https://luma.com/claude-xrjz",
       "url": "https://luma.com/claude-xrjz",
       "sources": [
@@ -20116,13 +20105,13 @@
       ],
       "location": "https://luma.com/event/evt-KNZ2rp6bFALTeAb",
       "online": true,
-      "organizer": "Claude Community Luma",
+      "organizer": "Claude Community",
       "dtstart": "2027-01-16T04:30:00+00:00",
       "dtend": "2027-01-16T11:30:00+00:00",
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/claudecommunity",
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-TOpA5LAFfuDeFpu",
       "country": "",
       "country_code": "",
       "state": "",
@@ -20623,7 +20612,7 @@
       "dtstart": null,
       "dtend": null,
       "tags": [],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
