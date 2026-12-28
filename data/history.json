@@ -450,6 +450,36 @@
     "hash_key": "ai barcelona community virtual gathering_2027-01-27T18:00:00+00:00"
   },
   {
+    "title": "Rust-AICollective|See the Future: AI Threats, Opportunities, Risks and Challenges in 2027|Online",
+    "description": "Get up-to-date information at: https://luma.com/seefutureai\n\nHosted by The AI Collective, Data Nyansa & David Asante-Darko",
+    "url": "https://luma.com/seefutureai",
+    "sources": [
+      {
+        "platform": "luma",
+        "url": "https://luma.com/seefutureai",
+        "label": "Ver en Luma"
+      }
+    ],
+    "location": "https://luma.com/event/evt-Z17kXGCnljpi7Eu",
+    "online": true,
+    "organizer": "Rust-AICollective",
+    "dtstart": "2027-01-27T16:00:00+00:00",
+    "dtend": "2027-01-27T18:00:00+00:00",
+    "tags": [
+      "ai",
+      "data"
+    ],
+    "source": "https://luma.com/rust-ios-ai",
+    "country": "",
+    "country_code": "",
+    "state": "",
+    "state_code": "",
+    "city": "",
+    "city_code": "",
+    "address": "https://luma.com/event/evt-Z17kXGCnljpi7Eu",
+    "hash_key": "see the future ai threats opportunities _2027-01-27T16:00:00+00:00"
+  },
+  {
     "title": "México City AI, Machine Learning and Computer Vision Meetup|Jan 21 - AI, ML and Computer Vision Meetup|Online",
     "description": "México City AI, Machine Learning and Computer Vision Meetup\nJoin our virtual meetup to hear talks from experts on cutting-edge topics across AI, ML, and computer vision.\n\n**Date, Time and Location**\n\nJan 21, 2027\n9:00 AM - 11:00 AM PST\nOnline. **[Register for the Zoom!](https://voxel51.com/events/ai-ml-and-computer-vision-meetup-january-21-2027)**\n\n**Verifier-Gated Generative Tutoring: When the LLM Writes Lessons but Never Decides Mastery**\n\nAdaptive tutors increasingly let LLMs both generate content and decide mastery — a risky coupling. dino.study separates those roles: models draft interactive lessons under verifier gates, while deterministic Python BKT + FSRS tracks mastery and review timing. I'll show the production architecture (Expo app + Bun API + Postgres prerequisite graphs), cost (\\~$0.04/lesson), and an honest LLM-simulated N=30/arm dry-run that is not a human peer-reviewed study.\n\nThe talk is code-forward with a live demo. Aimed at ML/CV practitioners curious about evaluation, mastery modeling, and shipping educational AI.\n\n*About the Speaker*\n\n[Animesh Alang](https://www.linkedin.com/in/animesh-alang-232713132) is a UCSC Computer Engineering junior building dino.study. He founded SlugAI, serves as President of CruzHacks, and was Cloud Track winner at NVIDIA Hack-a-Claw.\n\n**Building CAD for Machine Intelligence: The Future of AI-Driven Engineering**\n\nWhat does it take to build AI systems that can reason about geometry, design mechanical parts, and automate engineering workflows? In this talk, we introduce Quartz, a CAD system built for machine intelligence, and explore how high-performance geometry execution, reinforcement learning, and massively parallel environments enable AI agents to learn engineering through design and iteration.\n\nWe demonstrate how AI can create and modify complex assemblies while preserving editable CAD histories, and share our vision for the future of AI-driven engineering.\n\n*About the Speaker*\n\n[Debao Huang](https://www.linkedin.com/in/debao-huang/) is currently a Research Scientist at Spectral Labs, where he develops AI-native CAD systems and foundation models for automating engineering design. He obtained his Ph.D. in Electrical and Computer Engineering from The Ohio State University.\n\n**Does 70% Mean 70%? Building an Honest Tennis Win-Probability Engine**\n\nWhen a model says a tennis player has a 70% chance to win, does that player win 70% of the time? I built Tiebreak, a win-probability engine trained on about 900,000 ATP matches that layers surface-adjusted Elo, a point-by-point Markov chain and gradient boosting, updating live as a match unfolds.\n\nEarly versions looked better than they were because the same match leaked into both training and test data, and I show exactly how I caught it with a chronological, match-level split. Reliability diagrams then show where the model is calibrated and where it is overconfident.\n\nAttendees leave with a practical checklist for building and honestly evaluating any ML model that outputs probabilities.\n\n*About the Speaker*\n\n[Krrish Ghindani](https://www.linkedin.com/in/krrishghindani/) is a Data Science junior at the University of San Francisco on a full merit scholarship and leads USF's Data Science team at national competitions (1st place).\n\n**Can an Open-Weight Model Power a Physical AI Agent? Serving Gemma 4 on Google TPUs with Voxel51**\n\nIn this session, we'll deploy Google's Gemma 4 on Cloud TPUs using vLLM-TorchTPU and connect it to the Voxel51 Agent. Through a live demo and inference benchmarks, we'll explore how open-weight models can support Physical AI workflows, examining latency, throughput, and the infrastructure tradeoffs behind building reliable AI agents.\n\n*About the Speaker*\n\n[Adonai Vera](https://www.linkedin.com/in/adonai-vera/) is a Machine Learning Engineer and DevRel at Voxel51 with over 7 years of experience building computer vision and machine learning models using TensorFlow, Docker, and OpenCV.",
     "url": "https://www.meetup.com/mexico-city-ai-machine-learning-and-computer-vision-meetup/events/317517597/",
@@ -580,6 +610,36 @@
     "city_code": "",
     "address": "",
     "hash_key": "cuando hablar con una ia es ms fcil que _2027-01-20T00:00:00+00:00"
+  },
+  {
+    "title": "Rust-AICollective|Sparks: Hybrid Filmmaking (w/ The AI Collective)|Online",
+    "description": "Get up-to-date information at: https://luma.com/aic-gl-12-16\n\nHosted by The AI Collective & 3 others",
+    "url": "https://luma.com/aic-gl-12-16",
+    "sources": [
+      {
+        "platform": "luma",
+        "url": "https://luma.com/aic-gl-12-16",
+        "label": "Ver en Luma"
+      }
+    ],
+    "location": "https://luma.com/event/evt-2R5Z2RuSVXOsfDI",
+    "online": true,
+    "organizer": "Rust-AICollective",
+    "dtstart": "2027-01-19T17:00:00+00:00",
+    "dtend": "2027-01-19T18:30:00+00:00",
+    "tags": [
+      "ai",
+      "data"
+    ],
+    "source": "https://luma.com/rust-ios-ai",
+    "country": "",
+    "country_code": "",
+    "state": "",
+    "state_code": "",
+    "city": "",
+    "city_code": "",
+    "address": "https://luma.com/event/evt-2R5Z2RuSVXOsfDI",
+    "hash_key": "sparks hybrid filmmaking w the ai collec_2027-01-19T16:00:00+00:00"
   },
   {
     "title": "Claude Community|Kolkata  -  Claude Build Day|Online",
@@ -2139,7 +2199,7 @@
     "tags": [
       "frontend"
     ],
-    "source": "https://luma.com/e17fbtoo",
+    "source": "https://luma.com/sudo_fciencias_2026",
     "country": "",
     "country_code": "",
     "state": "",
@@ -17914,7 +17974,7 @@
     "tags": [
       "frontend"
     ],
-    "source": "https://luma.com/e17fbtoo",
+    "source": "https://luma.com/sudo_fciencias_2026",
     "country": "",
     "country_code": "",
     "state": "",
@@ -17985,7 +18045,7 @@
   },
   {
     "title": "Rust-AICollective|Land AI — AI for Smarter Land Decisions|Online",
-    "description": "Get up-to-date information at: https://luma.com/landai\n\nHosted by The AI Collective, Knowledge Innovations & David Asante-Darko",
+    "description": "Get up-to-date information at: https://luma.com/landai\n\nHosted by The AI Collective, Data Nyansa & David Asante-Darko",
     "url": "https://luma.com/landai",
     "sources": [
       {
@@ -18000,7 +18060,8 @@
     "dtstart": "2026-10-23T15:00:00+00:00",
     "dtend": "2026-10-23T17:30:00+00:00",
     "tags": [
-      "ai"
+      "ai",
+      "data"
     ],
     "source": "https://luma.com/rust-ios-ai",
     "country": "",
@@ -19097,7 +19158,7 @@
     "tags": [
       "frontend"
     ],
-    "source": "https://luma.com/e17fbtoo",
+    "source": "https://luma.com/sudo_fciencias_2026",
     "country": "",
     "country_code": "",
     "state": "",
@@ -22587,7 +22648,7 @@
     "dtstart": "2026-08-26T22:00:00+00:00",
     "dtend": "2026-08-26T23:00:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "",
     "country_code": "",
     "state": "",
@@ -23563,7 +23624,7 @@
       "ai",
       "frontend"
     ],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "México",
@@ -24411,7 +24472,7 @@
     "tags": [
       "frontend"
     ],
-    "source": "https://luma.com/e17fbtoo",
+    "source": "https://luma.com/sudo_fciencias_2026",
     "country": "",
     "country_code": "",
     "state": "",
@@ -30006,7 +30067,7 @@
     "dtstart": "2026-05-15T00:00:00+00:00",
     "dtend": "2026-05-15T00:50:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "",
     "country_code": "",
     "state": "",
@@ -30759,7 +30820,7 @@
     "tags": [
       "security"
     ],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "",
     "country_code": "",
     "state": "",
@@ -32239,7 +32300,7 @@
     "dtstart": "2026-04-24T15:00:00+00:00",
     "dtend": "2026-04-24T21:00:00+00:00",
     "tags": [],
-    "source": "https://luma.com/e17fbtoo",
+    "source": "https://luma.com/sudo_fciencias_2026",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -33627,7 +33688,7 @@
     "dtstart": "2026-03-01T17:00:00+00:00",
     "dtend": "2026-03-01T19:00:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -33713,7 +33774,7 @@
     "dtstart": "2026-02-27T15:00:00+00:00",
     "dtend": "2026-02-27T17:00:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -33769,7 +33830,7 @@
     "dtstart": "2026-02-26T01:00:00+00:00",
     "dtend": "2026-02-26T04:00:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -33823,7 +33884,7 @@
     "dtstart": "2026-02-26T00:00:00+00:00",
     "dtend": "2026-02-26T03:00:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -33850,7 +33911,7 @@
     "dtstart": "2026-02-25T22:00:00+00:00",
     "dtend": "2026-02-25T23:30:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -33879,7 +33940,7 @@
     "tags": [
       "ai"
     ],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -33908,7 +33969,7 @@
     "tags": [
       "mobile"
     ],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -33962,7 +34023,7 @@
     "dtstart": "2026-02-25T15:00:00+00:00",
     "dtend": "2026-02-25T16:30:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -34283,7 +34344,7 @@
     "dtstart": "2026-02-24T14:30:00+00:00",
     "dtend": "2026-02-24T16:30:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -34339,7 +34400,7 @@
     "dtstart": "2026-02-24T00:00:00+00:00",
     "dtend": "2026-02-24T02:00:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -34455,7 +34516,7 @@
     "dtstart": "2026-02-23T19:00:00+00:00",
     "dtend": "2026-02-23T20:00:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -34482,7 +34543,7 @@
     "dtstart": "2026-02-23T18:00:00+00:00",
     "dtend": "2026-02-23T19:00:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -34509,7 +34570,7 @@
     "dtstart": "2026-02-23T17:00:00+00:00",
     "dtend": "2026-02-23T18:00:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -35005,7 +35066,7 @@
     "tags": [
       "frontend"
     ],
-    "source": "https://luma.com/e17fbtoo",
+    "source": "https://luma.com/sudo_fciencias_2026",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -35907,7 +35968,7 @@
       "devops",
       "frontend"
     ],
-    "source": "https://luma.com/e17fbtoo",
+    "source": "https://luma.com/sudo_fciencias_2026",
     "country": "",
     "country_code": "",
     "state": "",
@@ -36101,7 +36162,7 @@
     "dtstart": "2025-11-18T23:00:00+00:00",
     "dtend": "2025-11-19T01:30:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -36996,7 +37057,7 @@
     "tags": [
       "frontend"
     ],
-    "source": "https://luma.com/e17fbtoo",
+    "source": "https://luma.com/sudo_fciencias_2026",
     "country": "",
     "country_code": "",
     "state": "",
@@ -37165,7 +37226,7 @@
     "dtstart": "2025-09-29T18:00:00+00:00",
     "dtend": "2025-09-29T19:30:00+00:00",
     "tags": [],
-    "source": "https://luma.com/eofagheq",
+    "source": "https://luma.com/02t893pf",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -37219,7 +37280,7 @@
     "dtstart": "2025-09-19T22:00:00+00:00",
     "dtend": "2025-09-20T00:00:00+00:00",
     "tags": [],
-    "source": "https://luma.com/e17fbtoo",
+    "source": "https://luma.com/sudo_fciencias_2026",
     "country": "México",
     "country_code": "MX",
     "state": "Ciudad de México",
@@ -43402,7 +43463,7 @@
     "dtstart": null,
     "dtend": null,
     "tags": [],
-    "source": "https://luma.com/e17fbtoo",
+    "source": "https://luma.com/sudo_fciencias_2026",
     "country": "",
     "country_code": "",
     "state": "",

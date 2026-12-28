@@ -1,7 +1,7 @@
 {
   "version": "2.0.3",
-  "generated_at": "2026-12-28T03:55:29.555233+00:00",
-  "total_events": 698,
+  "generated_at": "2026-12-28T15:08:08.738659+00:00",
+  "total_events": 700,
   "city": "Online",
   "communities": [
     {
@@ -38,6 +38,11 @@
         {
           "platform": "luma",
           "url": "https://luma.com/eofagheq",
+          "label": "Luma"
+        },
+        {
+          "platform": "luma",
+          "url": "https://luma.com/02t893pf",
           "label": "Luma"
         }
       ]
@@ -120,8 +125,13 @@
     },
     {
       "name": "Sudo FCiencias",
-      "description": "Sudo FCiencias (UNAM Facultad de Ciencias). Eventos sobre bases de datos, programación y tech (Ciudad de México).",
+      "description": "Sudo FCiencias es una comunidad estudiantil de la Facultad de Ciencias de la UNAM. En Sudo buscamos acercar el conocimiento tecnológico a todxs sin importar el nivel que tengas. No somos expertxs, somos Sudo.",
       "links": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/sudo_fciencias_2026",
+          "label": "Luma"
+        },
         {
           "platform": "luma",
           "url": "https://luma.com/e17fbtoo",
@@ -3225,7 +3235,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -3390,7 +3400,7 @@
         "devops",
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -5165,7 +5175,7 @@
       "tags": [
         "security"
       ],
-      "source": "https://luma.com/eofagheq",
+      "source": "https://luma.com/02t893pf",
       "country": "",
       "country_code": "",
       "state": "",
@@ -5729,7 +5739,7 @@
       "dtstart": "2026-05-15T00:00:00+00:00",
       "dtend": "2026-05-15T00:50:00+00:00",
       "tags": [],
-      "source": "https://luma.com/eofagheq",
+      "source": "https://luma.com/02t893pf",
       "country": "",
       "country_code": "",
       "state": "",
@@ -10599,7 +10609,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -11988,7 +11998,7 @@
       "dtstart": "2026-08-26T22:00:00+00:00",
       "dtend": "2026-08-26T23:00:00+00:00",
       "tags": [],
-      "source": "https://luma.com/eofagheq",
+      "source": "https://luma.com/02t893pf",
       "country": "",
       "country_code": "",
       "state": "",
@@ -14681,7 +14691,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -15468,7 +15478,7 @@
     },
     {
       "title": "Rust-AICollective|Land AI — AI for Smarter Land Decisions|Online",
-      "description": "Get up-to-date information at: https://luma.com/landai\n\nHosted by The AI Collective, Knowledge Innovations & David Asante-Darko",
+      "description": "Get up-to-date information at: https://luma.com/landai\n\nHosted by The AI Collective, Data Nyansa & David Asante-Darko",
       "url": "https://luma.com/landai",
       "sources": [
         {
@@ -15483,7 +15493,8 @@
       "dtstart": "2026-10-23T15:00:00+00:00",
       "dtend": "2026-10-23T17:30:00+00:00",
       "tags": [
-        "ai"
+        "ai",
+        "data"
       ],
       "source": "https://luma.com/rust-ios-ai",
       "country": "",
@@ -15570,7 +15581,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -19551,7 +19562,7 @@
       "tags": [
         "frontend"
       ],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
@@ -20729,6 +20740,36 @@
       "hash_key": "kolkata claude build day_2027-01-16T04:00:00+00:00"
     },
     {
+      "title": "Rust-AICollective|Sparks: Hybrid Filmmaking (w/ The AI Collective)|Online",
+      "description": "Get up-to-date information at: https://luma.com/aic-gl-12-16\n\nHosted by The AI Collective & 3 others",
+      "url": "https://luma.com/aic-gl-12-16",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/aic-gl-12-16",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-2R5Z2RuSVXOsfDI",
+      "online": true,
+      "organizer": "Rust-AICollective",
+      "dtstart": "2027-01-19T17:00:00+00:00",
+      "dtend": "2027-01-19T18:30:00+00:00",
+      "tags": [
+        "ai",
+        "data"
+      ],
+      "source": "https://luma.com/rust-ios-ai",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-2R5Z2RuSVXOsfDI",
+      "hash_key": "sparks hybrid filmmaking w the ai collec_2027-01-19T16:00:00+00:00"
+    },
+    {
       "title": "Rust-AICollective|Make AI Deliver (w/ The AI Collective)|Online",
       "description": "Get up-to-date information at: https://luma.com/aic-ab-1-20\n\nHosted by The AI Collective & 4 others",
       "url": "https://luma.com/aic-ab-1-20",
@@ -20823,6 +20864,36 @@
       "city_code": "",
       "address": "",
       "hash_key": "jan 21 ai ml and computer vision meetup_2027-01-21T16:00:00+00:00"
+    },
+    {
+      "title": "Rust-AICollective|See the Future: AI Threats, Opportunities, Risks and Challenges in 2027|Online",
+      "description": "Get up-to-date information at: https://luma.com/seefutureai\n\nHosted by The AI Collective, Data Nyansa & David Asante-Darko",
+      "url": "https://luma.com/seefutureai",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/seefutureai",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-Z17kXGCnljpi7Eu",
+      "online": true,
+      "organizer": "Rust-AICollective",
+      "dtstart": "2027-01-27T16:00:00+00:00",
+      "dtend": "2027-01-27T18:00:00+00:00",
+      "tags": [
+        "ai",
+        "data"
+      ],
+      "source": "https://luma.com/rust-ios-ai",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-Z17kXGCnljpi7Eu",
+      "hash_key": "see the future ai threats opportunities _2027-01-27T16:00:00+00:00"
     },
     {
       "title": "Rust-AICollective|AI Barcelona Community Virtual Gathering 2027 (w/ The AI Collective)|Online",
@@ -21219,7 +21290,7 @@
       "dtstart": null,
       "dtend": null,
       "tags": [],
-      "source": "https://luma.com/e17fbtoo",
+      "source": "https://luma.com/sudo_fciencias_2026",
       "country": "",
       "country_code": "",
       "state": "",
