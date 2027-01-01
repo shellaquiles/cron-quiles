@@ -1,7 +1,7 @@
 {
   "version": "2.0.3",
-  "generated_at": "2026-12-31T22:58:05.131479+00:00",
-  "total_events": 705,
+  "generated_at": "2027-01-01T04:40:17.255963+00:00",
+  "total_events": 706,
   "city": "Online",
   "communities": [
     {
@@ -38,11 +38,6 @@
         {
           "platform": "luma",
           "url": "https://luma.com/eofagheq",
-          "label": "Luma"
-        },
-        {
-          "platform": "luma",
-          "url": "https://luma.com/02t893pf",
           "label": "Luma"
         }
       ]
@@ -5175,7 +5170,7 @@
       "tags": [
         "security"
       ],
-      "source": "https://luma.com/02t893pf",
+      "source": "https://luma.com/eofagheq",
       "country": "",
       "country_code": "",
       "state": "",
@@ -5739,7 +5734,7 @@
       "dtstart": "2026-05-15T00:00:00+00:00",
       "dtend": "2026-05-15T00:50:00+00:00",
       "tags": [],
-      "source": "https://luma.com/02t893pf",
+      "source": "https://luma.com/eofagheq",
       "country": "",
       "country_code": "",
       "state": "",
@@ -11998,7 +11993,7 @@
       "dtstart": "2026-08-26T22:00:00+00:00",
       "dtend": "2026-08-26T23:00:00+00:00",
       "tags": [],
-      "source": "https://luma.com/02t893pf",
+      "source": "https://luma.com/eofagheq",
       "country": "",
       "country_code": "",
       "state": "",
@@ -20944,6 +20939,37 @@
       "city_code": "",
       "address": "https://luma.com/event/evt-RmH3CQvNtUsT7AG",
       "hash_key": "madrid claude workshop_2027-01-20T16:00:00+00:00"
+    },
+    {
+      "title": "Claude Community|Workshop — Build your second brain with Claude|Online",
+      "description": "Get up-to-date information at: https://luma.com/claude-jerl\n\nHosted by Geoffrey Rolin Jacquemyns",
+      "url": "https://luma.com/claude-jerl",
+      "sources": [
+        {
+          "platform": "luma",
+          "url": "https://luma.com/claude-jerl",
+          "label": "Ver en Luma"
+        }
+      ],
+      "location": "https://luma.com/event/evt-RmH3CQvNtUsT7AG",
+      "online": true,
+      "organizer": "Claude Community",
+      "dtstart": "2027-01-20T17:30:00+00:00",
+      "dtend": "2027-01-20T19:30:00+00:00",
+      "tags": [
+        "ai",
+        "frontend",
+        "security"
+      ],
+      "source": "https://api2.luma.com/ics/get?entity=calendar&id=cal-TOpA5LAFfuDeFpu",
+      "country": "",
+      "country_code": "",
+      "state": "",
+      "state_code": "",
+      "city": "",
+      "city_code": "",
+      "address": "https://luma.com/event/evt-RmH3CQvNtUsT7AG",
+      "hash_key": "workshop build your second brain with cl_2027-01-20T16:00:00+00:00"
     },
     {
       "title": "Kong Mexico City|Crossing the Divide: How Agents Authenticate Beyond the Enterprise|Online",
